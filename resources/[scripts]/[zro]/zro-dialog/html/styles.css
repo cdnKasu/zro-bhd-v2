@@ -1,0 +1,97 @@
+/* Nice font for button from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+* {
+  ---container-background: rgba(23, 24, 26, 0.9);
+  ---contrast-grey: rgba(32, 32, 32, 0.979);
+  ---contrast-grey-2: #767676;
+  ---green-has: rgba(128, 235, 128, 0.753);
+  ---red-doesnt-have: rgba(235, 128, 128, 0.753);
+
+  padding: 0;
+  margin: 0;
+  font-family: "Oswald";
+  font-weight: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+}
+
+span {
+  pointer-events: none;
+}
+
+body {
+  height: 99.9vh;
+  width: 100vw;
+  z-index: 999999999;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.container {
+  display: none;
+  position: relative;
+  bottom: 1vh;
+  height: 100%;
+  width: 95%;
+}
+
+.title {
+  width: 95%;
+}
+
+.title span {
+  font-size: 3rem;
+  pointer-events: none;
+  text-shadow: 0 5px 15px rgb(29, 29, 29);
+  font-weight: 400;
+  color: white;
+  left: 0;
+  width: 100%;
+}
+
+.question {
+  background-color: var(---contrast-grey);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  max-height: 12.5%;
+  width: 95%;
+  /* overflow-y: scroll; */
+  pointer-events: none;
+  border: 2px solid var(---contrast-grey-2);
+}
+
+.question {
+  font-size: 2rem;
+  color: white;
+  font-weight: 300;
+  background-color: var(---contrast-grey);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.options-container {
+  width: 85%;
+  margin-top: 1vh;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1vh;
+}
+
+.option {
+  background-color: var(---contrast-grey);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  font-size: 1.5rem;
+  border: 2px solid var(---contrast-grey-2);
+}
+
+.option:hover {
+  cursor: pointer;
+  filter: brightness(0.9);
+}

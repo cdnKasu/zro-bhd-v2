@@ -1,0 +1,136 @@
+/* Mohave */
+@import url('https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&&display=swap');
+
+* {
+    ---play-button-color: #6ab169;
+    ---play-button-hover: #4d8d4c;
+    ---info-button-color: #368286;
+    ---info-button-hover: #286164;
+    ---delete-button-color: #F56969;
+    ---delete-button-hover: #cc4444;
+    ---bg-grey-dark: #161616de;
+
+    ---bg-grey: #17181A;
+    ---light-grey: #797979;
+    ---contrast-grey: #242525;
+    ---contrast-grey-2: #3A3A3A;
+    ---light-blue: #9fd7f9;
+}
+
+body {
+    overflow: hidden;
+    user-select: none;
+}
+
+#target-wrapper {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#target-eye {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateY(-50%) translateX(-50%);
+    font-size: 3vh;
+    text-shadow: 0.2vh 0.2vh 0.2vh #000000;
+    width: 4vh;
+    height: 4vh;
+}
+
+.interaction-label {
+    display: none;
+    font-family: 'Mohave' !important;
+    font-size: 1.1rem;
+    color: #fff;
+    user-select: none;
+    /* box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.945); */
+    background-color: var(---bg-grey) !important;
+    height: fit-content;
+    width: fit-content;
+    padding: 0.25vh;
+    padding-left: 1.2vh;
+    padding-right: 1.2vh;
+    margin-bottom: 7vh;
+    border-radius: 0.5rem;
+    border: 2px solid var(---light-grey);
+    font-weight: 500;
+    justify-content: center;
+    align-items: center;
+}
+
+#target-label-wrapper {
+    position: absolute;
+    flex-direction: row;
+    width: fit-content;
+    height: fit-content;
+    top: 52vh;
+    scale: 1.1;
+}
+
+#target-label {
+    display: flex;
+    flex-direction: column;
+    color: white;
+    font-family: 'Mohave';
+    background-color: var(---bg-grey);
+    max-height: 25vh;
+    width: fit-content;
+    /* box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.945); */
+    overflow: scroll;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+.option:not(:last-child) {
+    border-width: 0;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.384);
+    border-left: 2px solid rgba(255, 255, 255, 0.384);
+    border-right: 2px solid rgba(255, 255, 255, 0.384);
+    /* border-top: 1px solid rgba(255, 255, 255, 0.384); */
+    /* padding-bottom: calc(25% - 2px); subtracting 2px from 25% to account for the border thickness */
+}
+
+.option:last-child {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.384);
+    border-left: 2px solid rgba(255, 255, 255, 0.384);
+    border-right: 2px solid rgba(255, 255, 255, 0.384);
+    /* border-top: 1px solid rgba(255, 255, 255, 0.384); */
+    border-bottom-left-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;    
+}
+
+.option:first-child {
+    border-left: 2px solid rgba(255, 255, 255, 0.384);
+    border-right: 2px solid rgba(255, 255, 255, 0.384);
+    border-top: 2px solid rgba(255, 255, 255, 0.384);
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+
+.option {
+    font-size: 1rem;
+    /* width: inherit; */
+    color: white;
+    height: fit-content;
+    overflow: hidden;
+    padding: 0.3vh;
+    padding-left: 1.2vh;
+    padding-right: 1.2vh;
+    /* margin-bottom: 0.3vh; */
+    /* margin-top: 0.3vh; */
+}
+
+.option:hover {
+    cursor: pointer;
+    background-color: var(---contrast-grey);
+}
+
+/* Hide scrollbar for all elements */
+::-webkit-scrollbar {
+    height: 0px;
+    width: 0px;  /* Remove scrollbar space */
+    background: transparent;  /* Optional: just make scrollbar invisible */
+}

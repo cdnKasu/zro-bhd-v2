@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="js/scripts.js"></script>
+</head>
+    <body>
+        <div class="card-container">
+            <div class="handheld-card writtencard">
+                <div class="hide-card">X</div>
+                <div class="card-writing">
+                    <img src="img/hand_drawn_letters/0_drawn.png" alt="0" class="hand-drawn-letter"> 
+                    <img src="img/hand_drawn_letters/less_than_drawn.png" alt="<" class="hand-drawn-letter">
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+
+<svg>
+    <filter id="wavy2">
+      <feTurbulence x="0" y="0" baseFrequency="0.01" numOctaves="12" seed="1"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" scale="4" />
+    </filter>
+</svg>

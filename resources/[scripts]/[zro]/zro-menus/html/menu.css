@@ -1,0 +1,223 @@
+/* Oswald */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+/* Mohave */
+@import url('https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&&display=swap');
+
+/* Barlow Condensed */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Overpass */
+@import url('https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Signika Negative */
+@import url('https://fonts.googleapis.com/css2?family=Signika+Negative:wght@300;400;500;600;700&display=swap');
+
+* {
+  ---container-background: rgba(23, 24, 26, 0.9);
+  ---contrast-grey: rgba(51, 53, 53, 0.9);
+  ---contrast-grey-2: #3a3a3a;
+  ---green-has: rgba(128, 235, 128, 0.753);
+  ---red-doesnt-have: rgba(235, 128, 128, 0.753);
+  ---button-hover: rgba(255, 140, 0, 0.8);
+  padding: 0;
+  margin: 0;
+  font-family: "Mohave";
+  font-weight: 300;
+}
+
+@media (width: 3840px) and (height: 2160px) {
+  #container {
+    position: absolute;
+    font-size: 25px !important;
+    height: auto;
+    top: 20%;
+    right: 20%;
+    border-radius: 5px;
+    background: transparent !important;
+  }
+
+  #buttons {
+    font-size: 25px !important;
+    max-height: 75vh;
+    width: 300px;
+    overflow-x: none;
+    overflow-y: auto;
+    padding: 10px;
+  }
+
+  div > .text {
+    flex-direction: column;
+    font-size: 25px !important;
+    overflow: hidden;
+  }
+
+  div > .header {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: left;
+    overflow: wrap;
+    color: white;
+    font-size: 25px !important;
+    font-weight: 400;
+    overflow: hidden;
+  }
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey;
+  border-radius: 10px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #171717e6;
+  border-radius: 10px;
+}
+
+#container {
+  position: absolute;
+  height: auto;
+  top: 20%;
+  right: 20%;
+  border-radius: 5px;
+  background: transparent;
+  /* background-color: var(---container-background) !important; */
+}
+.button {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column !important;
+  /* gap: 10px; */
+}
+.title {
+  cursor: default;
+  gap: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column !important;
+}
+
+.title > .top-section > .header {
+  background-color: transparent;
+  justify-content: center;
+  align-items: center;
+}
+
+#buttons {
+  max-height: 75vh;
+  width: 300px;
+  overflow-x: none;
+  overflow-y: auto;
+  padding: 0.45rem;
+}
+
+html,
+body {
+  background: transparent !important;
+}
+
+.button:not(:first-child) {
+  margin-top: 0.25rem;
+}
+
+.button {
+  width: auto;
+  height: 10%;
+  background: var(---contrast-grey);
+  color: white;
+  margin: auto;
+  position: relative;
+  /* top: 10%; */
+  /* margin-top: 0.5rem; */
+  overflow: hidden;
+  padding: 0.45rem;
+  /* border-radius: 0.15rem; */
+  display: flex;
+  flex-direction: column;
+  /* box-shadow: 0rem 0rem 0.5rem 0.05rem #000000; */
+  cursor: pointer;
+  /* border-radius: 0.5rem; */
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  position: relative;
+  justify-content: left;
+  margin-right: 0.5rem;
+}
+
+.button:hover {
+  background-color: var(---button-hover);
+}
+
+.title {
+  width: auto;
+  height: 10%;
+  /* background: var(---contrast-grey); */
+  color: white;
+  /* margin: auto; */
+  position: relative;
+  top: 10%;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  padding: 0.05rem;
+  border-radius: 0.15rem;
+  display: flex;
+  flex-direction: column;
+  /* box-shadow: 0rem 0rem 0.5rem 0.05rem #000000; */
+}
+
+.title:not(:first-child) {
+  margin-top: 0.5rem;
+}
+
+.title > div.column > div.header {
+  /* text-decoration: underline !important; */
+}
+
+.disabled {
+  background: rgba(102, 102, 102, 0.9) !important;
+  cursor: default;
+}
+
+div > .text {
+  flex-direction: column;
+  font-size: 0.95rem;
+  font-weight: 200;
+  overflow: hidden;
+}
+
+div > .header {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  justify-content: left;
+  overflow: wrap;
+  color: white;
+  font-size: 1.0rem;
+  font-weight: 400;
+  overflow: hidden;
+}
+
+.top-section {
+  display: flex;
+  flex-direction: row;
+}

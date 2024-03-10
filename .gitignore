@@ -1,0 +1,7 @@
+# Base Files
+\cache/**
+\logs/**
+\.replxx_history
+
+# Assets Directory
+resources/\[assets\]/

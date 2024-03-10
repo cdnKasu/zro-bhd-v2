@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Oswald:wght@200;300;400;500;600;700&display=swap');
+
+body {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-container {
+    display: none;
+    height: 25vh;
+    width: 30vw;
+    /* background-color: aqua; */
+    justify-content: center;
+    align-items: center;
+}
+
+.hide-card {
+    font-size: 2rem;
+    font-family: "Dancing Script";
+    font-weight: bold;
+}
+
+.hide-card:hover {
+    cursor: pointer;
+    color: rgb(90, 90, 90);
+}
+
+.handheld-card {
+    height: 100%;
+    width: 100%;
+    background-color: rgb(247, 245, 217);
+    padding: 1vh;
+    border-radius: 0rem;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    /* filter: url(#wavy2); */
+}
+
+.hand-drawn-letter {
+    max-height: 125px;
+    max-width: 100px;
+}
+
+.card-writing {
+    pointer-events: none;
+    margin-top: 3vh;
+}
+
+svg {
+    display: none;
+}

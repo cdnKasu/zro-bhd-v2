@@ -1,0 +1,211 @@
+MBT = {}
+MBT.Debug = false
+MBT.EnableSling = true
+MBT.EnableFlashlight = true
+
+MBT.Bones = { ["Back"] = 24817, ["LHand"] = 36029 }
+
+MBT.HolsterControls = {
+    ["Confirm"] = { ["Label"] = "Confirm Holster", ["Input"] = "MOUSE_BUTTON", ["Key"] = "MOUSE_RIGHT", },
+    ["Cancel"] = { ["Label"] = "Cancel Holster", ["Input"] = "keyboard", ["Key"] = "BACK", }
+}
+
+MBT.Notification = function (data)
+    lib.notify(data)
+end
+
+MBT.Labels = {
+    ["has_jammed"] = {
+        ["title"] = "Jammed!",
+        ["description"] = "Your weapon has jammed! Check its state! ",
+        ["type"] = "error",
+        ["icon"] = "fa-solid fa-triangle-exclamation",
+    },
+    ["has_unjammed"] = {
+        ["title"] = "Unjammed!",
+        ["description"] = "You have unjammed your weapon! ",
+        ["type"] = "success",
+        ["icon"] = "fa-solid fa-person-rifle",
+    },
+    ["no_allowed_throw"] = {
+        ["title"] = "Ops!",
+        ["description"] = "You are not able to throw this weapon! ",
+        ["type"] = "error",
+        ["icon"] = "fa-solid fa-hand-fist",
+    },
+    ["Holster_Help"] = "[RMOUSE] - Unholster [BACKSPACE] - Cancel",
+
+}
+
+
+MBT.PropInfo = {
+    ["side"] = {
+        ["Bone"] = MBT.Bones["Back"],
+        ["Pos"] = { 
+            ["male"] = { ["x"] = -0.15, ["y"] = 0.0, ["z"] = -0.23 }, 
+            ["female"] = { ["x"] = -0.15, ["y"] = 0.0, ["z"] = -0.23 }
+        },
+        ["Rot"] = { 
+            ["male"] = { ["x"] = 90.0,  ["y"] = 20.0, ["z"] = 180.0 },
+            ["female"] = { ["x"] = 90.0,  ["y"] = 20.0, ["z"] = 180.0 }
+        },
+        ["isPed"] = false,
+        ["RotOrder"] = 2,
+        ["FixedRot"] = true,
+        ["HolsterAnim"] = {
+            ["dict"] = "reaction@intimidation@cop@unarmed",
+            ["animIn"] = "intro" ,
+            ["animOut"] = "outro",
+            ["sleep"] = 400,
+            ["sleepOut"] = 450
+        }
+
+    },
+    ["back"] = {
+        ["Bone"] = MBT.Bones["Back"],
+        ["Pos"] = { 
+            ["male"] = { ["x"] = 0.3, ["y"] = -0.175, ["z"] = -0.1 },
+            ["female"] = { ["x"] = 0.4, ["y"] = -0.18, ["z"] = 0.1 }
+        },
+        ["Rot"] = { 
+            ["male"] = { ["x"] = 0.0,  ["y"] = 180.0, ["z"] = 0.50 },
+            ["female"] = { ["x"] = 0.0,  ["y"] = 155.0, ["z"] = 0.0 }
+        },
+        ["isPed"] = false,
+        ["RotOrder"] = 2,
+        ["FixedRot"] = true,
+        ["HolsterAnim"] = {
+            ["dict"] = "reaction@intimidation@1h",
+            ["animIn"] = "intro",
+            ["animOut"] = "outro",
+            ["sleep"] = 1200,
+            ["sleepOut"] = 1200
+        }
+    },
+    ["back2"] = {
+        ["Bone"] = MBT.Bones["Back"],
+        ["Pos"] = { 
+            ["male"] = { ["x"] = 0.4, ["y"] = -0.18, ["z"] = 0.1 },
+            ["female"] = { ["x"] = 0.4, ["y"] = -0.18, ["z"] = 0.1 },
+        },
+        ["Rot"] = { 
+            ["male"] = { ["x"] = 0.4, ["y"] = -0.18, ["z"] = 0.1 },
+            ["female"] = { ["x"] = 0.4, ["y"] = -0.18, ["z"] = 0.1 },
+        },
+        ["isPed"] = false,
+        ["RotOrder"] = 2,
+        ["FixedRot"] = true,
+        ["HolsterAnim"] = {
+            ["dict"] = "reaction@intimidation@1h",
+            ["animIn"] = "intro",
+            ["animOut"] = "outro",
+            ["sleep"] = 1200,
+            ["sleepOut"] = 1200
+        }
+    },
+    ["melee"] = {
+        ["Bone"] = MBT.Bones["Back"],
+        ["Pos"] = { 
+            ["male"] = { ["x"] = -0.4, ["y"] = -0.1, ["z"] = 0.22 },
+            ["female"] = { ["x"] = -0.4, ["y"] = -0.1, ["z"] = 0.22 }
+        },
+        ["Rot"] = { 
+            ["male"] = { ["x"] = 90.0,  ["y"] = -10.0, ["z"] = 120.0 },
+            ["female"] = { ["x"] = 90.0,  ["y"] = -10.0, ["z"] = 120.0 }
+        },
+        ["isPed"] = false,
+        ["RotOrder"] = 2,
+        ["FixedRot"] = true,
+        ["HolsterAnim"] = {
+            ["dict"] = "combat@combat_reactions@pistol_1h_gang",
+            ["animIn"] = "0",
+            ["animOut"] = "0",
+            ["sleep"] = 500,
+            ["sleepOut"] = 500
+        }
+    },
+    ["melee2"] = {
+        ["Bone"] = MBT.Bones["Back"],
+        ["Pos"] = { 
+            ["male"] = { ["x"] = -0.05,   ["y"] = 0.1,  ["z"] = 0.22 },
+            ["female"] = { ["x"] = -0.05,   ["y"] = 0.1,  ["z"] = 0.22 }            
+        },
+        ["Rot"] = { 
+            ["male"] = { ["x"] = -90.0,  ["y"] = -10.0, ["z"] = 120.0  },
+            ["female"] = { ["x"] = -90.0,  ["y"] = -10.0, ["z"] = 120.0  }  
+        },
+        ["isPed"] = false,
+        ["RotOrder"] = 2,
+        ["FixedRot"] = true,
+        ["HolsterAnim"] = {
+            ["dict"] = "combat@combat_reactions@pistol_1h_hillbilly",
+            ["animIn"] = "0",
+            ["animOut"] = "0",
+            ["sleep"] = 500,
+            ["sleepOut"] = 500
+        }
+    },
+    ["melee3"] = {
+        ["Bone"] = MBT.Bones["Back"],
+        ["Pos"] = { 
+            ["male"] = { ["x"] = -0.2, ["y"] = -0.18, ["z"] = 0.18 },
+            ["female"] = { ["x"] = -0.2, ["y"] = -0.18, ["z"] = 0.18 }   
+        },
+        ["Rot"] = { 
+            ["male"] = { ["x"] = 0.0,  ["y"] = 115.0, ["z"] = 0.0 },
+            ["female"] = { ["x"] = 0.0,  ["y"] = 115.0, ["z"] = 0.0 }
+        },
+        ["isPed"] = false,
+        ["RotOrder"] = 2,
+        ["FixedRot"] = true,
+        ["HolsterAnim"] = {
+            ["dict"] = "reaction@intimidation@1h",
+            ["animIn"] = "intro",
+            ["animOut"] = "outro",
+            ["sleep"] = 1200,
+            ["sleepOut"] = 1200,
+        }
+    }
+    -- ["sideleg"] = { 
+    --     ["dict"] = "reaction@male_stand@big_variations@d",
+    --     ["animIn"] = "react_big_variations_m",
+    --     ["animOut"] = "react_big_variations_m",
+    --     ["sleep"] = 500,
+    --     ["sleepOut"] = 500,
+    -- }
+}
+
+MBT.CustomPropPosition = {
+    --[[ Preset Example
+        ["police"] = { 
+            ["side"] = {
+                ["Bone"] = MBT.Bones["Back"],
+                ["isPed"] = false,
+                ["RotOrder"] = 2,
+                ["FixedRot"] = true,
+                ["Pos"] = { 
+                    ["male"] = { ["x"] = -0.15, ["y"] = 0.0, ["z"] = -0.23 }, 
+                    ["female"] = { ["x"] = -0.15, ["y"] = 0.0, ["z"] = -0.23 }
+                },
+                ["Rot"] = { 
+                    ["male"] = { ["x"] = 90.0,  ["y"] = 20.0, ["z"] = 180.0 },
+                    ["female"] = { ["x"] = 90.0,  ["y"] = 20.0, ["z"] = 180.0 }
+                },
+            },
+            ["back"] = {
+                ["Bone"] = MBT.Bones["Back"],
+                ["isPed"] = false,
+                ["RotOrder"] = 2,
+                ["FixedRot"] = true,
+                ["Pos"] = { 
+                    ["male"] = { ["x"] = 0.4, ["y"] = -0.18, ["z"] = 0.1 },
+                    ["female"] = { ["x"] = 0.66, ["y"] = -0.18, ["z"] = 0.1 }
+                },
+                ["Rot"] = { 
+                    ["male"] = { ["x"] = 0.0,  ["y"] = 155.0, ["z"] = 0.0 },
+                    ["female"] = { ["x"] = 0.0,  ["y"] = 155.0, ["z"] = 0.0 }
+                },
+            },
+        }
+    ]]
+}

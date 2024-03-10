@@ -1,0 +1,56 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+.visible {
+    opacity: 1 !important;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Initial state */
+.game-container, .fishing-container {
+    opacity: 0;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.fishing-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: none;
+
+}
+
+.bobber-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    /* background-color: rgba(0, 0, 0, 0.322); */
+}
+
+#bobber {
+    max-width: 100px;
+    max-height: 100px;
+    /* box-shadow: 4px 4px 4px black;; */
+}
+
+#circle {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: rgba(0, 255, 0, 0.5);
+    pointer-events: none;
+    transition: background-color 0.25s ease;
+    /* box-shadow: 4px 4px 4px rgb(0, 0, 0); */
+}

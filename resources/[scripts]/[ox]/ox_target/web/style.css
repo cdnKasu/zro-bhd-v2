@@ -1,0 +1,101 @@
+/* Mohave Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&&display=swap');
+
+
+:root {
+  --color-default: #f8f8fa;
+  --color-hover: rgb(255, 153, 0);
+}
+
+body {
+  visibility: hidden;
+  user-select: none;
+  white-space: nowrap;
+  margin: 0;
+  user-select: none;
+  overflow: hidden;
+}
+
+p {
+  margin: 0;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 40;
+}
+
+#eye {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 22pt;
+  fill: rgb(255, 153, 0);
+}
+
+#eyeSvg {
+  -webkit-text-stroke: 1px black;
+  color: rgba(255, 153, 0, 0.65);
+  font-size: 0.65rem;
+}
+
+.eye-hover {
+  color: rgb(255, 153, 0) !important;
+  -webkit-text-stroke: 1px black;
+}
+
+#options-wrapper {
+  position: absolute;
+  top: calc(48.4%);
+  left: calc(50% + 18pt);
+}
+
+.option-container {
+  color: var(--color-default);
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  font-family: "Mohave";
+  background: linear-gradient(
+    90deg,
+    rgba(20, 20, 20, 0.8) 0%,
+    rgba(20, 20, 20, 0.6) 80%,
+    rgba(47, 48, 53, 0) 100%
+  );
+  font-size: 11pt;
+  line-height: 22pt;
+  vertical-align: middle;
+  margin: 2pt;
+  transition: 300ms;
+  transform-origin: left top;
+  scale: 1;
+  height: 22pt;
+  width: 150pt;
+  top: 0;
+  border-radius: 0.2rem;
+}
+
+.option-highlighted {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 153, 0, 0.8) 0%,
+    rgba(255, 153, 0, 0.6) 80%,
+    rgba(47, 48, 53, 0) 100%
+  );
+  transform-origin: left top;
+  color: white;
+  margin-left: 4pt;
+}
+
+.option-icon {
+  font-size: 12pt;
+  line-height: 22pt;
+  width: 14pt;
+  margin: 5pt;
+  color: var(--color-default);
+}
+
+.option-label {
+  font-weight: 500;
+}

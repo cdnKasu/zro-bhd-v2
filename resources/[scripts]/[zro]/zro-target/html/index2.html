@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="target-label">
+        <div class="option"><i class="fas fa-fire"></i> This is a really long option!</div>
+        <!-- <div class="option"><i class="fas fa-fire"></i> This is not so long!</div>
+        <div class="option"><i class="fas fa-fire"></i> Kind of Short</div>
+        <div class="option"><i class="fas fa-fire"></i> Short</div> -->
+    </div>
+</body>
+</html>
+
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+    body {
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #target-label {
+        display: flex;
+        flex-direction: column;
+        color: white;
+        font-family: 'Oswald';
+        background-color: rgba(0, 0, 0, 0.671);
+        max-height: 25vh;
+        width: fit-content;
+        box-shadow: 0px 1px 6px rgba(0, 0, 0, 0.945);
+        overflow: scroll;
+        /* border-radius: .225rem; */
+        scale: 1.2;
+    }
+
+    .option {
+        font-size: 1rem;
+        /* width: inherit; */
+        height: fit-content;
+        overflow: hidden;
+        padding: 0.3vh;
+        padding-left: 1.2vh;
+        padding-right: 1.2vh;
+        /* margin-bottom: 0.3vh; */
+        /* margin-top: 0.3vh; */
+    }
+
+    .option:hover {
+        cursor: pointer;
+        background-color: #9fd6f996;
+    }
+
+    /* Hide scrollbar for all elements */
+    ::-webkit-scrollbar {
+        height: 0px;
+        width: 0px;  /* Remove scrollbar space */
+        background: transparent;  /* Optional: just make scrollbar invisible */
+    }
+</style>

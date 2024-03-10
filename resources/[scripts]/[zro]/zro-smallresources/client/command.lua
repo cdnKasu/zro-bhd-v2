@@ -1,0 +1,1 @@
+local QBCore = exports['zro-core']:GetCoreObject()
