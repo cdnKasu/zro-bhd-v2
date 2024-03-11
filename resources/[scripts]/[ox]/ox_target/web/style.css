@@ -1,11 +1,10 @@
 /* Mohave Font Import */
 @import url('https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&&display=swap');
 
-
 :root {
   --color-default: #f8f8fa;
-  --color-hover: rgb(252, 204, 196);
-  --highlight-color: rgb(252, 204, 196)
+  --color-hover: rgb(106, 177, 105);
+  --highlight-color: rgb(106, 177, 105);
 }
 
 body {
@@ -36,7 +35,7 @@ p {
 
 #eyeSvg {
   -webkit-text-stroke: 1px black;
-  color: rgba(252, 204, 196, 0.65);
+  color: rgba(106, 177, 105, 0.65);
   font-size: 0.65rem;
 }
 
@@ -81,8 +80,8 @@ p {
 .option-highlighted {
   background: linear-gradient(
     90deg,
-    rgba(252, 204, 196, 0.8) 0%,
-    rgba(252, 204, 196, 0.6) 80%,
+    rgba(106, 177, 105, 0.8) 0%,
+    rgba(106, 177, 105, 0.6) 80%,
     rgba(47, 48, 53, 0) 100%
   );
   transform-origin: left top;
