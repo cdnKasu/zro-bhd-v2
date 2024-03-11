@@ -13,6 +13,11 @@ window.addEventListener("message", (event) => {
   switch (event.data.event) {
     case "visible": {
       body.style.visibility = event.data.state ? "visible" : "hidden";
+
+      if (!event.data.state) {
+        currentHighlightedOption = 0;
+      }
+
       return eye.classList.remove("eye-hover");
     }
 
@@ -40,7 +45,7 @@ window.addEventListener("message", (event) => {
       }
 
       // Calculate the new highlighted option based on the scroll direction
-      currentHighlightedOption = 0;
+      // currentHighlightedOption = 0;
 
       // Ensure the highlighted option is within the valid range
       currentHighlightedOption = Math.max(0, Math.min(currentHighlightedOption, optionsWrapper.children.length - 1));
@@ -72,21 +77,32 @@ window.addEventListener("wheel", (event) => {
   optionsWrapper.children[currentHighlightedOption].classList.add("option-highlighted");
 });
 
-// Add a listener for the "e" key
-window.addEventListener("keydown", (event) => {
-  if (event.key === "e") {
-    const highlightedOption = optionsWrapper.children[currentHighlightedOption];
+function SelectedHighlightedOption() {
+  const highlightedOption = optionsWrapper.children[currentHighlightedOption];
     
-    // Check if the highlighted option has the class 'option-highlighted'
-    if (highlightedOption.classList.contains("option-highlighted")) {
-      console.log("[Debug] Target Data: ", JSON.stringify(highlightedOption));
+  // Check if the highlighted option has the class 'option-highlighted'
+  if (highlightedOption.classList.contains("option-highlighted")) {
+    console.log("[Debug] Target Data: ", JSON.stringify(highlightedOption));
 
-      // when nuifocus is disabled after a click, the hover event is never released
-      highlightedOption.style.pointerEvents = "none";
-      // Call the onClick function
-      fetchNui("select", [highlightedOption.targetType, highlightedOption.targetId, highlightedOption.zoneId]);
-      // is there a better way to handle this? probably
-      setTimeout(() => (highlightedOption.style.pointerEvents = "auto"), 100);
-    }
+    // when nuifocus is disabled after a click, the hover event is never released
+    highlightedOption.style.pointerEvents = "none";
+    // Call the onClick function
+    fetchNui("select", [highlightedOption.targetType, highlightedOption.targetId, highlightedOption.zoneId]);
+    // is there a better way to handle this? probably
+    setTimeout(() => (highlightedOption.style.pointerEvents = "auto"), 100);
   }
-});
+}
+
+// Select Option Listener:
+
+function selectHandler(event) {
+  // If nothing is highlighted, forget it
+  if (currentHighlightedOption == 0) return;
+
+  if (event.key === 'e' || event.key === 'E' || event.button === 0) {
+    SelectedHighlightedOption()
+  };
+}
+
+document.addEventListener('keydown', selectHandler);
+document.addEventListener('click', selectHandler);
