@@ -203,6 +203,7 @@ RegisterNetEvent('zro-rental:client:spawncar', function(data)
                         vehicleRented = vehicle
                         SetEntityHeading(vehicle, Config.RentalPeds[i].spawnpoint.w)
                         SetVehicleDirtLevel(vehicle, 0.0)
+                        TriggerServerEvent('zro-keys:server:setlockstate', NetworkGetNetworkIdFromEntity(vehicle), 2)
                         exports['zro-fuel']:SetFuel(vehicle, 100)
                         SpawnVehicle = true
                         hasCarRented = true
