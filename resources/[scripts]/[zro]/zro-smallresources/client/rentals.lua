@@ -168,7 +168,7 @@ RegisterNetEvent('zro-rental:client:spawncar', function(data)
                         vehicleRented = vehicle
                         SetEntityHeading(vehicle, Config.RentalPeds[i].spawnpoint.w)
                         SetVehicleDirtLevel(vehicle, 0.0)
-                        TriggerServerEvent('zro-keys:server:setVehLockState', NetworkGetNetworkIdFromEntity(vehicle), 2)
+                        TriggerServerEvent('zro-keys:server:setlockstate', NetworkGetNetworkIdFromEntity(vehicle), 2)
                         SetVehicleDoorsLockedForPlayer(vehicle, PlayerPedId(), false)
                         SetVehicleDoorsLockedForAllPlayers(vehicle, true)
                         exports['zro-fuel']:SetFuel(vehicle, 100)
