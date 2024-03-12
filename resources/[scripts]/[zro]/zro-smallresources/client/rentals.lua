@@ -155,12 +155,12 @@ RegisterNetEvent('zro-rental:client:spawncar', function(data)
         disableMouse = false,
         disableCombat = true,
     }, {
-        -- exports["zro-emotes"]:EmoteCommandStart("clipboard", textureVariation)
-        -- animDict = 'anim@gangops@facility@servers@',
-        -- anim = 'hotwire',
-        -- flags = 16,
+        exports["zro-emotes"]:EmoteCommandStart("clipboard", textureVariation),
+        animDict = 'anim@gangops@facility@servers@',
+        anim = 'hotwire',
+        flags = 16,
     }, {}, {}, function() -- Play When Done
-        -- exports["zro-emotes"]:EmoteCancel()
+        exports["zro-emotes"]:EmoteCancel()
         QBCore.Functions.TriggerCallback("zro-rental:server:CashCheck",function(money)
             if money then
                 if menu == "vehicle" then
@@ -235,7 +235,7 @@ RegisterNetEvent('zro-rental:client:spawncar', function(data)
             end
         end, money)
     end, function() -- Play When Cancel
-        -- exports["zro-emotes"]:EmoteCancel(forceCancel)
+        exports["zro-emotes"]:EmoteCancel(forceCancel)
     end)
 end)
 

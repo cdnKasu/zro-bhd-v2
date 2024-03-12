@@ -81,6 +81,20 @@ AddEventHandler('onResourceStart', function(resource)
     end
 end)
 
+AddEventHandler("QBCore:Client:OnPlayerLoaded", function()
+    if GetResourceState('ox_inventory'):match("start") then
+        exports.ox_inventory:displayMetadata({
+            dirt_location = "Dirt From",
+        })
+    end
+end)
+
+if LocalPlayer.state['isLoggedIn'] then
+    exports.ox_inventory:displayMetadata({
+        dirt_location = "Dirt From",
+    })
+end
+
 exports('dirt_trowel_used', function(data, slot)
     TriggerEvent('zro-inventory:client:dirt:dig', data)
 end)
