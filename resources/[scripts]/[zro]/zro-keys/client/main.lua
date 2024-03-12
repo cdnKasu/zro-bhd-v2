@@ -173,11 +173,15 @@ RegisterNetEvent('zro-keys:client:toggleengine', function(newState)
 end)
 
 RegisterCommand('_engine_toggle_on', function()
-    TriggerEvent("zro-keys:client:toggleengine", true)
+    local vehicle = GetVehiclePedIsIn(PlayerPedId(), false)
+    if vehicle == 0 or GetPedInVehicleSeat(vehicle, -1) ~= PlayerPedId() or exports['zro-fuel']:GetFuel(vehicle) == 0 then return end
+    SetVehicleEngineOn(vehicle, true, false, true)
 end) exports['zro-keybinds']:InitKeybind('_engine_toggle_on', "Vehicle | Turn Engine On", 'MOUSE_WHEEL', 'IOM_WHEEL_UP')
 
 RegisterCommand('_engine_toggle_off', function ()
-    TriggerEvent("zro-keys:client:toggleengine", false)
+    local vehicle = GetVehiclePedIsIn(PlayerPedId(), false)
+    if vehicle == 0 or GetPedInVehicleSeat(vehicle, -1) ~= PlayerPedId() then return end
+    SetVehicleEngineOn(vehicle, false, false, true)
 end) exports['zro-keybinds']:InitKeybind('_engine_toggle_off', "Vehicle | Turn Engine Off", 'MOUSE_WHEEL', 'IOM_WHEEL_DOWN')
 
 RegisterCommand('grantkeys', function(source, args)

@@ -335,8 +335,8 @@ CreateThread(function()
         SetPedConfigFlag(ped, 35, false)
 
         -- Disable vehicle turning on when pressing W while the car is off.
-        local engineRunning = GetIsVehicleEngineRunning(veh)
-        if IsPedInVehicle(ped, veh, false) then
+        local engineRunning = GetIsVehicleEngineRunning(vehPedIsIn)
+        if IsPedInVehicle(ped, vehPedIsIn, false) then
             if not engineRunning then
                 DisableControlAction(0, 71, true)
             else
