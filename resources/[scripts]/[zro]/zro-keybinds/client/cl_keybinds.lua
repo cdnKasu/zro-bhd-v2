@@ -15,33 +15,43 @@ exports('IsCommandValid', IsCommandValid)
 
 -- Initialize a Keybind.
 --- Creates a keybind for players, if they already don't have this keybind.
----@param commandString string
+---@param command string // function reference
 ---@param description string
 ---@param mapper string
 ---@param key string
 ---@return boolean
-local function InitKeybind(commandString, description, mapper, key)
-    if not commandString or not key or not description then
+local function InitKeybind(command, description, mapper, key, isFuncLabel)
+    if not command or not key or not description then
         return false
     else
-        local isValid = IsCommandValid(commandString)
+        local isCommandFunc = type(command) == "function"
+        local isValid = isCommandFunc or IsCommandValid(command)
         if not isValid then
             return false
         end
-        
+
         if mapper == nil then
             mapper = 'keyboard'
         end
 
+        if isCommandFunc then
+            local registeredCommands = GetRegisteredCommands()
+            local NumberOfCommands = #registeredCommands
+            isFuncLabel = isFuncLabel or math.random(999999)
+            RegisterCommand(string.format("+zro-keybinds_%s_%s_%s_%s", NumberOfCommands, mapper, key, isFuncLabel), function(source, args, raw)
+                command(source, args, raw)
+            end, false)
+        end
+
         RegisterKeyMapping(
-            commandString --[[ string ]], 
+            command --[[ string ]], 
             description --[[ string ]], 
             mapper --[[ string ]], 
             key --[[ string ]]
         )
 
         local keymapData = {
-            commandString = commandString,
+            commandString = command_name,
             description = description,
             mapper = mapper,
             key = key,

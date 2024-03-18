@@ -36,3 +36,7 @@ exports("LoadModule", LoadModule)
 --         return Modules[moduleName]
 --     end
 -- end)
+
+
+-- Once Loaded:
+TriggerEvent("lib:client:loaded")
