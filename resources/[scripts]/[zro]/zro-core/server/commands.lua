@@ -20,38 +20,38 @@ function QBCore.Commands.Add(name, help, arguments, argsrequired, callback, perm
     if not permission then permission = 'user' end -- some commands don't pass permission level
     if permission == 'user' then restricted = false end -- allow all users to use command
 
-    exports["zro-chat"]:RegisterNewCommand(name, function(source, args, restricted)
-        callback(source, args, restricted)
-    end, arguments, {permissionLevel = permission, description = help})
+    -- exports["zro-chat"]:RegisterNewCommand(name, function(source, args, restricted)
+    --     callback(source, args, restricted)
+    -- end, arguments, {permissionLevel = permission, description = help})
 
-    -- RegisterCommand(name, function(source, args, rawCommand) -- Register command within fivem
-    --     if argsrequired and #args < #arguments then
-    --         return TriggerClientEvent('chat:addMessage', source, {
-    --             color = {255, 0, 0},
-    --             multiline = true,
-    --             args = {"System", Lang:t("error.missing_args2")}
-    --         })
-    --     end
-    --     callback(source, args, rawCommand)
-    -- end, restricted)
+    RegisterCommand(name, function(source, args, rawCommand) -- Register command within fivem
+        if argsrequired and #args < #arguments then
+            return TriggerClientEvent('chat:addMessage', source, {
+                color = {255, 0, 0},
+                multiline = true,
+                args = {"System", Lang:t("error.missing_args2")}
+            })
+        end
+        callback(source, args, rawCommand)
+    end, restricted)
 
-    -- local extraPerms = ... and table.pack(...) or nil
-    -- if extraPerms then
-    --     extraPerms[extraPerms.n + 1] = permission -- The `n` field is the number of arguments in the packed table
-    --     extraPerms.n += 1
-    --     permission = extraPerms
-    --     for i = 1, permission.n do
-    --         if not QBCore.Commands.IgnoreList[permission[i]] then -- only create aces for extra perm levels
-    --             ExecuteCommand(('add_ace qbcore.%s command.%s allow'):format(permission[i], name))
-    --         end
-    --     end
-    --     permission.n = nil
-    -- else
-    --     permission = tostring(permission:lower())
-    --     if not QBCore.Commands.IgnoreList[permission] then -- only create aces for extra perm levels
-    --         ExecuteCommand(('add_ace qbcore.%s command.%s allow'):format(permission, name))
-    --     end
-    -- end
+    local extraPerms = ... and table.pack(...) or nil
+    if extraPerms then
+        extraPerms[extraPerms.n + 1] = permission -- The `n` field is the number of arguments in the packed table
+        extraPerms.n += 1
+        permission = extraPerms
+        for i = 1, permission.n do
+            if not QBCore.Commands.IgnoreList[permission[i]] then -- only create aces for extra perm levels
+                ExecuteCommand(('add_ace qbcore.%s command.%s allow'):format(permission[i], name))
+            end
+        end
+        permission.n = nil
+    else
+        permission = tostring(permission:lower())
+        if not QBCore.Commands.IgnoreList[permission] then -- only create aces for extra perm levels
+            ExecuteCommand(('add_ace qbcore.%s command.%s allow'):format(permission, name))
+        end
+    end
 
     QBCore.Commands.List[name:lower()] = {
         name = name:lower(),
@@ -297,11 +297,11 @@ QBCore.Commands.Add('me', Lang:t("command.me.help"), {{name = Lang:t("command.me
 end, 'user')
 
 AddEventHandler('onResourceStart', function(resource)
-    if resource == "zro-chat" then
-        for command, data in pairs(QBCore.Commands.List) do
-            exports["zro-chat"]:RegisterNewCommand(command, function(source, args, restricted)
-                data.callback(source, args, restricted)
-            end, data.arguments, {permissionLevel = data.permission, description = data.help})
-        end
-    end
+    -- if resource == "zro-chat" then
+    --     for command, data in pairs(QBCore.Commands.List) do
+    --         exports["zro-chat"]:RegisterNewCommand(command, function(source, args, restricted)
+    --             data.callback(source, args, restricted)
+    --         end, data.arguments, {permissionLevel = data.permission, description = data.help})
+    --     end
+    -- end
 end)
