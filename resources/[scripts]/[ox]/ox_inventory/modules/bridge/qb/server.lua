@@ -1,10 +1,9 @@
-local playerDropped = ...
 local Inventory = require 'modules.inventory.server'
 local Items = require 'modules.items.server'
 
 local QBCore
 
-AddEventHandler('QBCore:Server:OnPlayerUnload', playerDropped)
+AddEventHandler('QBCore:Server:OnPlayerUnload', server.playerDropped)
 
 AddEventHandler('QBCore:Server:OnJobUpdate', function(source, job)
 	local inventory = Inventory(source)
@@ -23,7 +22,7 @@ AddEventHandler('QBCore:Server:OnGangUpdate', function(source, gang)
 end)
 
 AddEventHandler('onResourceStart', function(resource)
-	if resource ~= 'qb-weapons' or resource ~= 'qb-shops' then return end
+	if resource ~= 'zro-weapons' or resource ~= 'zro-shops' then return end
 	StopResource(resource)
 end)
 
@@ -41,7 +40,7 @@ end
 local function setupPlayer(Player)
 	Player.PlayerData.inventory = Player.PlayerData.items
 	Player.PlayerData.identifier = Player.PlayerData.citizenid
-
+	Player.PlayerData.name = ('%s %s'):format(Player.PlayerData.charinfo.firstname, Player.PlayerData.charinfo.lastname)
 	server.setPlayerInventory(Player.PlayerData)
 
 	Inventory.SetItem(Player.PlayerData.source, 'money', Player.PlayerData.money.cash)
@@ -71,7 +70,7 @@ local function setupPlayer(Player)
 	end)
 
 	QBCore.Functions.AddPlayerMethod(Player.PlayerData.source, "SetInventory", function()
-		-- ox_inventory's item structure is not compatible with qb-inventory's one so we don't support it
+		-- ox_inventory's item structure is not compatible with zro-inventory's one so we don't support it
 		error('Player.Functions.SetInventory is unsupported for ox_inventory. Try ClearInventory, then add the desired items.')
 	end)
 end
@@ -81,16 +80,16 @@ AddEventHandler('QBCore:Server:PlayerLoaded', setupPlayer)
 SetTimeout(500, function()
 	QBCore = exports['zro-core']:GetCoreObject()
 	server.GetPlayerFromId = QBCore.Functions.GetPlayer
-	local weapState = GetResourceState('qb-weapons')
+	local weapState = GetResourceState('zro-weapons')
 
 	if weapState ~= 'missing' and (weapState == 'started' or weapState == 'starting') then
-		StopResource('qb-weapons')
+		StopResource('zro-weapons')
 	end
 
-	local shopState = GetResourceState('qb-shops')
+	local shopState = GetResourceState('zro-shops')
 
 	if shopState ~= 'missing' and (shopState == 'started' or shopState == 'starting') then
-		StopResource('qb-shops')
+		StopResource('zro-shops')
 	end
 
 	for _, Player in pairs(QBCore.Functions.GetQBPlayers()) do setupPlayer(Player) end
@@ -242,7 +241,7 @@ local function hasItem(source, items, amount)
 end
 
 local function exportHandler(exportName, func)
-    AddEventHandler(('__cfx_export_qb-inventory_%s'):format(exportName), function(setCB)
+    AddEventHandler(('__cfx_export_zro-inventory_%s'):format(exportName), function(setCB)
         setCB(func)
     end)
 end

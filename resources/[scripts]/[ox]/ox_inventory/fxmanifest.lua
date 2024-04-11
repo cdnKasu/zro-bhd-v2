@@ -4,7 +4,7 @@ lua54 'yes'
 game 'gta5'
 name 'ox_inventory'
 author 'Overextended'
-version '2.32.3'
+version '2.39.1'
 repository 'https://github.com/overextended/ox_inventory'
 description 'Slot-based inventory with item metadata support'
 
@@ -15,10 +15,7 @@ dependencies {
     'ox_lib',
 }
 
-shared_scripts {
-    '@ox_lib/init.lua',
-    'handlers/**/sh_*.lua'
-}
+shared_script '@ox_lib/init.lua'
 
 ox_libs {
     'locale',
@@ -28,14 +25,10 @@ ox_libs {
 
 server_scripts {
     '@oxmysql/lib/MySQL.lua',
-    'init.lua',
-    'handlers/**/sv_*.lua',
+    'init.lua'
 }
 
-client_script {
-    'init.lua',
-    'handlers/**/cl_*.lua',
-}
+client_script 'init.lua'
 
 ui_page 'web/build/index.html'
 

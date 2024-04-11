@@ -29,7 +29,7 @@ function server.setPlayerInventory(player, data)
 	local inventory = {}
 	local totalWeight = 0
 
-	if data and next(data) then
+	if type(data) == 'table' then
 		local ostime = os.time()
 
 		for _, v in pairs(data) do
@@ -94,7 +94,7 @@ end
 
 ---@param source number
 ---@param invType string
----@param data string|number|table
+---@param data? string|number|table
 ---@param ignoreSecurityChecks boolean?
 ---@return boolean|table|nil
 ---@return table?
@@ -104,13 +104,19 @@ local function openInventory(source, invType, data, ignoreSecurityChecks)
 	local left = Inventory(source) --[[@as OxInventory]]
 	local right, closestCoords
 
-	Inventory.CloseAll(left, (invType == 'drop' or invType == 'container' or not invType) and source)
+    left:closeInventory(true)
+	Inventory.CloseAll(left, source)
+
+    if invType == 'player' and data == source then
+        data = nil
+    end
 
 	if data then
+        local isDataTable = type(data) == 'table'
 		if invType == 'stash' then
 			right = Inventory(data, left)
 			if right == false then return false end
-		elseif type(data) == 'table' then
+		elseif isDataTable then
 			if data.netid then
 				data.type = invType
 				right = Inventory(data)
@@ -159,8 +165,11 @@ local function openInventory(source, invType, data, ignoreSecurityChecks)
 		}
 
 		if invType == 'container' then hookPayload.slot = left.containerSlot end
+		if isDataTable and data.netid then hookPayload.netId = data.netid end
 
 		if not TriggerEventHooks('openInventory', hookPayload) then return end
+
+        if left == right then return end
 
 		if right.player then
 			if right.open then return end
@@ -217,7 +226,7 @@ end)
 ---@param invType string
 ---@param data string|number|table
 exports('forceOpenInventory', function(playerId, invType, data)
-	local left, right = openInventory(playerId, invType, data)
+	local left, right = openInventory(playerId, invType, data, true)
 
 	if left and right then
 		TriggerClientEvent('ox_inventory:forceOpenInventory', playerId, left, right)
@@ -225,7 +234,7 @@ exports('forceOpenInventory', function(playerId, invType, data)
 	end
 end)
 
-local Licenses = data 'licenses'
+local Licenses = lib.load('data.licenses')
 
 lib.callback.register('ox_inventory:buyLicense', function(source, id)
 	local license = Licenses[id]
@@ -256,12 +265,31 @@ lib.callback.register('ox_inventory:getInventory', function(source, id)
 	}
 end)
 
+RegisterNetEvent('ox_inventory:usedItemInternal', function(slot)
+    local inventory = Inventory(source)
+
+    if not inventory then return end
+
+    local item = inventory.usingItem
+
+    if not item or item.slot ~= slot then
+        ---@todo
+        DropPlayer(inventory.id, 'sussy')
+
+        return
+    end
+
+    TriggerEvent('ox_inventory:usedItem', inventory.id, item.name, item.slot, next(item.metadata) and item.metadata)
+
+    inventory.usingItem = nil
+end)
+
 ---@param source number
 ---@param itemName string
 ---@param slot number?
 ---@param metadata { [string]: any }?
 ---@return table | boolean | nil
-lib.callback.register('ox_inventory:useItem', function(source, itemName, slot, metadata)
+lib.callback.register('ox_inventory:useItem', function(source, itemName, slot, metadata, noAnim)
 	local inventory = Inventory(source) --[[@as OxInventory]]
 
 	if inventory.player then
@@ -317,7 +345,7 @@ lib.callback.register('ox_inventory:useItem', function(source, itemName, slot, m
 				data.component = true
 			elseif consume then
 				if data.count >= consume then
-					local result = item.cb and item.cb('usingItem', item, inventory, slot, source)
+					local result = item.cb and item.cb('usingItem', item, inventory, slot)
 
 					if result == false then return end
 
@@ -328,6 +356,7 @@ lib.callback.register('ox_inventory:useItem', function(source, itemName, slot, m
 					return TriggerClientEvent('ox_lib:notify', source, { type = 'error', description = locale('item_not_enough', item.name) })
 				end
 			elseif not item.weapon and server.UseItem then
+                inventory.usingItem = data
 				-- This is used to call an external useItem function, i.e. ESX.UseItem / QBCore.Functions.CanUseItem
 				-- If an error is being thrown on item use there is no internal solution. We previously kept a list
 				-- of usable items which led to issues when restarting resources (for obvious reasons), but config
@@ -338,13 +367,16 @@ lib.callback.register('ox_inventory:useItem', function(source, itemName, slot, m
 
 			data.consume = consume
 
-			local success = lib.callback.await('ox_inventory:usingItem', source, data)
+            ---@type boolean
+			local success = lib.callback.await('ox_inventory:usingItem', source, data, noAnim)
 
 			if item.weapon then
 				inventory.weapon = success and slot or nil
 			end
 
 			if not success then return end
+
+            inventory.usingItem = data
 
 			if consume and consume ~= 0 and not data.component then
 				data = inventory.items[data.slot]
@@ -391,7 +423,7 @@ lib.callback.register('ox_inventory:useItem', function(source, itemName, slot, m
 				end
 
 				if item?.cb then
-					item.cb('usedItem', item, inventory, data.slot, source)
+					item.cb('usedItem', item, inventory, data.slot)
 				end
 			end
 
@@ -523,7 +555,7 @@ lib.addCommand('clearevidence', {
 	local hasPermission = group and server.isPlayerBoss(source, group, grade)
 
 	if hasPermission then
-		MySQL.query('DELETE FROM ox_inventory WHERE name = ?', {('evidence-%s'):format(args.evidence)})
+		MySQL.query('DELETE FROM ox_inventory WHERE name = ?', {('evidence-%s'):format(args.locker)})
 	end
 end)
 
@@ -574,18 +606,5 @@ lib.addCommand('viewinv', {
 	},
 	restricted = 'group.admin',
 }, function(source, args)
-	local invId = tonumber(args.invId) or args.invId
-	local inventory = invId ~= source and Inventory(invId)
-	local playerInventory = Inventory(source)
-
-	if playerInventory and inventory then
-		playerInventory:openInventory(inventory)
-		TriggerClientEvent('ox_inventory:viewInventory', source, inventory)
-	end
-end)
-
-AddEventHandler('onServerResourceStop', function(resource)
-	if resource == GetCurrentResourceName() then
-		Inventory.SaveInventories(args.lock == 'true', false)
-	end
+	Inventory.InspectInventory(source, tonumber(args.invId) or args.invId)
 end)

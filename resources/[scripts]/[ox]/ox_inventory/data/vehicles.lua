@@ -37,28 +37,28 @@ return {
 
 	-- slots, maxWeight; default weight is 8000 per slot
 	glovebox = {
-		[0] = {5, 88000},		-- Compact
-		[1] = {5, 88000},		-- Sedan
-		[2] = {5, 88000},		-- SUV
-		[3] = {5, 88000},		-- Coupe
-		[4] = {5, 88000},		-- Muscle
-		[5] = {5, 88000},		-- Sports Classic
-		[6] = {5, 88000},		-- Sports
-		[7] = {5, 88000},		-- Super
+		[0] = {11, 88000},		-- Compact
+		[1] = {11, 88000},		-- Sedan
+		[2] = {11, 88000},		-- SUV
+		[3] = {11, 88000},		-- Coupe
+		[4] = {11, 88000},		-- Muscle
+		[5] = {11, 88000},		-- Sports Classic
+		[6] = {11, 88000},		-- Sports
+		[7] = {11, 88000},		-- Super
 		[8] = {5, 40000},		-- Motorcycle
-		[9] = {5, 88000},		-- Offroad
-		[10] = {5, 88000},		-- Industrial
-		[11] = {5, 88000},		-- Utility
-		[12] = {5, 88000},		-- Van
+		[9] = {11, 88000},		-- Offroad
+		[10] = {11, 88000},		-- Industrial
+		[11] = {11, 88000},		-- Utility
+		[12] = {11, 88000},		-- Van
 		[14] = {31, 248000},	-- Boat
 		[15] = {31, 248000},	-- Helicopter
 		[16] = {51, 408000},	-- Plane
-		[17] = {5, 88000},		-- Service
-		[18] = {5, 88000},		-- Emergency
-		[19] = {5, 88000},		-- Military
-		[20] = {5, 88000},		-- Commercial (trucks)
+		[17] = {11, 88000},		-- Service
+		[18] = {11, 88000},		-- Emergency
+		[19] = {11, 88000},		-- Military
+		[20] = {11, 88000},		-- Commercial (trucks)
 		models = {
-			[`xa21`] = {5, 88000}
+			[`xa21`] = {11, 88000}
 		}
 	},
 
@@ -84,10 +84,7 @@ return {
 		[19] = {41, 328000},	-- Military
 		[20] = {61, 488000},	-- Commercial
 		models = {
-			[`xa21`] = {5, 10000}
+			[`xa21`] = {11, 10000}
 		},
-		boneIndex = {
-			[`pounder`] = 'wheel_rr'
-		}
 	}
 }

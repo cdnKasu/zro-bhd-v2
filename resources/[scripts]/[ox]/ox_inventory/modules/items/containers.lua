@@ -63,10 +63,4 @@ setContainerProperties('pizzabox', {
 	whitelist = { 'pizza' }
 })
 
-setContainerProperties('cooler', {
-	slots = 20,
-	maxWeight = 40000,
-	whitelist = { 'fish_carp', 'fish_bluegill', 'fish_rainbow_trout', 'fish_steelhead_trout', 'fish_lake_trout', 'fish_largemouth_bass', }
-})
-
 return containers

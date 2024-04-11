@@ -24,7 +24,7 @@
   "female": "Female",
   "used": "Used",
   "ui_removed": "Removed",
-  "ui_added": "Received",
+  "ui_added": "Added",
   "ui_holstered": "Holstered",
   "ui_equipped": "Equipped",
   "using": "Using %s",
@@ -88,5 +88,6 @@
   "crafting_item": "Crafting %s",
   "crafting_bench": "Crafting Bench",
   "open_crafting_bench": "Open Crafting Bench",
-  "not_enough_durability": "%s does not have enough durability"
+  "not_enough_durability": "%s does not have enough durability",
+  "storage": "Storage"
 }

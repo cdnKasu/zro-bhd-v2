@@ -37,6 +37,7 @@ end
 
 if IsDuplicityVersion() then
     server = {
+        bulkstashsave = GetConvarInt('inventory:bulkstashsave', 1) == 1,
         loglevel = GetConvarInt('inventory:loglevel', 1),
         randomprices = GetConvarInt('inventory:randomprices', 0) == 1,
         randomloot = GetConvarInt('inventory:randomloot', 1) == 1,
@@ -80,6 +81,7 @@ else
         giveplayerlist = GetConvarInt('inventory:giveplayerlist', 0) == 1,
         weaponanims = GetConvarInt('inventory:weaponanims', 1) == 1,
         itemnotify = GetConvarInt('inventory:itemnotify', 1) == 1,
+        weaponnotify = GetConvarInt('inventory:weaponnotify', 1) == 1,
         imagepath = GetConvar('inventory:imagepath', 'nui://ox_inventory/web/images'),
         dropprops = GetConvarInt('inventory:dropprops', 0) == 1,
         dropmodel = joaat(GetConvar('inventory:dropmodel', 'prop_med_bag_01b')),
@@ -136,25 +138,9 @@ local function spamError(err)
     error(err, 0)
 end
 
-CreateThread(function()
-    if shared.framework == 'ox' then
-        local file = ('imports/%s.lua'):format(lib.context)
-        local import = LoadResourceFile('ox_core', file)
-        local func, err = load(import, ('@@ox_core/%s'):format(file))
-
-        if not func or err then
-            shared.ready = false
-            return spamError(err)
-        end
-
-        func()
-
-        Ox = Ox or {}
-    end
-end)
-
 ---@param name string
 ---@return table
+---@deprecated
 function data(name)
     if shared.server and shared.ready == nil then return {} end
     local file = ('data/%s.lua'):format(name)
@@ -184,7 +170,7 @@ end
 local success, msg = lib.checkDependency('oxmysql', '2.7.3')
 
 if success then
-    success, msg = lib.checkDependency('ox_lib', '3.8.1')
+    success, msg = lib.checkDependency('ox_lib', '3.13.0')
 end
 
 if not success then
@@ -196,16 +182,10 @@ if not LoadResourceFile(shared.resource, 'web/build/index.html') then
         'UI has not been built, refer to the documentation or download a release build.\n	^3https://overextended.dev/ox_inventory^0')
 end
 
-if shared.target then
-    local ox_target = GetResourceState('ox_target'):find('start')
-    local qtarget = GetResourceState('qtarget'):find('start')
-
-    if not ox_target and not qtarget then
-        shared.target = false
-        warn('targeting resource is not loaded - it should start before ox_inventory')
-    else
-        shared.target = ox_target and 'ox_target' or 'qtarget'
-    end
+-- No we're not going to support qtarget any longer.
+if shared.target and GetResourceState('ox_target') ~= 'started' then
+    shared.target = false
+    warn('ox_target is not loaded - it should start before ox_inventory')
 end
 
 if lib.context == 'server' then
