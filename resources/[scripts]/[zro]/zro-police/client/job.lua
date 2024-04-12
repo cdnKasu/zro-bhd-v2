@@ -454,9 +454,13 @@ RegisterNetEvent('police:client:EvidenceStashDrawer', function(data)
 end)
 
 RegisterNetEvent('zro-police:ToggleDuty', function()
-    TriggerServerEvent("QBCore:ToggleDuty")
-    TriggerServerEvent("police:server:UpdateCurrentCops")
-    TriggerServerEvent("police:server:UpdateBlips")
+    if PlayerJob.name == 'police' then
+        TriggerServerEvent("QBCore:ToggleDuty")
+        TriggerServerEvent("police:server:UpdateCurrentCops")
+        TriggerServerEvent("police:server:UpdateBlips")
+    else
+        QBCore.Functions.Notify('You are not an officer!', 'error', 7500)
+    end
 end)
 
 RegisterNetEvent('qb-police:client:scanFingerPrint', function()
@@ -470,23 +474,7 @@ RegisterNetEvent('qb-police:client:scanFingerPrint', function()
 end)
 
 RegisterNetEvent('qb-police:client:openArmoury', function()
-    local authorizedItems = {
-        label = Config.Items.label,
-        slots = Config.Items.slots,
-        items = {}
-    }
-    local index = 1
-    for _, armoryItem in pairs(Config.Items.items) do
-        for i=1, #armoryItem.authorizedJobGrades do
-            if armoryItem.authorizedJobGrades[i] == PlayerJob.grade.level then
-                authorizedItems.items[index] = armoryItem
-                authorizedItems.items[index].slot = index
-                index = index + 1
-            end
-        end
-    end
-    SetWeaponSeries()
-    TriggerServerEvent("inventory:server:OpenInventory", "shop", "police", authorizedItems)
+    exports.ox_inventory:openInventory('shop', { type = 'General'})
 end)
 
 RegisterNetEvent('qb-police:client:spawnHelicopter', function(k)
@@ -511,9 +499,16 @@ RegisterNetEvent('qb-police:client:spawnHelicopter', function(k)
 end)
 
 RegisterNetEvent("qb-police:client:openStash", function()
-    TriggerServerEvent("inventory:server:OpenInventory", "stash", "policestash_"..QBCore.Functions.GetPlayerData().citizenid)
-    TriggerEvent("inventory:client:SetCurrentStash", "policestash_"..QBCore.Functions.GetPlayerData().citizenid)
+    TriggerServerEvent("InteractSound_SV:PlayOnSource", "LockerOpen", 0.4)
+    local PlayerData = QBCore.Functions.GetPlayerData()
+    Wait(50)
+    print(json.encode(PlayerData))
+    TriggerServerEvent('qb-police:server:CreateLocker', LOCATION, CID)
+    local stashid = 'PoliceLocker_'..PlayerData.citizenid
+    print(stashid)
+    exports.ox_inventory:openInventory('stash', {id=stashid, owner=PlayerData.citizenid})
 end)
+
 
 RegisterNetEvent('qb-police:client:openTrash', function()
     TriggerServerEvent("inventory:server:OpenInventory", "stash", "policetrash", {
@@ -719,7 +714,7 @@ if Config.UseTarget then
                         type = "client",
                         event = "qb-police:client:openStash",
                         icon = "fas fa-dungeon",
-                        label = "Open Personal Stash",
+                        label = "Open Personal Locker",
                         job = "police",
                     },
                 },
