@@ -1,3 +1,9 @@
+-- Declare Natives
+local GetOffsetFromEntityInWorldCoords = GetOffsetFromEntityInWorldCoords
+local CastRayPointToPoint = CastRayPointToPoint
+local GetShapeTestResult = GetShapeTestResult
+
+-- Create Module ` GetVehicleInDirection ` --
 Modules["GetVehicleInDirection"] = function(coordFromOffset, coordToOffset)
     local ped = PlayerPedId()
     local coordFrom = GetOffsetFromEntityInWorldCoords(ped, coordFromOffset.x, coordFromOffset.y, coordFromOffset.z)

@@ -1,3 +1,6 @@
+local GetVehiclePedIsIn = GetVehiclePedIsIn
+local IsEntityAVehicle = IsEntityAVehicle
+
 Modules["GetVehicleInFrontOfPlayer"] = function()
     local vehicle = GetVehiclePedIsIn(PlayerPedId())
 

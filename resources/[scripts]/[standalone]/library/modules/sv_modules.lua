@@ -1,30 +1,46 @@
+---@diagnostic disable-next-line
+_resourceName = GetCurrentResourceName()
+
 Modules = {}
 
---- Export function that loads a specific requested module or the entire "library".
----@param moduleName string : the name of the requested module.
----@return function "Returns the request module, or all modules."
-
-exports("LoadModule", function(moduleName)
+--- Loads a specified / multiple modules. 
+---@param moduleName string|table | "If table, it gets all modules requested, if string, it only returns that specific module, if nothing, it returns all modules."
+---@return table|boolean "Returns the request module, or all modules."
+function LoadModule(moduleName)
     if not moduleName then
-        if not Modules[moduleName] then
-            return false
-        else
-            return Modules
-        end
+        -- If we don't have specific modules requested, we will return all of them. For memory sake, let's try not to do this that often.
+        return Modules
     else
-        return Modules[moduleName]
-    end
-end)
+        -- Check if we are requesting one modules, or multiple.
+        if type(moduleName) == "table" then
+            -- If it's multiple then we'll loop through them and add each module to a local table
+            local toReturn = {}
 
-AddEventHandler('onResourceStart', function(resource)
-    if resource == GetCurrentResourceName() then
-        Wait(5000)
-        Startup()
-    end
-end)
+            for i = 1, #moduleName, 1 do
+                local key = moduleName[i]
 
-AddEventHandler('onResourceStop', function(resource)
-    if resource == GetCurrentResourceName() then
-       Modules["Database"].ForceSave()
+                -- If that module exists, add it with the same name to the toReturn table.
+                if Modules[key] then
+                    toReturn[key] = Modules[key]
+                end
+            end
+
+            -- Return all modules requested.
+            return toReturn
+        else
+            local moduleExists = Modules[moduleName] and true or false
+
+            if Modules["DebugPrint"] and debugPrints then
+                Modules["DebugPrint"](
+                    _resourceName, debug.getinfo(1, "l").currentline,
+                    string.format(moduleExists and "[Library.LoadModule] - Successfully Loaded Module (%s)", moduleName) 
+                    or
+                    string.format("[Library.LoadModule] - Failed to Load Module (%s)", moduleName)
+                )
+            end
+
+            -- If there is only one module requested, then return that one, if it doesn't exist, then return false.
+            return moduleExists and Modules[moduleName] or false
+        end
     end
-end)
+end
