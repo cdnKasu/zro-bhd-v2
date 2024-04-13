@@ -96,9 +96,6 @@ function SelectedHighlightedOption() {
 // Select Option Listener:
 
 function selectHandler(event) {
-  // If nothing is highlighted, forget it
-  if (currentHighlightedOption == 0) return;
-
   if (event.key === 'e' || event.key === 'E' || event.button === 0) {
     SelectedHighlightedOption()
   };
