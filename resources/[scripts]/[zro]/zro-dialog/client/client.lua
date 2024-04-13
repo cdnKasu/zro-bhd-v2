@@ -1,28 +1,44 @@
+-- Cached Data --
+_playerPed = PlayerPedId() ---@diagnostic disable-line
+lib.onCache("ped", function(key)
+    _playerPed = key ---@diagnostic disable-line
+end)
+
+-- Variables
 local OptionSelected = nil
 local cameraWorking
+local isDialogUiVisible = false
 
-local function OptionSelected(optionIndex)
-    print("Option Selected! : "..optionIndex)
-    if type(optionIndex) == 'number' then 
-        OptionSelected = optionIndex
-    else
-        OptionSelected = 'error'
-    end
-end
+-- Natives --
+local Citizen = Citizen
+local Await = Citizen.Await
+local SetCamActive = SetCamActive
+local DestroyCam = DestroyCam
+local RenderScriptCams = RenderScriptCams
+local FreezeEntityPosition = FreezeEntityPosition
+local GetEntityCoords = GetEntityCoords
+local GetOffsetFromEntityInWorldCoords = GetOffsetFromEntityInWorldCoords
+local CreateCamWithParams = CreateCamWithParams
+local PointCamAtCoord = PointCamAtCoord
+local SetNuiFocus = SetNuiFocus
+local SendNUIMessage = SendNUIMessage
+
+
+-- Functions --
 
 local function CloseCamera()
     if cameraWorking then
         SetCamActive(camera['ped'], false)
         DestroyCam(camera['ped'], true)
         RenderScriptCams(false, false, 1, true, true)
-        FreezeEntityPosition(PlayerPedId(), false)
+        FreezeEntityPosition(_playerPed, false)
         cameraWorking = false
     end
 end
 
 function HandleCamera(entity)
     if not entity or entity == 0 then return end
-    local pedCoords = GetEntityCoords(PlayerPedId(), true)
+    local pedCoords = GetEntityCoords(_playerPed, true)
     local coordsCam = GetOffsetFromEntityInWorldCoords(entity, 0.0, 1.0, 0.65)
     local entityCoords = GetEntityCoords(entity)
     camera = {
@@ -32,7 +48,6 @@ function HandleCamera(entity)
     cameraWorking = true
     SetCamActive(camera.ped, true)
     RenderScriptCams(true, true, 500, true, true)
-    -- SetEntityVisible(PlayerPedId(), false)
 end
 
 RegisterNUICallback('clickedOption', function(data)
@@ -44,7 +59,6 @@ RegisterNUICallback('clickedOption', function(data)
 end)
 
 
-local isDialogUiVisible = false
 
 RegisterNUICallback('hideUi', function()
 	SetNuiFocus(state, state)
@@ -95,7 +109,7 @@ function ShowDialog(data, entity)
                 end
             end)
 
-            Citizen.Await(p) -- Waits until an option is selected, can be either "none", or a number referencing the option selected.
+            Await(p) -- Waits until an option is selected, can be either "none", or a number referencing the option selected.
 
             return p
         end
@@ -118,7 +132,7 @@ RegisterCommand('dialog:test', function()
         }
     }
 
-    local selectedOption = Citizen.Await(ShowDialog(dialogData))
+    local selectedOption = Await(ShowDialog(dialogData))
 
     if selectedOption == 'none' then
         print("No option was selected")

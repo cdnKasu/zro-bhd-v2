@@ -1,16 +1,16 @@
 /* Nice font for button from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
 * {
   ---container-background: rgba(23, 24, 26, 0.9);
-  ---contrast-grey: rgba(32, 32, 32, 0.979);
-  ---contrast-grey-2: #767676;
+  ---contrast-blue: #1d232ce3;
+  ---contrast-blue-2: #404b5ae3;
   ---green-has: rgba(128, 235, 128, 0.753);
   ---red-doesnt-have: rgba(235, 128, 128, 0.753);
-
+  ---text-light-blue: #b7d4ffe3;
   padding: 0;
   margin: 0;
-  font-family: "Oswald";
+  font-family: "Mohave" !important;
   font-weight: 300;
   display: flex;
   flex-direction: column;
@@ -20,12 +20,14 @@
 
 span {
   pointer-events: none;
+  user-select: none;
 }
 
 body {
   height: 99.9vh;
   width: 100vw;
   z-index: 999999999;
+  user-select: none;
 }
 
 ::-webkit-scrollbar {
@@ -41,7 +43,12 @@ body {
 }
 
 .title {
-  width: 95%;
+  background: var(---contrast-blue);
+  padding-left: 0.5rem;
+  border-radius: 0.5rem;
+  border: 3px solid var(---contrast-blue-2);
+  margin-bottom: 0.2rem;
+  padding-right: 0.5rem;
 }
 
 .title span {
@@ -55,21 +62,20 @@ body {
 }
 
 .question {
-  background-color: var(---contrast-grey);
   padding: 1.5rem;
   border-radius: 0.5rem;
   max-height: 12.5%;
   width: 95%;
   /* overflow-y: scroll; */
   pointer-events: none;
-  border: 2px solid var(---contrast-grey-2);
 }
 
 .question {
   font-size: 2rem;
   color: white;
   font-weight: 300;
-  background-color: var(---contrast-grey);
+  background-color: var(---contrast-blue);
+  border: 3px solid var(---contrast-blue-2);
   padding: 1.5rem;
   border-radius: 0.5rem;
 }
@@ -83,15 +89,17 @@ body {
 }
 
 .option {
-  background-color: var(---contrast-grey);
+  background-color: var(---contrast-blue);
   padding: 1rem;
   border-radius: 0.5rem;
   color: white;
   font-size: 1.5rem;
-  border: 2px solid var(---contrast-grey-2);
+  border: 2px solid var(---contrast-blue-2);
 }
 
 .option:hover {
   cursor: pointer;
-  filter: brightness(0.9);
+  /* filter: brightness(0.9); */
+  /* background-color: var(); */
+  color: var(---text-light-blue);
 }
