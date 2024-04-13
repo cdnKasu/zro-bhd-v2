@@ -9,18 +9,19 @@ local ResourceName = GetCurrentResourceName()
 
 -- Functions
 local function HasKeys(plate, veh)
-    local plate = type(plate) == "string" and string.lower(plate) or nil
-    if not plate then
-        if veh ~= 0 or veh ~= nil then
-            plate = QBCore.Functions.GetPlate(veh)
-            if not plate then
-                return
-            else
-                plate = string.lower(plate)
-            end
-        end
-    end
-    return (Keys[plate] ~= nil and Keys[plate] == true) or false -- "If keys[plate] == true then return true, else return false."
+    return true
+    -- local plate = type(plate) == "string" and string.lower(plate) or nil
+    -- if not plate then
+    --     if veh ~= 0 or veh ~= nil then
+    --         plate = QBCore.Functions.GetPlate(veh)
+    --         if not plate then
+    --             return
+    --         else
+    --             plate = string.lower(plate)
+    --         end
+    --     end
+    -- end
+    -- return (Keys[plate] ~= nil and Keys[plate] == true) or false -- "If keys[plate] == true then return true, else return false."
 end exports("HasKeys", HasKeys)
 
 local function ToggleLocks()
