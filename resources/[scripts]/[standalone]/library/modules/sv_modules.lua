@@ -44,3 +44,9 @@ function LoadModule(moduleName)
         end
     end
 end
+
+exports("LoadModule", LoadModule)
+
+AddEventHandler('onResourceStart', function(resource)
+    
+end)
