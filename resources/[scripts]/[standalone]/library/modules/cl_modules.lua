@@ -6,7 +6,7 @@ Modules = {}
 --- Loads a specified / multiple modules. 
 ---@param moduleName string|table | "If table, it gets all modules requested, if string, it only returns that specific module, if nothing, it returns all modules."
 ---@return table|boolean "Returns the request module, or all modules."
-function LoadModule(moduleName, debugPrints)
+function LoadModule(moduleName, debugPrints, errCb)
     debugPrints = debugPrints and true or false
 
     if not moduleName then
@@ -32,7 +32,7 @@ function LoadModule(moduleName, debugPrints)
                             or
                             string.format("[Library.LoadModule] - Failed to Load Module (%s)", i)
                         )
-                    end        
+                    end
                 end
             end
 
@@ -50,8 +50,14 @@ function LoadModule(moduleName, debugPrints)
                 )
             end
 
+            local toReturn = moduleExists and Modules[moduleName] or false
+
+            if not toReturn then
+                errCb(string.format("[Library.LoadModule] - Failed to Load Module (%s)", moduleName))
+            end
+
             -- If there is only one module requested, then return that one, if it doesn't exist, then return false.
-            return moduleExists and Modules[moduleName] or false
+            return toReturn
         end
     end
 end
