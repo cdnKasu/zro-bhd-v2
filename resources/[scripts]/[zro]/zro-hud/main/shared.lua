@@ -137,6 +137,11 @@ Config.EffectInterval = {
     },
 }
 
+Config.Seatbelt = {
+    Button = "B",
+    ClassRestrictions = {8, 13, 14}
+}
+
 function GetFramework()
     local Get = nil
     if Config.Framework == "ESX" then

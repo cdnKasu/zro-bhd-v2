@@ -81,141 +81,141 @@ end)
 
 -- Ejection Logic
 
-CreateThread(function()
-    while true do
-        Wait(0)
-        local playerPed = PlayerPedId()
-        local currentVehicle = GetVehiclePedIsIn(playerPed, false)
-        if currentVehicle and currentVehicle ~= false and currentVehicle ~= 0 then
-            SetPedHelmet(playerPed, false)
-            lastVehicle = GetVehiclePedIsIn(playerPed, false)
-            if GetVehicleEngineHealth(currentVehicle) < 0.0 then
-                SetVehicleEngineHealth(currentVehicle, 0.0)
-            end
-            if (GetVehicleHandbrake(currentVehicle) or (GetVehicleSteeringAngle(currentVehicle)) > 25.0 or (GetVehicleSteeringAngle(currentVehicle)) < -25.0) then
-                if handbrake == 0 then
-                    handbrake = 100
-                    ResetHandBrake()
-                else
-                    handbrake = 100
-                end
-            end
+-- CreateThread(function()
+--     while true do
+--         Wait(0)
+--         local playerPed = PlayerPedId()
+--         local currentVehicle = GetVehiclePedIsIn(playerPed, false)
+--         if currentVehicle and currentVehicle ~= false and currentVehicle ~= 0 then
+--             SetPedHelmet(playerPed, false)
+--             lastVehicle = GetVehiclePedIsIn(playerPed, false)
+--             if GetVehicleEngineHealth(currentVehicle) < 0.0 then
+--                 SetVehicleEngineHealth(currentVehicle, 0.0)
+--             end
+--             if (GetVehicleHandbrake(currentVehicle) or (GetVehicleSteeringAngle(currentVehicle)) > 25.0 or (GetVehicleSteeringAngle(currentVehicle)) < -25.0) then
+--                 if handbrake == 0 then
+--                     handbrake = 100
+--                     ResetHandBrake()
+--                 else
+--                     handbrake = 100
+--                 end
+--             end
 
-            thisFrameVehicleSpeed = GetEntitySpeed(currentVehicle) * 3.6
-            currentvehicleBodyHealth = GetVehicleBodyHealth(currentVehicle)
-            if currentvehicleBodyHealth == 1000 and frameBodyChange ~= 0 then
-                frameBodyChange = 0
-            end
-            if frameBodyChange ~= 0 then
-                if lastFrameVehiclespeed > 110 and thisFrameVehicleSpeed < (lastFrameVehiclespeed * 0.75) and not damagedone then
-                    if frameBodyChange > 18.0 then
-                        if not seatbeltOn and not IsThisModelABike(currentVehicle) then
-                            if math.random(math.ceil(lastFrameVehiclespeed)) > 60 then
-                                if not harnessOn then
-                                    EjectFromVehicle()
-                                else
-                                    harnessHp -= 1
-                                    TriggerServerEvent('seatbelt:DoHarnessDamage', harnessHp, harnessData)
-                                end
-                            end
-                        elseif (seatbeltOn or harnessOn) and not IsThisModelABike(currentVehicle) then
-                            if lastFrameVehiclespeed > 150 then
-                                if math.random(math.ceil(lastFrameVehiclespeed)) > 150 then
-                                    if not harnessOn then
-                                        EjectFromVehicle()
-                                    else
-                                        harnessHp -= 1
-                                        TriggerServerEvent('seatbelt:DoHarnessDamage', harnessHp, harnessData)
-                                    end
-                                end
-                            end
-                        end
-                    else
-                        if not seatbeltOn and not IsThisModelABike(currentVehicle) then
-                            if math.random(math.ceil(lastFrameVehiclespeed)) > 60 then
-                                if not harnessOn then
-                                    EjectFromVehicle()
-                                else
-                                    harnessHp -= 1
-                                    TriggerServerEvent('seatbelt:DoHarnessDamage', harnessHp, harnessData)
-                                end
-                            end
-                        elseif (seatbeltOn or harnessOn) and not IsThisModelABike(currentVehicle) then
-                            if lastFrameVehiclespeed > 120 then
-                                if math.random(math.ceil(lastFrameVehiclespeed)) > 200 then
-                                    if not harnessOn then
-                                        EjectFromVehicle()
-                                    else
-                                        harnessHp -= 1
-                                        TriggerServerEvent('seatbelt:DoHarnessDamage', harnessHp, harnessData)
-                                    end
-                                end
-                            end
-                        end
-                    end
-                    damagedone = true
-                    SetVehicleEngineOn(currentVehicle, false, true, true)
-                end
-                if currentvehicleBodyHealth < 350.0 and not damagedone then
-                    damagedone = true
-                    SetVehicleEngineOn(currentVehicle, false, true, true)
-                    Wait(1000)
-                end
-            end
-            if lastFrameVehiclespeed < 100 then
-                Wait(100)
-                tick = 0
-            end
-            frameBodyChange = newvehicleBodyHealth - currentvehicleBodyHealth
-            if tick > 0 then
-                tick -= 1
-                if tick == 1 then
-                    lastFrameVehiclespeed = GetEntitySpeed(currentVehicle) * 3.6
-                end
-            else
-                if damagedone then
-                    damagedone = false
-                    frameBodyChange = 0
-                    lastFrameVehiclespeed = GetEntitySpeed(currentVehicle) * 3.6
-                end
-                lastFrameVehiclespeed2 = GetEntitySpeed(currentVehicle) * 3.6
-                if lastFrameVehiclespeed2 > lastFrameVehiclespeed then
-                    lastFrameVehiclespeed = GetEntitySpeed(currentVehicle) * 3.6
-                end
-                if lastFrameVehiclespeed2 < lastFrameVehiclespeed then
-                    tick = 25
-                end
+--             thisFrameVehicleSpeed = GetEntitySpeed(currentVehicle) * 3.6
+--             currentvehicleBodyHealth = GetVehicleBodyHealth(currentVehicle)
+--             if currentvehicleBodyHealth == 1000 and frameBodyChange ~= 0 then
+--                 frameBodyChange = 0
+--             end
+--             if frameBodyChange ~= 0 then
+--                 if lastFrameVehiclespeed > 110 and thisFrameVehicleSpeed < (lastFrameVehiclespeed * 0.75) and not damagedone then
+--                     if frameBodyChange > 18.0 then
+--                         if not seatbeltOn and not IsThisModelABike(currentVehicle) then
+--                             if math.random(math.ceil(lastFrameVehiclespeed)) > 60 then
+--                                 if not harnessOn then
+--                                     EjectFromVehicle()
+--                                 else
+--                                     harnessHp -= 1
+--                                     TriggerServerEvent('seatbelt:DoHarnessDamage', harnessHp, harnessData)
+--                                 end
+--                             end
+--                         elseif (seatbeltOn or harnessOn) and not IsThisModelABike(currentVehicle) then
+--                             if lastFrameVehiclespeed > 150 then
+--                                 if math.random(math.ceil(lastFrameVehiclespeed)) > 150 then
+--                                     if not harnessOn then
+--                                         EjectFromVehicle()
+--                                     else
+--                                         harnessHp -= 1
+--                                         TriggerServerEvent('seatbelt:DoHarnessDamage', harnessHp, harnessData)
+--                                     end
+--                                 end
+--                             end
+--                         end
+--                     else
+--                         if not seatbeltOn and not IsThisModelABike(currentVehicle) then
+--                             if math.random(math.ceil(lastFrameVehiclespeed)) > 60 then
+--                                 if not harnessOn then
+--                                     EjectFromVehicle()
+--                                 else
+--                                     harnessHp -= 1
+--                                     TriggerServerEvent('seatbelt:DoHarnessDamage', harnessHp, harnessData)
+--                                 end
+--                             end
+--                         elseif (seatbeltOn or harnessOn) and not IsThisModelABike(currentVehicle) then
+--                             if lastFrameVehiclespeed > 120 then
+--                                 if math.random(math.ceil(lastFrameVehiclespeed)) > 200 then
+--                                     if not harnessOn then
+--                                         EjectFromVehicle()
+--                                     else
+--                                         harnessHp -= 1
+--                                         TriggerServerEvent('seatbelt:DoHarnessDamage', harnessHp, harnessData)
+--                                     end
+--                                 end
+--                             end
+--                         end
+--                     end
+--                     damagedone = true
+--                     SetVehicleEngineOn(currentVehicle, false, true, true)
+--                 end
+--                 if currentvehicleBodyHealth < 350.0 and not damagedone then
+--                     damagedone = true
+--                     SetVehicleEngineOn(currentVehicle, false, true, true)
+--                     Wait(1000)
+--                 end
+--             end
+--             if lastFrameVehiclespeed < 100 then
+--                 Wait(100)
+--                 tick = 0
+--             end
+--             frameBodyChange = newvehicleBodyHealth - currentvehicleBodyHealth
+--             if tick > 0 then
+--                 tick -= 1
+--                 if tick == 1 then
+--                     lastFrameVehiclespeed = GetEntitySpeed(currentVehicle) * 3.6
+--                 end
+--             else
+--                 if damagedone then
+--                     damagedone = false
+--                     frameBodyChange = 0
+--                     lastFrameVehiclespeed = GetEntitySpeed(currentVehicle) * 3.6
+--                 end
+--                 lastFrameVehiclespeed2 = GetEntitySpeed(currentVehicle) * 3.6
+--                 if lastFrameVehiclespeed2 > lastFrameVehiclespeed then
+--                     lastFrameVehiclespeed = GetEntitySpeed(currentVehicle) * 3.6
+--                 end
+--                 if lastFrameVehiclespeed2 < lastFrameVehiclespeed then
+--                     tick = 25
+--                 end
 
-            end
-            if tick < 0 then
-                tick = 0
-            end
-            newvehicleBodyHealth = GetVehicleBodyHealth(currentVehicle)
-            if not modifierDensity then
-                modifierDensity = true
-            end
-            veloc = GetEntityVelocity(currentVehicle)
-        else
-            if lastVehicle then
-                SetPedHelmet(playerPed, true)
-                Wait(200)
-                newvehicleBodyHealth = GetVehicleBodyHealth(lastVehicle)
-                if not damagedone and newvehicleBodyHealth < currentvehicleBodyHealth then
-                    damagedone = true
-                    SetVehicleEngineOn(lastVehicle, false, true, true)
-                    Wait(1000)
-                end
-                lastVehicle = nil
-            end
-            lastFrameVehiclespeed2 = 0
-            lastFrameVehiclespeed = 0
-            newvehicleBodyHealth = 0
-            currentvehicleBodyHealth = 0
-            frameBodyChange = 0
-            Wait(2000)
-        end
-    end
-end)
+--             end
+--             if tick < 0 then
+--                 tick = 0
+--             end
+--             newvehicleBodyHealth = GetVehicleBodyHealth(currentVehicle)
+--             if not modifierDensity then
+--                 modifierDensity = true
+--             end
+--             veloc = GetEntityVelocity(currentVehicle)
+--         else
+--             if lastVehicle then
+--                 SetPedHelmet(playerPed, true)
+--                 Wait(200)
+--                 newvehicleBodyHealth = GetVehicleBodyHealth(lastVehicle)
+--                 if not damagedone and newvehicleBodyHealth < currentvehicleBodyHealth then
+--                     damagedone = true
+--                     SetVehicleEngineOn(lastVehicle, false, true, true)
+--                     Wait(1000)
+--                 end
+--                 lastVehicle = nil
+--             end
+--             lastFrameVehiclespeed2 = 0
+--             lastFrameVehiclespeed = 0
+--             newvehicleBodyHealth = 0
+--             currentvehicleBodyHealth = 0
+--             frameBodyChange = 0
+--             Wait(2000)
+--         end
+--     end
+-- end)
 
 -- Events
 
@@ -258,11 +258,11 @@ end)
 
 -- Register Key
 
-RegisterCommand('toggleseatbelt', function()
-    if not IsPedInAnyVehicle(PlayerPedId(), false) or IsPauseMenuActive() then return end
-    local class = GetVehicleClass(GetVehiclePedIsUsing(PlayerPedId()))
-    if class == 8 or class == 13 or class == 14 then return end
-    ToggleSeatbelt()
-end, false)
+-- RegisterCommand('toggleseatbelt', function()
+--     if not IsPedInAnyVehicle(PlayerPedId(), false) or IsPauseMenuActive() then return end
+--     local class = GetVehicleClass(GetVehiclePedIsUsing(PlayerPedId()))
+--     if class == 8 or class == 13 or class == 14 then return end
+--     ToggleSeatbelt()
+-- end, false)
 
 exports['zro-keybinds']:InitKeybind('toggleseatbelt', 'Vehicle | Toggle Seatbelt', 'keyboard', 'B')

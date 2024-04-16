@@ -449,50 +449,59 @@ function Fwv(entity)
   return { x = math.cos(hr) * 2.0, y = math.sin(hr) * 2.0 }
 end
 
-RegisterKeyMapping('seatbelt', 'Toggle Seatbelt', 'keyboard', Config.SeatbeltControl)
+-- RegisterKeyMapping('seatbelt', 'Toggle Seatbelt', 'keyboard', )
 
-RegisterCommand('seatbelt', function()
+RegisterCommand("+seatbelt_toggle", function (s, args)
    if IsPedInAnyVehicle(_playerPed, false) then
       local class = GetVehicleClass(GetVehiclePedIsUsing(_playerPed))
-      if class ~= 8 and class ~= 13 and class ~= 14 then
+      if not Config.Seatbelt.ClassRestrictions[class] then
          if seatbeltOn then
             -- If you want, you can put a notification belt removed information:
+            TriggerServerEvent("InteractSound_SV:PlayOnSource", "carunbuckle", 0.25)
+            library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, "^2Playing ^6`Unbuckle`^2 Sound")
          else
+            TriggerServerEvent("InteractSound_SV:PlayOnSource", "carbuckle", 0.25)
+            library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, "^2Playing ^6`Buckle`^2 Sound")
             -- If you want, you can put a notification belt buckled information:
          end
          seatbeltOn = not seatbeltOn
+         library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, ("Set Player Seatbelt State ^7(%s^7)"):format(seatbeltOn and "^2On^7" or "^1Off"))
       end
    end
 end, false)
+
+exports['zro-keybinds']:InitKeybind('+seatbelt_toggle', 'Vehicle | Toggle Seatbelt', 'keyboard', Config.Seatbelt.Button)
+
 
 Citizen.CreateThread(function()
   while true do
      local Veh = GetVehiclePedIsIn(_playerPed, false)
      local isCarHud = true 
 
-     if isCarHud then
-        if seatbeltOn then DisableControlAction(0, 75) end
-        speedBuffer[2] = speedBuffer[1]
-        speedBuffer[1] = GetEntitySpeed(Veh)
+      if isCarHud then
+         if seatbeltOn then DisableControlAction(0, 75) end
+         speedBuffer[2] = speedBuffer[1]
+         speedBuffer[1] = GetEntitySpeed(Veh)
 
-        velBuffer[2] = velBuffer[1]
-        velBuffer[1] = GetEntityVelocity(Veh)
+         velBuffer[2] = velBuffer[1]
+         velBuffer[1] = GetEntityVelocity(Veh)
 
-        if speedBuffer[2] and GetEntitySpeedVector(Veh, true).y > 1.0  and speedBuffer[1] > 15 and (speedBuffer[2] - speedBuffer[1]) > (speedBuffer[1] * 0.255) then
-           if not seatbeltOn then
-              local co = GetEntityCoords(_playerPed)
-              local fw = Fwv(_playerPed)
-              SetEntityCoords(_playerPed, co.x + fw.x, co.y + fw.y, co.z - 0.47, true, true, true)
-              SetEntityVelocity(_playerPed, velBuffer[2].x, velBuffer[2].y, velBuffer[2].z)
-              Wait(500)
-              SetPedToRagdoll(_playerPed, 1000, 1000, 0, 0, 0, 0)
-              seatbeltOn = false
-           end
-        end
-     else
-        Wait(3000)
-     end
-     Wait(0)
+         if speedBuffer[2] and GetEntitySpeedVector(Veh, true).y > 1.0  and speedBuffer[1] > 15 and (speedBuffer[2] - speedBuffer[1]) > (speedBuffer[1] * 0.255) then
+            if not seatbeltOn then
+               library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, ("Ejecting Ped From Vehicle! Seatbelt State: (%s^7)"):format(seatbeltOn and "^2Equipped" or "^1Unequipped"))
+               local co = GetEntityCoords(_playerPed)
+               local fw = Fwv(_playerPed)
+               SetEntityCoords(_playerPed, co.x + fw.x, co.y + fw.y, co.z - 0.47, true, true, true)
+               SetEntityVelocity(_playerPed, velBuffer[2].x, velBuffer[2].y, velBuffer[2].z)
+               Wait(500)
+               SetPedToRagdoll(_playerPed, 1000, 1000, 0, 0, 0, 0)
+               seatbeltOn = false
+            end
+         end
+      else
+         Wait(3000)
+      end
+      Wait(0)
   end
 end)
 
