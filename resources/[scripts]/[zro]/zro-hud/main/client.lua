@@ -488,7 +488,7 @@ Citizen.CreateThread(function()
 
          if speedBuffer[2] and GetEntitySpeedVector(Veh, true).y > 1.0  and speedBuffer[1] > 15 and (speedBuffer[2] - speedBuffer[1]) > (speedBuffer[1] * 0.255) then
             if not seatbeltOn then
-               library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, ("Ejecting Ped From Vehicle! Seatbelt State: (%s^7)"):format(seatbeltOn and "^2Equipped" or "^1Unequipped"))
+               library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, ("Ejecting Ped From Vehicle! Seatbelt State: ^7(%s^7)"):format(seatbeltOn and "^2Equipped" or "^1Unequipped"))
                local co = GetEntityCoords(_playerPed)
                local fw = Fwv(_playerPed)
                SetEntityCoords(_playerPed, co.x + fw.x, co.y + fw.y, co.z - 0.47, true, true, true)
