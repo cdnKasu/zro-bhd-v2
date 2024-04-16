@@ -162,46 +162,46 @@ end)
 
 -- Threads
 
-CreateThread(function()
-    Wait(500)
-    requiredItems = {
-        [1] = {name = QBCore.Shared.Items["electronickit"]["name"], image = QBCore.Shared.Items["electronickit"]["image"]},
-        [2] = {name = QBCore.Shared.Items["gatecrack"]["name"], image = QBCore.Shared.Items["gatecrack"]["image"]},
-    }
-    while true do
-        inRange = false
-        currentGate = 0
-        local sleep = 1000
-        if PlayerJob.name ~= "police" then
-            local pos = GetEntityCoords(PlayerPedId())
-            for k in pairs(Gates) do
-                local dist =  #(pos - Gates[k].coords)
-                if dist < 1.5 then
-                    currentGate = k
-                    inRange = true
-                    if securityLockdown then
-                        sleep = 0
-                        DrawText3D(Gates[k].coords.x, Gates[k].coords.y, Gates[k].coords.z, "~r~SYSTEM LOCKDOWN")
-                    elseif Gates[k].hit then
-                        sleep = 0
-                        DrawText3D(Gates[k].coords.x, Gates[k].coords.y, Gates[k].coords.z, "SYSTEM BREACH")
-                    elseif not requiredItemsShowed then
-                        requiredItemsShowed = true
-                        TriggerEvent('inventory:client:requiredItems', requiredItems, true)
-                    end
-                end
-            end
+-- CreateThread(function()
+--     Wait(500)
+--     requiredItems = {
+--         [1] = {name = QBCore.Shared.Items["electronickit"]["name"], image = QBCore.Shared.Items["electronickit"]["image"]},
+--         [2] = {name = QBCore.Shared.Items["gatecrack"]["name"], image = QBCore.Shared.Items["gatecrack"]["image"]},
+--     }
+--     while true do
+--         inRange = false
+--         currentGate = 0
+--         local sleep = 1000
+--         if PlayerJob.name ~= "police" then
+--             local pos = GetEntityCoords(PlayerPedId())
+--             for k in pairs(Gates) do
+--                 local dist =  #(pos - Gates[k].coords)
+--                 if dist < 1.5 then
+--                     currentGate = k
+--                     inRange = true
+--                     if securityLockdown then
+--                         sleep = 0
+--                         DrawText3D(Gates[k].coords.x, Gates[k].coords.y, Gates[k].coords.z, "~r~SYSTEM LOCKDOWN")
+--                     elseif Gates[k].hit then
+--                         sleep = 0
+--                         DrawText3D(Gates[k].coords.x, Gates[k].coords.y, Gates[k].coords.z, "SYSTEM BREACH")
+--                     elseif not requiredItemsShowed then
+--                         requiredItemsShowed = true
+--                         TriggerEvent('inventory:client:requiredItems', requiredItems, true)
+--                     end
+--                 end
+--             end
 
-            if not inRange then
-                if requiredItemsShowed then
-                    requiredItemsShowed = false
-                    TriggerEvent('inventory:client:requiredItems', requiredItems, false)
-                end
-            end
-        end
-        Wait(sleep)
-    end
-end)
+--             if not inRange then
+--                 if requiredItemsShowed then
+--                     requiredItemsShowed = false
+--                     TriggerEvent('inventory:client:requiredItems', requiredItems, false)
+--                 end
+--             end
+--         end
+--         Wait(sleep)
+--     end
+-- end)
 
 CreateThread(function()
     while true do

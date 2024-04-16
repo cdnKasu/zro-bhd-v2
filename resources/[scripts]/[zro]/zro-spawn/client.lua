@@ -3,7 +3,8 @@
 local QBCore = exports['zro-core']:GetCoreObject()
 local selectedspawnposition = nil
 local choosingSpawn = false
-
+local _resourceName = GetCurrentResourceName()
+local library = exports['library']:LoadModule({"DebugPrint"})
 
 function DisableControls()
     CreateThread(function ()
@@ -40,31 +41,24 @@ local function SetupUI()
         end
     end
 
-    QBCore.Functions.TriggerCallback('zro-spawn:spawnLastLocation', function(result)
-        if result then
-            local campos = string.gsub(result, "vector3(", "")
-            local campos = string.gsub(campos, "%)", "")
-            local campos = string.gsub(campos, "%(", "")
-            -- local campos = vector3(campos)
-
-            local campos = campos:split(", ") 
-            campos['x'] = tonumber(campos[1]) 
-            campos['y'] = tonumber(campos[2])
-            campos['z'] = tonumber(campos[3])
-
-            LastLocationSpawn = campos
-
+    QBCore.Functions.TriggerCallback('zro-spawn:spawnLastLocation', function(coords)
+        if coords then
             spawnPoints[#spawnPoints+1] = {
                 location = "lastlocation",
-                posX = campos.x,
-                posY = campos.y,
+                posX = coords.x,
+                posY = coords.y,
                 label = "Last Location",
                 iconOverwrite = "lastlocation",
                 isApartment = false,
             }
-            -- -- print("X: "..campos.x) print("Y: "..campos.y) print("Z: "..campos.z)
-            -- -- SendNUIMessage({ Action = "FADE_OUT" })
-            -- -- SpawnPlayer(campos)
+            if Shared.Debug then
+                library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, ("^7[^2zro-spawn:spawnLastLocation^7] - ^2Adding Location To UI: (x: %s, y: %s, z: %s)!"):format(
+                    coords.x or "Default", coords.y or "Default", coords.z or "Default"
+                ))
+                library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, ("^7[^2zro-spawn:spawnLastLocation^7] - ^2( %s )"):format(
+                    json.encode(coords)
+                ))
+            end
         end
     end)
 
@@ -100,23 +94,6 @@ RegisterNUICallback("SpawnPlayer", function()
 	end
 end)
 
-function string:split( inSplitPattern )
- 
-    local outResults = {}
-    local theStart = 1
-    local theSplitStart, theSplitEnd = string.find( self, inSplitPattern, theStart )
- 
-    while theSplitStart do
-        table.insert( outResults, string.sub( self, theStart, theSplitStart-1 ) )
-        theStart = theSplitEnd + 1
-        theSplitStart, theSplitEnd = string.find( self, inSplitPattern, theStart )
-    end
- 
-    table.insert( outResults, string.sub( self, theStart ) )
-    return outResults
-end
-
-
 local cloudOpacity = 0.01
 local muteSound = true
 
@@ -149,9 +126,13 @@ function SpawnPlayer(Location, label)
         Location = Config.Spawns[Location]
         pos = Location.spawnCoords
     else
-        if LastLocationSpawn then
-            pos = LastLocationSpawn
-        end
+        QBCore.Functions.TriggerCallback('zro-spawn:spawnLastLocation', function(coords)
+            if coords then
+                pos = coords
+            else
+                Location = Config.Spawns[math.random(#Config.Spawns)]
+            end
+        end)
     end
 
     local ped = PlayerPedId()
@@ -168,7 +149,8 @@ function SpawnPlayer(Location, label)
     Wait(500)
     SetNuiFocus(false, false)
     if Location.isApartment then
-        TriggerEvent('zro-apartments:client:SpawnInApartment')
+        print("Player spawning in apartment!!! ")
+        TriggerEvent('zro-apt:client:enterApartment', true --[[spawnedInside?]])
     elseif pos then
         if Location.isAnimation then
             while not IsScreenFadedOut() do

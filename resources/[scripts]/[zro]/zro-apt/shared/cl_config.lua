@@ -1,38 +1,5 @@
-Apartments = {}
-Apartments.Starting = true
-Apartments.SpawnOffset = 30
-Apartments.Locations = {
-    ["apartment1"] = {
-        name = "apartment1",
-        label = "Eclipse Towers Apartments",
-        coords = {
-            enter = vector4(136.86, -764.17, 45.75, 162.38)
-        },
-        objects = {
-            leftdoor = 'apa_prop_ss1_mpint_door_l',
-            rightdoor = 'apa_prop_ss1_mpint_door_r',
-        },
-        polyzoneBoxData = {
-            heading = 162.38,
-            minZ = 43.5,
-            maxZ = 47.5,
-            debug = false,
-            length = 5,
-            width = 6,
-            distance = 3.0,
-            created = false
-        }
-    },
-}
-
-
-Config = {}
-
-Config.MaxWeight = 300000
-Config.Slots = 40
-Config.RoutingBucketChecker = false
-
-
+Config = Config or {}
+-- This is where data that can / should be read by only client should be stored.
 -- Cutscene Stuff: 
 Config.Debug = true
 Config.WeatherType = "EXTRASUNNY"

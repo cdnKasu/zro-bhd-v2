@@ -59,3 +59,7 @@ Config.Spawns = {
         end
     },
 }
+
+Shared = {}
+
+Shared.Debug = true

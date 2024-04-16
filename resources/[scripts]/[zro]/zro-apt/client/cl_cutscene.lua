@@ -1,5 +1,6 @@
 local QBCore = exports['zro-core']:GetCoreObject()
 local inCutsceneState = false -- to fetch cutscene state from other scripts.
+local library = exports['library']:LoadModule({"DebugPrint", "LoadModel", "LoadAnimDict"})
 
 -- Definition of the peds list.
 local pedsList = {
@@ -47,13 +48,6 @@ end exports('StartIntroCutscene', StartIntroCutscene)
 -- And don't forget to comment / remove the register command block! (Look above a bit)
 ---------------------------
 
-local function RequestAndLoadModel(model)
-    RequestModel(model)
-    while not HasModelLoaded(model) do
-        Wait(5)
-    end
-end
-
 local function GeneratePedModelsForIntroCutscene()
     CreateThread(function()
         availablePedModels = Config.CutscenePossiblePeds
@@ -71,7 +65,7 @@ local function GeneratePedModelsForIntroCutscene()
                 usedNumbers[ranNum] = true
             end
 
-            RequestAndLoadModel(joaat(availablePedModels[ranNum]))
+            library.LoadModel(joaat(availablePedModels[ranNum]))
 
             if #pedModels == 7 then
                 break
@@ -173,7 +167,7 @@ RegisterNetEvent("introCinematic:start", function(gender)
     for i = 1, #pedModels, 1 do
         if i > 5 then
             local nIndex = #peds+1
-            RequestAndLoadModel(joaat(pedModels[i]))
+            library.LoadModel(joaat(pedModels[i]))
             peds[nIndex] = CreatePed(26, joaat(pedModels[i]), -1117.77783203125, -1557.6248779296875, 3.3819, 0.0, false, true)
             -- print("Created New Ped: "..peds[nIndex].." with model: "..pedModels[i].." and index "..nIndex)
             local isCutsceneSafeToChange = CanRequestAssetsForCutsceneEntity()
@@ -199,7 +193,7 @@ RegisterNetEvent("introCinematic:start", function(gender)
     StopCutsceneImmediately()
     SetEntityCoords(PlayerPedId(), -777.39, 313.03, 85.7) -- vector4(-777.39, 313.03, 85.7,358.01)
     SetEntityHeading(PlayerPedId(), 358.01)
-    TriggerEvent('zro-apartments:client:enterApartment', true)
+    TriggerEvent('zro-apt:client:enterApartment', true)
     TriggerEvent('zro-spawn:playerSpawned')
     Wait(2000)
     DoScreenFadeIn(2500)
@@ -218,7 +212,7 @@ end
 exports('InCutscene', InCutscene)
 
 AddEventHandler('onResourceStart', function(resource)
-    if resource == GetCurrentResourceName() then
+    if resource == _resourceName then
         GeneratePedModelsForIntroCutscene()
     end
 end)

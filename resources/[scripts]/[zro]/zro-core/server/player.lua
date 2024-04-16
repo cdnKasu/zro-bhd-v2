@@ -428,6 +428,7 @@ function QBCore.Player.CreatePlayer(PlayerData, Offline)
         TriggerEvent('QBCore:Server:PlayerLoaded', self)
         self.Functions.UpdatePlayerData()
     end
+    
 end
 
 -- Add a new function to the Functions table of the player class

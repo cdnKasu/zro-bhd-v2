@@ -342,7 +342,7 @@ RegisterNetEvent('qb-clothes:client:CreateFirstCharacter', function(newData)
                 DoScreenFadeOut(250)
                 while not IsScreenFadedOut() do Wait(10) end
                 Wait(2000)
-                exports['zro-apartments']:GeneratePedModelsForIntroCutscene()
+                exports['zro-apt']:GeneratePedModelsForIntroCutscene()
                 Wait(500)
                 TriggerEvent('introCinematic:start', gender)
             end

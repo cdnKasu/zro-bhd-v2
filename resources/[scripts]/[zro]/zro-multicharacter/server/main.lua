@@ -96,7 +96,13 @@ RegisterNetEvent('zro-multicharacter:server:loadUserData', function(cData)
         print('^2[zro-core]^7 '..GetPlayerName(src)..' (Citizen ID: '..cData.citizenid..') has succesfully loaded!')
         QBCore.Commands.Refresh(src)
         loadHouseData(src)
-        TriggerClientEvent('apartments:client:setupSpawnUI', src, cData)
+        -- Selected Character:
+        TriggerEvent("zro-core:server:characterselected", src, cData)
+        Wait(500)
+        -- Allow For Now:
+        TriggerClientEvent('zro-spawn:client:setupSpawns', src, cData, false, nil)
+        TriggerClientEvent('zro-spawn:client:openUI', src, true)
+
         TriggerEvent("qb-log:server:CreateLog", "joinleave", "Loaded", "green", "**".. GetPlayerName(src) .. "** ("..(QBCore.Functions.GetIdentifier(src, 'discord') or 'undefined') .." |  ||"  ..(QBCore.Functions.GetIdentifier(src, 'ip') or 'undefined') ..  "|| | " ..(QBCore.Functions.GetIdentifier(src, 'license') or 'undefined') .." | " ..cData.citizenid.." | "..src..") loaded..")
 	end
 end)
@@ -118,6 +124,15 @@ RegisterNetEvent('zro-multicharacter:server:createCharacter', function(data)
         TriggerClientEvent("zro-multicharacter:client:closeNUI", src)
         -- TriggerClientEvent('apartments:client:setupSpawnUI', src, newData)
         GiveStarterItems(src)
+
+        -- data.cid
+
+        -- local p = promise:new()
+
+        -- local getApartment = p:resolve(exports['zro-apt']:CreateNewApartment(src, "standard", "STARTER_APT"))
+
+        -- Citizen.Await(p)
+
         TriggerClientEvent('qb-clothes:client:CreateFirstCharacter', src, newData)
 	end
 end)
