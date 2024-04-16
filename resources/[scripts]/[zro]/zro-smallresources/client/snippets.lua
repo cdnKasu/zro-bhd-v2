@@ -26,9 +26,9 @@ exports('DecorSet', DecorSet)
 
 
 -- Hud Components
-local disableHudComponents = {1, 2, 3, 4, 7, 9, 13, 14, 19, 20, 21, 22}
+local disableHudComponents = {1, 2, 3, 4, 6, 7, 8, 9, 13, 14, 19, 20, 21, 22}
 local disableControls = {37, 99}
-local displayAmmo = true
+local displayAmmo = false
 
 
 

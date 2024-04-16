@@ -7,278 +7,99 @@ Citizen.CreateThread(function()
 end)
 Callback = Config.Framework == "ESX" or Config.Framework == "NewESX" and Framework.TriggerServerCallback or Framework.Functions.TriggerCallback
 
+-- Natives
+local AddReplaceTexture = AddReplaceTexture
+local SetMinimapComponentPosition = SetMinimapComponentPosition
+local IsPedInAnyVehicle = IsPedInAnyVehicle
+local GetEntitySpeed = GetEntitySpeed
+local GetVehiclePedIsIn = GetVehiclePedIsIn
+local GetSelectedPedWeapon = GetSelectedPedWeapon
+local IsPedShooting = IsPedShooting
+local GetShakeIntensity = GetShakeIntensity
+local ShakeGameplayCam = ShakeGameplayCam
+local SetFlash = SetFlash
+local IsPedRagdoll = IsPedRagdoll
+local IsPedOnFoot = IsPedOnFoot
+local IsPedSwimming = IsPedSwimming
+local SetPedToRagdollWithFall = SetPedToRagdollWithFall
+local GetEntityForwardVector = GetEntityForwardVector
+local DoScreenFadeOut = DoScreenFadeOut
+local DoScreenFadeIn = DoScreenFadeIn
+local NetworkIsPlayerTalking = NetworkIsPlayerTalking
+local SendNUIMessage = SendNUIMessage
+local HideHudComponentThisFrame = HideHudComponentThisFrame
+local DisplayAmmoThisFrame = DisplayAmmoThisFrame
+local GetEntityCoords = GetEntityCoords
+local GetStreetNameAtCoord = GetStreetNameAtCoord
+local GetLabelText = GetLabelText
+local GetNameOfZone = GetNameOfZone
+local GetStreetNameFromHashKey = GetStreetNameFromHashKey
+local IsPedInAnyVehicle = IsPedInAnyVehicle
+local GetHashKey = joaat
+local IsPedArmed = IsPedArmed
+local GetAmmoInClip = GetAmmoInClip
+local GetAmmoInPedWeapon = GetAmmoInPedWeapon
+local IsControlPressed = IsControlPressed
+local GetEntityHeading = GetEntityHeading
+local GetVehicleClass = GetVehicleClass
+local GetVehiclePedIsUsing = GetVehiclePedIsUsing
+local DisableControlAction = DisableControlAction
+local GetEntitySpeed = GetEntitySpeed
+local GetEntityVelocity = GetEntityVelocity
+local GetEntitySpeedVector = GetEntitySpeedVector
+local SetEntityVelocity = SetEntityVelocity
+local IsPauseMenuActive = IsPauseMenuActive
+local GetVehicleLightsState = GetVehicleLightsState
+local GetVehicleCurrentRpm = GetVehicleCurrentRpm
+local GetVehicleEngineHealth = GetVehicleEngineHealth
+local GetVehicleCurrentGear = GetVehicleCurrentGear
+local DisplayRadar = DisplayRadar
+local SetRadarBigmapEnabled = SetRadarBigmapEnabled
+local SetRadarZoom = SetRadarZoom
+local GetGameTimer = GetGameTimer
+local GetEntityHealth = GetEntityHealth
+local GetEntityModel = GetEntityModel
+local GetPlayerSprintStaminaRemaining = GetPlayerSprintStaminaRemaining
+local GetPlayerUnderwaterTimeRemaining = GetPlayerUnderwaterTimeRemaining
+local IsEntityInWater = IsEntityInWater
+local GetActiveScreenResolution = GetActiveScreenResolution
+local RequestStreamedTextureDict = RequestStreamedTextureDict
+local HasStreamedTextureDictLoaded = HasStreamedTextureDictLoaded
+local SetMinimapClipType = SetMinimapClipType
+local AddReplaceTexture = AddReplaceTexture
+local SetMinimapComponentPosition = SetMinimapComponentPosition
+local SetBlipAlpha = SetBlipAlpha
+local GetNorthRadarBlip = GetNorthRadarBlip
+local SetMinimapClipType = SetMinimapClipType
+local SetRadarBigmapEnabled = SetRadarBigmapEnabled
 
---STRESS
+-- Imports
+_resourceName = GetCurrentResourceName() ---@diagnostic disable-line
+library = exports['library']:LoadModule({"DebugPrint", "LoadAnimDict"}) ---@diagnostic disable-line
 
-local playerPed = nil
-local function updatePlayerPed()
-  playerPed = PlayerPedId()
-end
-
-local function relieveStress(action, configKey)
-  updatePlayerPed()
-  if Config.RemoveStress[configKey].enable and action(playerPed) then
-    local val = math.random(Config.RemoveStress[configKey].min, Config.RemoveStress[configKey].max)
-    TriggerServerEvent('hud:server:RelieveStress', val)
-  end
-end
-
-
-local function addStress(condition, action, configKey)
-  updatePlayerPed()
-  if Config.AddStress[configKey].enable and condition() then
-    action(Config.AddStress[configKey])
-  end
-end
-
-
-Citizen.CreateThread(function()
-  while true do
-    Citizen.Wait(1000) 
-    relieveStress(IsPedSwimming, "on_swimming")
-    relieveStress(IsPedRunning, "on_running")
-    addStress(function()
-      return IsPedInAnyVehicle(playerPed, false) and GetEntitySpeed(GetVehiclePedIsIn(playerPed, false)) * 3.6 > 110
-    end, function(config)
-      TriggerServerEvent('hud:server:GainStress', math.random(config.min, config.max))
-    end, "on_fastdrive")
-    if Config.AddStress["on_shoot"].enable then
-      local weapon = GetSelectedPedWeapon(playerPed)
-      if weapon ~= `WEAPON_UNARMED` and IsPedShooting(playerPed) then
-        if math.random() < 0.15 and not IsWhitelistedWeaponStress(weapon) then
-          TriggerServerEvent('hud:server:GainStress', math.random(Config.AddStress["on_shoot"].min, Config.AddStress["on_shoot"].max))
-        end
-      end
-    end
-  end
+-- Variables
+---@diagnostic disable-next-line
+_playerPed = PlayerPedId() -- This being global or local soley depends on the scope of your script, if there is multiple client/*.lua(s) then make this global. 
+lib.onCache("ped", function(key)
+   _playerPed = key ---@diagnostic disable-line
 end)
 
-   
-   function IsWhitelistedWeaponStress(weapon)
-      if weapon then
-         for _, v in pairs(Config.WhitelistedWeaponStress) do
-            if weapon == v then
-               return true
-            end
-         end
-      end
-      return false
-   end
 
-   Citizen.CreateThread(function()
-   while true do
-      local ped = PlayerPedId()
-      if tonumber(stress) >= 100 then
-         local ShakeIntensity = GetShakeIntensity(stress)
-         local FallRepeat = math.random(2, 4)
-         local RagdollTimeout = (FallRepeat * 1750)
-         ShakeGameplayCam('SMALL_EXPLOSION_SHAKE', ShakeIntensity)
-         SetFlash(0, 0, 500, 3000, 500)
-   
-         if not IsPedRagdoll(ped) and IsPedOnFoot(ped) and not IsPedSwimming(ped) then
-            SetPedToRagdollWithFall(ped, RagdollTimeout, RagdollTimeout, 1, GetEntityForwardVector(ped), 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0)
-         end
-   
-         Wait(500)
-         for i=1, FallRepeat, 1 do
-            Wait(750)
-            DoScreenFadeOut(200)
-            Wait(1000)
-            DoScreenFadeIn(200)
-            ShakeGameplayCam('SMALL_EXPLOSION_SHAKE', ShakeIntensity)
-            SetFlash(0, 0, 200, 750, 200)
-         end
-      end
-   
-      if stress >= 50 then
-         local ShakeIntensity = GetShakeIntensity(stress)
-         ShakeGameplayCam('SMALL_EXPLOSION_SHAKE', ShakeIntensity)
-         SetFlash(0, 0, 500, 2500, 500)
-      end
-      Wait(GetEffectInterval(stress))
-   end
-   end)
-   
-   
-   function GetShakeIntensity(stresslevel)
-      local retval = 0.05
-      local Intensity = {
-         ["shake"] = {
-            [1] = {
-               min = 50,
-               max = 60,
-               intensity = 0.12,
-            },
-            [2] = {
-               min = 60,
-               max = 70,
-               intensity = 0.17,
-            },
-            [3] = {
-               min = 70,
-               max = 80,
-               intensity = 0.22,
-            },
-            [4] = {
-               min = 80,
-               max = 90,
-               intensity = 0.28,
-            },
-            [5] = {
-               min = 90,
-               max = 100,
-               intensity = 0.32,
-            },
-         }
-      }
-      for k, v in pairs(Intensity['shake']) do
-         if stresslevel >= v.min and stresslevel <= v.max then
-            retval = v.intensity
-            break
-         end
-      end
-      return retval
-   end
-   
-   function GetEffectInterval(stresslevel)
-      local EffectInterval = {
-         [1] = {
-            min = 50,
-            max = 60,
-            timeout = math.random(14000, 15000)
-         },
-         [2] = {
-            min = 60,
-            max = 70,
-            timeout = math.random(12000, 13000)
-         },
-         [3] = {
-            min = 70,
-            max = 80,
-            timeout = math.random(10000, 11000)
-         },
-         [4] = {
-            min = 80,
-            max = 90,
-            timeout = math.random(8000, 9000)
-         },
-         [5] = {
-            min = 90,
-            max = 100,
-            timeout = math.random(6000, 7000)
-         }
-      }
-      local retval = 10000
-      for k, v in pairs(EffectInterval) do
-         if stresslevel >= v.min and stresslevel <= v.max then
-            retval = v.timeout
-            break
-         end
-      end
-      return retval
-   end
-   
-   RegisterNetEvent('hud:client:UpdateStress', function(newStress) -- Add this event with adding stress elsewhere
-   stress = newStress
-   SendNUIMessage({
-      data = 'STRESS',
-      stress = math.ceil(newStress),
-   })
-   end)
-   
-   RegisterNetEvent('esx_basicneeds:onEat')
-   AddEventHandler('esx_basicneeds:onEat', function()
-   if Config.RemoveStress["on_eat"].enable then
-      local val = math.random(Config.RemoveStress["on_eat"].min, Config.RemoveStress["on_eat"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   
-   RegisterNetEvent('consumables:client:Eat')
-   AddEventHandler('consumables:client:Eat', function()
-   if Config.RemoveStress["on_eat"].enable then
-      local val = math.random(Config.RemoveStress["on_eat"].min, Config.RemoveStress["on_eat"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   
-   
-   RegisterNetEvent('consumables:client:Drink')
-   AddEventHandler('consumables:client:Drink', function()
-   if Config.RemoveStress["on_drink"].enable then
-      local val = math.random(Config.RemoveStress["on_drink"].min, Config.RemoveStress["on_drink"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   RegisterNetEvent('consumables:client:DrinkAlcohol')
-   AddEventHandler('consumables:client:DrinkAlcohol', function()
-   if Config.RemoveStress["on_drink"].enable then
-      local val = math.random(Config.RemoveStress["on_drink"].min, Config.RemoveStress["on_drink"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   
-   RegisterNetEvent('devcore_needs:client:StartEat')
-   AddEventHandler('devcore_needs:client:StartEat', function()
-   if Config.RemoveStress["on_eat"].enable then
-      local val = math.random(Config.RemoveStress["on_eat"].min, Config.RemoveStress["on_eat"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   RegisterNetEvent('devcore_needs:client:DrinkShot')
-   AddEventHandler('devcore_needs:client:DrinkShot', function()
-   if Config.RemoveStress["on_drink"].enable then
-      local val = math.random(Config.RemoveStress["on_drink"].min, Config.RemoveStress["on_drink"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   
-   RegisterNetEvent('devcore_needs:client:StartDrink')
-   AddEventHandler('devcore_needs:client:StartDrink', function()
-   if Config.RemoveStress["on_drink"].enable then
-      local val = math.random(Config.RemoveStress["on_drink"].min, Config.RemoveStress["on_drink"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   
-   RegisterNetEvent('esx_optionalneeds:onDrink')
-   AddEventHandler('esx_optionalneeds:onDrink', function()
-   if Config.RemoveStress["on_drink"].enable then
-      local val = math.random(Config.RemoveStress["on_drink"].min, Config.RemoveStress["on_drink"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   
-   
-   RegisterNetEvent('esx_basicneeds:onDrink')
-   AddEventHandler('esx_basicneeds:onDrink', function()
-   if Config.RemoveStress["on_drink"].enable then
-      local val = math.random(Config.RemoveStress["on_drink"].min, Config.RemoveStress["on_drink"].max)
-      TriggerServerEvent('hud:server:RelieveStress', val)
-   end
-   end)
-   
-   AddEventHandler('esx:onPlayerDeath', function()
-   TriggerServerEvent('hud:server:RelieveStress', 10000)
-   end)
-   
-   RegisterNetEvent('hospital:client:RespawnAtHospital')
-   AddEventHandler('hospital:client:RespawnAtHospital', function()
-   TriggerServerEvent('hud:server:RelieveStress', 10000)
-   end)
-   
---STRESS
+
+
+
+
+SendNUIMessage({
+   data = 'STRESS',
+   stress = 0,
+})
 
 
 
 Citizen.CreateThread(function()
    while true do
       Citizen.Wait(150)
-      local microphone = NetworkIsPlayerTalking(PlayerId()) 
-      SendNUIMessage({
-         data = "MICROPHONE",
-         variable = microphone and true or false 
-      })
+
    end
 end)
 
@@ -348,20 +169,20 @@ function getPlayerData()
 end
 
 
-Citizen.CreateThread(function()
-   -- if Config.Framework == "ESX" or Config.Framework == "NewESX" then     
-         while true do
-         Citizen.Wait(1)
-         HideHudComponentThisFrame(6) -- VEHICLE_NAME
-         HideHudComponentThisFrame(7) -- AREA_NAME
-         HideHudComponentThisFrame(8) -- VEHICLE_CLASS
-         HideHudComponentThisFrame(9) -- STREET_NAME
-         HideHudComponentThisFrame(3) -- CASH
-         HideHudComponentThisFrame(4) -- MP_CASH
-         DisplayAmmoThisFrame(false)
-      end
-   -- end
-end)
+-- Citizen.CreateThread(function()
+--    -- -- if Config.Framework == "ESX" or Config.Framework == "NewESX" then     
+--    --    while true do
+--    --       Citizen.Wait(1)
+--    --       HideHudComponentThisFrame(6) -- VEHICLE_NAME
+--    --       HideHudComponentThisFrame(7) -- AREA_NAME
+--    --       HideHudComponentThisFrame(8) -- VEHICLE_CLASS
+--    --       HideHudComponentThisFrame(9) -- STREET_NAME
+--    --       HideHudComponentThisFrame(3) -- CASH
+--    --       HideHudComponentThisFrame(4) -- MP_CASH
+--    --       DisplayAmmoThisFrame(false)
+--    --    end
+--    -- -- end
+-- end)
 
 if Config.Framework == "ESX" or Config.Framework == "NewESX" then
 
@@ -415,10 +236,11 @@ Citizen.CreateThread(function()
    local LastStreetName1, LastStreetName2 = nil, nil
    while true do
       Citizen.Wait(2000)
-     local Coords = GetEntityCoords(PlayerPedId())
+     local Coords = GetEntityCoords(_playerPed)
      local Street1, Street2 = GetStreetNameAtCoord(Coords.x, Coords.y, Coords.z, Citizen.ResultAsInteger(), Citizen.ResultAsInteger())
      local StreetName1 = GetLabelText(GetNameOfZone(Coords.x, Coords.y, Coords.z))
      local StreetName2 = GetStreetNameFromHashKey(Street1)
+
      if StreetName1 ~= LastStreetName1 or StreetName2 ~= LastStreetName2 then
        if StreetName1 ~= nil and StreetName1 ~= "" and StreetName2 ~= nil and StreetName2 ~= "" then
          SendNUIMessage({
@@ -429,15 +251,11 @@ Citizen.CreateThread(function()
          LastStreetName1, LastStreetName2 = StreetName1, StreetName2
        end
      end
-     local wait = IsPedInAnyVehicle(PlayerPedId()) and 500 or 2000
+     local wait = IsPedInAnyVehicle(_playerPed) and 500 or 2000
      Citizen.Wait(wait)
    end
- end)
- 
-local lastAmmo = nil
-local lastMaxAmmo = nil
-local displayAmmo = false
-local currentWeaponName = ""
+end)
+
 
 local weapons = {
 --Melee
@@ -575,47 +393,48 @@ local function getWeaponNameFromHash(hash)
 end
 
 
-Citizen.CreateThread(function()
-   local lastAmmo = nil
-   local lastMaxAmmo = nil
-   local displayAmmo = false
-   while true do
-       Citizen.Wait(200)
-       local playerPed = PlayerPedId()
-       local _, weaponHash = GetCurrentPedWeapon(playerPed)
-       local currentWeaponName = getWeaponNameFromHash(weaponHash) 
-       if IsPedArmed(playerPed, 7) then
-           SendNUIMessage({
-               data = 'WEAPON',
-               weapon = currentWeaponName,
-               stats = true
-           })
-           local _, ammoClip = GetAmmoInClip(playerPed, weaponHash)
-           local ammoTotal = GetAmmoInPedWeapon(playerPed, weaponHash)
-           local ammoRemaining = ammoTotal - ammoClip
-           if not displayAmmo then
-               displayAmmo = true
-           end
-           if IsControlPressed(0, 24) or lastAmmo ~= ammoClip or lastMaxAmmo ~= ammoTotal then
-               SendNUIMessage({
-                   data = 'AMMO',
-                   ammo = ammoClip,
-                   clip = ammoRemaining
-               })
-               lastAmmo = ammoClip
-               lastMaxAmmo = ammoTotal
-               Citizen.Wait(100)
-           end
-       else
-           SendNUIMessage({
-               data = 'WEAPON',
-               weapon = currentWeaponName,
-               stats = false
-           })
-           displayAmmo = false
-       end
-   end
-end)
+-- Citizen.CreateThread(function()
+--    local lastAmmo = nil
+--    local lastMaxAmmo = nil
+--    local displayAmmo = false
+--    while true do
+--        Citizen.Wait(200)
+--        local playerPed = _playerPed
+--        local _, weaponHash = GetCurrentPedWeapon(playerPed)
+--        local currentWeaponName = getWeaponNameFromHash(weaponHash) 
+--        if IsPedArmed(playerPed, 7) then
+--            SendNUIMessage({
+--                data = 'WEAPON',
+--                weapon = currentWeaponName,
+--                stats = true
+--            })
+           
+--            local _, ammoClip = GetAmmoInClip(playerPed, weaponHash)
+--            local ammoTotal = GetAmmoInPedWeapon(playerPed, weaponHash)
+--            local ammoRemaining = ammoTotal - ammoClip
+--            if not displayAmmo then
+--                displayAmmo = true
+--            end
+--            if IsControlPressed(0, 24) or lastAmmo ~= ammoClip or lastMaxAmmo ~= ammoTotal then
+--                SendNUIMessage({
+--                    data = 'AMMO',
+--                    ammo = ammoClip,
+--                    clip = ammoRemaining
+--                })
+--                lastAmmo = ammoClip
+--                lastMaxAmmo = ammoTotal
+--                Citizen.Wait(100)
+--            end
+--        else
+--            SendNUIMessage({
+--                data = 'WEAPON',
+--                weapon = currentWeaponName,
+--                stats = false
+--            })
+--            displayAmmo = false
+--        end
+--    end
+-- end)
 
 -- Seatbelt
 
@@ -633,24 +452,22 @@ end
 RegisterKeyMapping('seatbelt', 'Toggle Seatbelt', 'keyboard', Config.SeatbeltControl)
 
 RegisterCommand('seatbelt', function()
-  local playerPed = PlayerPedId()
-  if IsPedInAnyVehicle(playerPed, false) then
-     local class = GetVehicleClass(GetVehiclePedIsUsing(playerPed))
-     if class ~= 8 and class ~= 13 and class ~= 14 then
-        if seatbeltOn then
-           -- If you want, you can put a notification belt removed information:
-        else
-           -- If you want, you can put a notification belt buckled information:
-        end
-        seatbeltOn = not seatbeltOn
-     end
-  end
+   if IsPedInAnyVehicle(_playerPed, false) then
+      local class = GetVehicleClass(GetVehiclePedIsUsing(_playerPed))
+      if class ~= 8 and class ~= 13 and class ~= 14 then
+         if seatbeltOn then
+            -- If you want, you can put a notification belt removed information:
+         else
+            -- If you want, you can put a notification belt buckled information:
+         end
+         seatbeltOn = not seatbeltOn
+      end
+   end
 end, false)
 
 Citizen.CreateThread(function()
   while true do
-     local playerPed = PlayerPedId()
-     local Veh = GetVehiclePedIsIn(playerPed, false)
+     local Veh = GetVehiclePedIsIn(_playerPed, false)
      local isCarHud = true 
 
      if isCarHud then
@@ -663,12 +480,12 @@ Citizen.CreateThread(function()
 
         if speedBuffer[2] and GetEntitySpeedVector(Veh, true).y > 1.0  and speedBuffer[1] > 15 and (speedBuffer[2] - speedBuffer[1]) > (speedBuffer[1] * 0.255) then
            if not seatbeltOn then
-              local co = GetEntityCoords(playerPed)
-              local fw = Fwv(playerPed)
-              SetEntityCoords(playerPed, co.x + fw.x, co.y + fw.y, co.z - 0.47, true, true, true)
-              SetEntityVelocity(playerPed, velBuffer[2].x, velBuffer[2].y, velBuffer[2].z)
+              local co = GetEntityCoords(_playerPed)
+              local fw = Fwv(_playerPed)
+              SetEntityCoords(_playerPed, co.x + fw.x, co.y + fw.y, co.z - 0.47, true, true, true)
+              SetEntityVelocity(_playerPed, velBuffer[2].x, velBuffer[2].y, velBuffer[2].z)
               Wait(500)
-              SetPedToRagdoll(playerPed, 1000, 1000, 0, 0, 0, 0)
+              SetPedToRagdoll(_playerPed, 1000, 1000, 0, 0, 0, 0)
               seatbeltOn = false
            end
         end
@@ -678,26 +495,6 @@ Citizen.CreateThread(function()
      Wait(0)
   end
 end)
-
-Citizen.CreateThread(function()
-   while true do
-      Citizen.Wait(650)
-      if IsPauseMenuActive() and not pauseActive then
-         pauseActive = true
-         SendNUIMessage({
-            data = 'EXIT',
-            args = false
-         })
-      end
-      if not IsPauseMenuActive() and pauseActive then
-         pauseActive = false
-         SendNUIMessage({
-            data = 'EXIT',
-            args = true
-         })
-      end
-   end
-   end)
 
 -- Seatbelt 
 
@@ -712,12 +509,11 @@ local LastData = {
 
  Citizen.CreateThread(function()
     while true do
-        Citizen.Wait(100)
-        local ped = PlayerPedId()
-        local vehicle = GetVehiclePedIsIn(ped, false)
-        if IsPedInVehicle(ped, vehicle, true) and not pauseActive then
+        Citizen.Wait(50)
+        local vehicle = GetVehiclePedIsIn(_playerPed, false)
+        if IsPedInVehicle(_playerPed, vehicle, true) and not pauseActive then
             SendNUIMessage({ data = 'MAP', type = Config.Map})
-            local LightVal, LightLights, LightHighlights = GetVehicleLightsState(vehicle)
+            local _, LightLights, LightHighlights = GetVehicleLightsState(vehicle)
             local Light = LightLights == 1 or LightHighlights == 1
             local Speed, Rpm, Fuel, Engine, Seatbelt, Gear = GetEntitySpeed(vehicle), GetVehicleCurrentRpm(vehicle), getFuelLevel(vehicle), GetVehicleEngineHealth(vehicle), seatbeltOn, GetVehicleCurrentGear(vehicle)
             DisplayRadar(true)
@@ -749,14 +545,15 @@ local LastData = {
     end
  end)
 
- local lastFuelUpdate = 0
+
+local lastFuelUpdate = 0
 function getFuelLevel(vehicle)
-    local updateTick = GetGameTimer()
-    if (updateTick - lastFuelUpdate) > 2000 then
-        lastFuelUpdate = updateTick
-        LastFuel = math.floor(Config.GetVehFuel(vehicle))
-    end
-    return LastFuel
+   local updateTick = GetGameTimer()
+   if (updateTick - lastFuelUpdate) > 2000 then
+      lastFuelUpdate = updateTick
+      LastFuel = math.floor(Config.GetVehFuel(vehicle))
+   end
+   return LastFuel
 end
 
 
@@ -769,101 +566,160 @@ function sendPlayerStats(ped)
     SendNUIMessage({ data = 'HEALTH', health = calculateHealth(ped) })
     SendNUIMessage({ data = 'ARMOR',  armor = GetPedArmour(ped) })
  end
- 
- Citizen.CreateThread(function()
-    while true do
-       Citizen.Wait(1000)
-       local ped = PlayerPedId()
-       sendPlayerStats(ped)
-       Citizen.Wait(2500)
-    end
- end)
 
+Citizen.CreateThread(function()
+   local lastAmmo = nil
+   local lastMaxAmmo = nil
+   local displayAmmo = false
 
- Citizen.CreateThread(function()
-   local wait, LastOxygen
    while true do
-       local Player = PlayerId()
-       local PlayerPed = GetPlayerPed(Player) 
-       local newoxygen = GetPlayerSprintStaminaRemaining(Player)
+      Citizen.Wait(200)
+      -- Update Health / Armor And Send To UI
+      sendPlayerStats(_playerPed)
 
-       if IsPedInAnyVehicle(PlayerPed) then 
-           wait = 2100
-       else
-           if LastOxygen ~= newoxygen then
-               wait = 125
-               if IsEntityInWater(PlayerPed) then 
-                   oxygen = GetPlayerUnderwaterTimeRemaining(Player) * 10
-               else
-                   oxygen = 100 - newoxygen 
-               end
-               LastOxygen = newoxygen
+      -- Handle Pause Menu Logic
+      if IsPauseMenuActive() and not pauseActive then
+         pauseActive = true
+         SendNUIMessage({
+            data = 'EXIT',
+            args = false
+         })
+      end
+      if not IsPauseMenuActive() and pauseActive then
+         pauseActive = false
+         SendNUIMessage({
+            data = 'EXIT',
+            args = true
+         })
+      end
+
+      local _, weaponHash = GetCurrentPedWeapon(_playerPed)
+      local currentWeaponName = getWeaponNameFromHash(weaponHash) 
+      if IsPedArmed(_playerPed, 7) then
+         SendNUIMessage({
+               data = 'WEAPON',
+               weapon = currentWeaponName,
+               stats = true
+         })
+         
+         local _, ammoClip = GetAmmoInClip(_playerPed, weaponHash)
+         local ammoTotal = GetAmmoInPedWeapon(_playerPed, weaponHash)
+         local ammoRemaining = ammoTotal - ammoClip
+         if not displayAmmo then
+               displayAmmo = true
+         end
+         if IsControlPressed(0, 24) or lastAmmo ~= ammoClip or lastMaxAmmo ~= ammoTotal then
                SendNUIMessage({
-                   data = 'OXYGEN',
-                   oxygen = math.ceil(oxygen),
+                  data = 'AMMO',
+                  ammo = ammoClip,
+                  clip = ammoRemaining
                })
-           else
-               wait = 1850
-           end
-       end
-       Citizen.Wait(wait)
+               lastAmmo = ammoClip
+               lastMaxAmmo = ammoTotal
+               Citizen.Wait(100)
+         end
+      else
+         SendNUIMessage({
+               data = 'WEAPON',
+               weapon = currentWeaponName,
+               stats = false
+         })
+         displayAmmo = false
+      end
+
+      local microphone = NetworkIsPlayerTalking(PlayerId()) 
+      SendNUIMessage({
+         data = "MICROPHONE",
+         variable = microphone and true or false 
+      })
    end
 end)
 
 
- Citizen.CreateThread(function()
-    Citizen.Wait(100)
-    if Config.Map == 'rounded' then 
-        local defaultAspectRatio = 1920/1080 -- Sabit oran
-        local resolutionX, resolutionY = GetActiveScreenResolution()
-        local aspectRatio = resolutionX/resolutionY
-        local minimapOffset = 0
-        
-        if aspectRatio > defaultAspectRatio then
+Citizen.CreateThread(function()
+   local wait, LastOxygen
+   while true do
+      local Player = PlayerId()
+      local newoxygen = GetPlayerSprintStaminaRemaining(Player)
+
+      if IsPedInAnyVehicle(_playerPed) then 
+         wait = 2100
+      else
+         if LastOxygen ~= newoxygen then
+            wait = 125
+            if IsEntityInWater(_playerPed) then 
+               oxygen = GetPlayerUnderwaterTimeRemaining(Player) * 10
+            else
+               oxygen = 100 - newoxygen 
+            end
+            LastOxygen = newoxygen
+            SendNUIMessage({
+               data = 'OXYGEN',
+               oxygen = math.ceil(oxygen),
+            })
+         else
+            wait = 1850
+         end
+      end
+      Citizen.Wait(wait)
+   end
+end)
+
+
+Citizen.CreateThread(function()
+   Citizen.Wait(100)
+   if Config.Map == 'rounded' then 
+      local defaultAspectRatio = 1920/1080 -- Sabit oran
+      local resolutionX, resolutionY = GetActiveScreenResolution()
+      local aspectRatio = resolutionX/resolutionY
+      local minimapOffset = 0
+      
+      if aspectRatio > defaultAspectRatio then
             minimapOffset = ((defaultAspectRatio-aspectRatio)/3.6)-0.008
-        end
-       RequestStreamedTextureDict("circlemap", false)
-       while not HasStreamedTextureDictLoaded("circlemap") do
-           Wait(150)
-       end
-       SetMinimapClipType(1)
-       AddReplaceTexture("platform:/textures/graphics", "radarmasksm", "circlemap", "radarmasksm")
-       AddReplaceTexture("platform:/textures/graphics", "radarmask1g", "circlemap", "radarmasksm")
-       SetMinimapComponentPosition("minimap", "L", "B", 0.00999 + minimapOffset, -0.085 - minimapOffset - 0.01, 0.15, 0.170); 
-       SetMinimapComponentPosition("minimap_mask", "L", "B", 0.2125 + minimapOffset, -0.045 - minimapOffset - 0.01, 0.065, 0.20); 
-       SetMinimapComponentPosition('minimap_blur', 'L', 'B', 0.024 + minimapOffset, 0.009 - minimapOffset - 0.060, 0.185, 0.290); 
-       SetBlipAlpha(GetNorthRadarBlip(), 0)
-       SetMinimapClipType(1)
-       SetRadarBigmapEnabled(true, false)
-       Wait(0)
-       SetRadarBigmapEnabled(false, false)
-       
-    else
-       local defaultAspectRatio = 1920/1080 -- Don't change this.
-       local resolutionX, resolutionY = GetActiveScreenResolution()
-       local aspectRatio = resolutionX/resolutionY
-       local minimapOffset = 0
-       if aspectRatio > defaultAspectRatio then
-           minimapOffset = ((defaultAspectRatio-aspectRatio)/3.6)-0.008
-       end
-       RequestStreamedTextureDict("squaremap", false)
-       while not HasStreamedTextureDictLoaded("squaremap") do
-           Wait(150)
-       end
+      end
    
-       SetMinimapClipType(0)
-       AddReplaceTexture("platform:/textures/graphics", "radarmasksm", "squaremap", "radarmasksm")
-       AddReplaceTexture("platform:/textures/graphics", "radarmask1g", "squaremap", "radarmasksm")
-       SetMinimapComponentPosition("minimap", "L", "B", 0.0 + minimapOffset, -0.099, 0.1638, 0.183) -- Burada -0.047'den -0.027'ye artırıldı
-       SetMinimapComponentPosition("minimap_mask", "L", "B", 0.0 + minimapOffset, 0.02, 0.128, 0.20) -- Burada 0.0'dan 0.02'ye artırıldı
-       SetMinimapComponentPosition('minimap_blur', 'L', 'B', -0 + minimapOffset, -0.055, 0.245, 0.300) -- Burada 0.025'ten 0.045'e artırıldı
+      RequestStreamedTextureDict("circlemap", false)
+      while not HasStreamedTextureDictLoaded("circlemap") do
+         Wait(150)
+      end
+      SetMinimapClipType(1)
+      AddReplaceTexture("platform:/textures/graphics", "radarmasksm", "circlemap", "radarmasksm")
+      AddReplaceTexture("platform:/textures/graphics", "radarmask1g", "circlemap", "radarmasksm")
+      SetMinimapComponentPosition("minimap", "L", "B", 0.00999 + minimapOffset, -0.085 - minimapOffset - 0.01, 0.15, 0.170); 
+      SetMinimapComponentPosition("minimap_mask", "L", "B", 0.2125 + minimapOffset, -0.045 - minimapOffset - 0.01, 0.065, 0.20); 
+      SetMinimapComponentPosition('minimap_blur', 'L', 'B', 0.024 + minimapOffset, 0.009 - minimapOffset - 0.060, 0.185, 0.290); 
+      SetBlipAlpha(GetNorthRadarBlip(), 0)
+      SetMinimapClipType(1)
+      SetRadarBigmapEnabled(true, false)
+      Wait(0)
+      SetRadarBigmapEnabled(false, false)
+      
+   else
+      local defaultAspectRatio = 1920/1080 -- Don't change this.
+      local resolutionX, resolutionY = GetActiveScreenResolution()
+      local aspectRatio = resolutionX/resolutionY
+      local minimapOffset = 0
+      if aspectRatio > defaultAspectRatio then
+         minimapOffset = ((defaultAspectRatio-aspectRatio)/3.6)-0.008
+      end
+      RequestStreamedTextureDict("squaremap", false)
+      while not HasStreamedTextureDictLoaded("squaremap") do
+         Wait(150)
+      end
+   
+      SetMinimapClipType(0)
+      AddReplaceTexture("platform:/textures/graphics", "radarmasksm", "squaremap", "radarmasksm")
+      AddReplaceTexture("platform:/textures/graphics", "radarmask1g", "squaremap", "radarmasksm")
+      SetMinimapComponentPosition("minimap", "L", "B", 0.0 + minimapOffset, -0.099, 0.1638, 0.183) -- Burada -0.047'den -0.027'ye artırıldı
+      SetMinimapComponentPosition("minimap_mask", "L", "B", 0.0 + minimapOffset, 0.02, 0.128, 0.20) -- Burada 0.0'dan 0.02'ye artırıldı
+      SetMinimapComponentPosition('minimap_blur', 'L', 'B', -0 + minimapOffset, -0.055, 0.245, 0.300) -- Burada 0.025'ten 0.045'e artırıldı
 
    
-       SetBlipAlpha(GetNorthRadarBlip(), 0)
-       SetRadarBigmapEnabled(true, false)
-       SetMinimapClipType(0)
-       Wait(0)
-       SetRadarBigmapEnabled(false, false)
-    end
- end)
+      SetBlipAlpha(GetNorthRadarBlip(), 0)
+      SetRadarBigmapEnabled(true, false)
+      SetMinimapClipType(0)
+      Wait(0)
+      SetRadarBigmapEnabled(false, false)
+   end
+end)
 

@@ -273,6 +273,17 @@ return {
             event = "ND_Police:unziptie"
 		}
 	},
+	["nitrous"] = {
+		label = "Nitrous",
+			description = "Blake's fucking dream.",
+			weight = 8000,
+			consume = 1,
+			stack = false,
+			close = true,
+			-- client = {
+			-- 	event = "ND_Police:unziptie"
+			-- }
+		},
     ["handcuffkey"] = {
         label = "Handcuff key",
         weight = 10,

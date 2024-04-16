@@ -149,6 +149,7 @@ const app = new Vue({
         seatbelt: item.seatbelt,
         engine:item.engine,
         noss:this.hud.speedometer.noss,
+        // Add Reverse:
         gear: item.gear === 0 ? 'N' : item.gear
       };
     },
@@ -373,7 +374,7 @@ const app = new Vue({
       formattedAmmoDisplay() {
         const ammo = this.player.weapon.ammo;
         const clip = this.player.weapon.clip;
-        const commonStyle = 'font-family="Proxima Nova" font-size="16" font-weight="bold"';
+        const commonStyle = 'font-family="Mohave" font-size="16" font-weight="bold"';
     
         if (ammo < 99) {
           return `<tspan ${commonStyle}>${clip} / ${ammo}</tspan>`;

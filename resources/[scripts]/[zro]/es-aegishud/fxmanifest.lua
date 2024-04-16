@@ -7,19 +7,27 @@ repository 'https://discord.com/invite/EkwWvFS'
 
 game "gta5"
 
+dependencies {
+    'ox_lib',
+    -- 'disable_resource', -- Line this in if you want to turn this resource off from starting.
+}
+
+shared_scripts {
+	'@ox_lib/init.lua',
+    'main/shared.lua',
+}
+
+
 client_script { 
-"main/client.lua",
-"main/nitro_cl.lua"
+    "main/client.lua",
+    "main/nitro_cl.lua"
 }
 
 server_script {
-'@mysql-async/lib/MySQL.lua',
-"main/server.lua",
-"main/nitro_sv.lua"
+    '@mysql-async/lib/MySQL.lua',
+    "main/server.lua",
+    "main/nitro_sv.lua"
 } 
-
-shared_script "main/shared.lua"
-
 
 ui_page "index.html"
 

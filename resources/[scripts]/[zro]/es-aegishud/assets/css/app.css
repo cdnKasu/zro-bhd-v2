@@ -1,19 +1,16 @@
 @font-face {
-  font-family: "Proxima Nova";
-  src: url("/assets/font/Proxima_Nova_Light.otf") format("opentype");
+  font-family: "Mohave";
+  src: url('https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&&display=swap') format("opentype");
 }
-@font-face {
-  font-family: "Proxima Nova Menu";
-  src: url("/assets/font/ProximaNova-ExtrabldIt.otf") format("opentype");
-}
+
 .font-proxima-nova {
-  font-family: "Proxima Nova", sans-serif;
+  font-family: "Mohave", sans-serif;
 }
 
 .number {
   transition: fill-opacity 0.5s ease;
   white-space: pre;
-  font-family: "Proxima Nova";
+  font-family: "Mohave";
   font-size: 12px;
   letter-spacing: 0px;
 }
