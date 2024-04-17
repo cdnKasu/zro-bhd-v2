@@ -22,7 +22,11 @@ local createdAptCooldowns = {}
 local function ClearCooldowns(time)
     for k, v in pairs(createdAptCooldowns) do
         if v.active then
-            if v.time - Config.AptCreateCooldown >= time then
+            if not v.time then
+                table.remove(createdAptCooldowns, k)
+            end
+
+            if v.time and v.time - Config.AptCreateCooldown >= time then
                 table.remove(createdAptCooldowns, k)
             end
         else
@@ -478,7 +482,8 @@ AddEventHandler("onResourceStart", function(resName)
         CreateThread(function ()
             while true do
                 Wait(60000 * 5)
-                ClearCooldowns(os.time())
+                local curTime = os.time() or 0
+                ClearCooldowns(curTime)
             end
         end)
     end
