@@ -13,28 +13,13 @@ local SetMinimapComponentPosition = SetMinimapComponentPosition
 local IsPedInAnyVehicle = IsPedInAnyVehicle
 local GetEntitySpeed = GetEntitySpeed
 local GetVehiclePedIsIn = GetVehiclePedIsIn
-local GetSelectedPedWeapon = GetSelectedPedWeapon
-local IsPedShooting = IsPedShooting
-local GetShakeIntensity = GetShakeIntensity
-local ShakeGameplayCam = ShakeGameplayCam
-local SetFlash = SetFlash
-local IsPedRagdoll = IsPedRagdoll
-local IsPedOnFoot = IsPedOnFoot
-local IsPedSwimming = IsPedSwimming
-local SetPedToRagdollWithFall = SetPedToRagdollWithFall
-local GetEntityForwardVector = GetEntityForwardVector
-local DoScreenFadeOut = DoScreenFadeOut
-local DoScreenFadeIn = DoScreenFadeIn
 local NetworkIsPlayerTalking = NetworkIsPlayerTalking
 local SendNUIMessage = SendNUIMessage
-local HideHudComponentThisFrame = HideHudComponentThisFrame
-local DisplayAmmoThisFrame = DisplayAmmoThisFrame
 local GetEntityCoords = GetEntityCoords
 local GetStreetNameAtCoord = GetStreetNameAtCoord
 local GetLabelText = GetLabelText
 local GetNameOfZone = GetNameOfZone
 local GetStreetNameFromHashKey = GetStreetNameFromHashKey
-local IsPedInAnyVehicle = IsPedInAnyVehicle
 local GetHashKey = joaat
 local IsPedArmed = IsPedArmed
 local GetAmmoInClip = GetAmmoInClip
@@ -44,7 +29,6 @@ local GetEntityHeading = GetEntityHeading
 local GetVehicleClass = GetVehicleClass
 local GetVehiclePedIsUsing = GetVehiclePedIsUsing
 local DisableControlAction = DisableControlAction
-local GetEntitySpeed = GetEntitySpeed
 local GetEntityVelocity = GetEntityVelocity
 local GetEntitySpeedVector = GetEntitySpeedVector
 local SetEntityVelocity = SetEntityVelocity
@@ -66,12 +50,8 @@ local GetActiveScreenResolution = GetActiveScreenResolution
 local RequestStreamedTextureDict = RequestStreamedTextureDict
 local HasStreamedTextureDictLoaded = HasStreamedTextureDictLoaded
 local SetMinimapClipType = SetMinimapClipType
-local AddReplaceTexture = AddReplaceTexture
-local SetMinimapComponentPosition = SetMinimapComponentPosition
 local SetBlipAlpha = SetBlipAlpha
 local GetNorthRadarBlip = GetNorthRadarBlip
-local SetMinimapClipType = SetMinimapClipType
-local SetRadarBigmapEnabled = SetRadarBigmapEnabled
 
 -- Imports
 _resourceName = GetCurrentResourceName() ---@diagnostic disable-line
@@ -508,51 +488,51 @@ end)
 -- Seatbelt 
 
 local LastData = {
-    Speed = 0,
-    Rpm = 0,
-    Fuel = 0,
-    Engine = false,
-    Light = false,
-    Seatbelt = false,
- }
+   Speed = 0,
+   Rpm = 0,
+   Fuel = 0,
+   Engine = false,
+   Light = false,
+   Seatbelt = false,
+}
 
- Citizen.CreateThread(function()
-    while true do
-        Citizen.Wait(50)
-        local vehicle = GetVehiclePedIsIn(_playerPed, false)
-        if IsPedInVehicle(_playerPed, vehicle, true) and not pauseActive then
-            SendNUIMessage({ data = 'MAP', type = Config.Map})
-            local _, LightLights, LightHighlights = GetVehicleLightsState(vehicle)
-            local Light = LightLights == 1 or LightHighlights == 1
-            local Speed, Rpm, Fuel, Engine, Seatbelt, Gear = GetEntitySpeed(vehicle), GetVehicleCurrentRpm(vehicle), getFuelLevel(vehicle), GetVehicleEngineHealth(vehicle), seatbeltOn, GetVehicleCurrentGear(vehicle)
-            DisplayRadar(true)
-            if LastData.Speed ~= Speed or LastData.Gear ~= Gear or LastData.Rpm ~= Rpm or LastData.Fuel ~= Fuel or LastData.Engine ~= Engine or LastData.Light ~= Light or LastData.Seatbelt ~= Seatbelt then
-               if Engine < 500 then 
-                  Engine = false 
-               else
-                  Engine = true 
-               end
-                SendNUIMessage({
-                    data = 'CAR',
-                    speed = math.floor(Speed * Config.Percentage),
-                    rpm = math.ceil(Rpm * 510),
-                    fuel = Fuel,
-                    gear = Gear,
-                    engine = Engine,
-                    state = Light,
-                    seatbelt = Seatbelt,
-                })
-                LastData.Speed, LastData.Rpm, LastData.Fuel, LastData.Engine, LastData.Light, LastData.Seatbelt, LastData.Gear = Speed, Rpm, Fuel, Engine, Light, Seatbelt, Gear
+Citizen.CreateThread(function()
+   while true do
+      Citizen.Wait(50)
+      local vehicle = GetVehiclePedIsIn(_playerPed, false)
+      if IsPedInVehicle(_playerPed, vehicle, true) and not pauseActive then
+         SendNUIMessage({ data = 'MAP', type = Config.Map})
+         local _, LightLights, LightHighlights = GetVehicleLightsState(vehicle)
+         local Light = LightLights == 1 or LightHighlights == 1
+         local Speed, Rpm, Fuel, Engine, Seatbelt, Gear = GetEntitySpeed(vehicle), GetVehicleCurrentRpm(vehicle), getFuelLevel(vehicle), GetVehicleEngineHealth(vehicle), seatbeltOn, GetVehicleCurrentGear(vehicle)
+         DisplayRadar(true)
+         if LastData.Speed ~= Speed or LastData.Gear ~= Gear or LastData.Rpm ~= Rpm or LastData.Fuel ~= Fuel or LastData.Engine ~= Engine or LastData.Light ~= Light or LastData.Seatbelt ~= Seatbelt then
+            if Engine < 500 then 
+               Engine = false 
+            else
+               Engine = true 
             end
-        else
-            SendNUIMessage({data = 'CIVIL'})
-            DisplayRadar(false)
-            SetRadarBigmapEnabled(false, false)
-            SetRadarZoom(1000)
-            Citizen.Wait(500)
-        end
-    end
- end)
+            SendNUIMessage({
+               data = 'CAR',
+               speed = math.floor(Speed * Config.Percentage),
+               rpm = math.ceil(Rpm * 510),
+               fuel = Fuel,
+               gear = Gear,
+               engine = Engine,
+               state = Light,
+               seatbelt = Seatbelt,
+            })
+            LastData.Speed, LastData.Rpm, LastData.Fuel, LastData.Engine, LastData.Light, LastData.Seatbelt, LastData.Gear = Speed, Rpm, Fuel, Engine, Light, Seatbelt, Gear
+         end
+      else
+         SendNUIMessage({data = 'CIVIL'})
+         DisplayRadar(false)
+         SetRadarBigmapEnabled(false, false)
+         SetRadarZoom(1000)
+         Citizen.Wait(500)
+      end
+   end
+end)
 
 
 local lastFuelUpdate = 0

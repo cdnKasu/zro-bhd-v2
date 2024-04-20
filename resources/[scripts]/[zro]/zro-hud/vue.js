@@ -196,10 +196,10 @@ const app = new Vue({
       });
     },
 
-    formatCurrency(value, currencySymbol = '$', delimiter = '.') {
+    formatCurrency(value, currencySymbol = '$', delimiter = ',') {
       value = parseFloat(value);
       let formattedValue = value.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, delimiter);
-      return formattedValue + currencySymbol;
+      return currencySymbol + formattedValue;
     },
     
     triggerAnimation() {
@@ -374,16 +374,16 @@ const app = new Vue({
       formattedAmmoDisplay() {
         const ammo = this.player.weapon.ammo;
         const clip = this.player.weapon.clip;
-        const commonStyle = 'font-family="Mohave" font-size="16" font-weight="bold"';
+        const commonStyle = 'font-family="Mohave" font-size="16" font-weight="300"';
     
         if (ammo < 99) {
-          return `<tspan ${commonStyle}>${clip} / ${ammo}</tspan>`;
+          return `<tspan ${commonStyle}>${ammo} / ${clip}</tspan>`;
         } else {
-          return `<tspan ${commonStyle}>${clip} / ${ammo}</tspan>`;
+          return `<tspan ${commonStyle}>${ammo} / ${clip}</tspan>`;
         }
       },
       microphone() {
-        return this.hud.status.microphone ? 'rgba(255, 86, 25, 0.75)' : 'rgba(25, 194, 255, 0.75)';
+        return this.hud.status.microphone ? 'rgba(25, 194, 255, 0.75)' : 'rgba(255, 255, 255, 0.75)';
       },
       seatbelt() {
         return this.hud.speedometer.seatbelt ? 'rgba(191, 250, 53, 0.749)' : 'rgba(255, 25, 25, 0.349)';
