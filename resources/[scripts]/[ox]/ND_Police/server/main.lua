@@ -26,20 +26,6 @@ RegisterServerEvent('ND_Police:deploySpikestrip', function(data)
     end
 end)
 
-RegisterNetEvent('qb-police:server:CreateLocker', function()
-    local src = source
-    local Player = QBCore.Functions.GetPlayer(src)
-    local stash = {
-        id = 'PoliceLocker_'..Player.PlayerData.citizenid,
-        label = 'Storage',
-        slots = 30,
-        weight = 125000,
-        owner = Player.PlayerData.citizenid
-    }
-    print("Attempting to create stash: "..json.encode(stash))
-    exports.ox_inventory:RegisterStash(stash.id, stash.label, stash.slots, stash.weight, stash.owner)
-end)
-
 RegisterServerEvent('ND_Police:retrieveSpikestrip', function(netId)
     local ped = GetPlayerPed(source)
 
