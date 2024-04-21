@@ -383,7 +383,7 @@ const app = new Vue({
         }
       },
       microphone() {
-        return this.hud.status.microphone ? 'rgba(25, 194, 255, 0.75)' : 'rgba(255, 255, 255, 0.75)';
+        return this.hud.status.microphone ? 'rgba(25, 194, 255, 1.0)' : 'rgba(255, 255, 255, 1.0)';
       },
       seatbelt() {
         return this.hud.speedometer.seatbelt ? 'rgba(191, 250, 53, 0.749)' : 'rgba(255, 25, 25, 0.349)';
