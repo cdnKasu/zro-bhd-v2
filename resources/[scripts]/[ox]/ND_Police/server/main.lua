@@ -1,7 +1,6 @@
 local QBCore = exports['zro-core']:GetCoreObject()
 Ox_inventory = exports.ox_inventory
 local glm = require 'glm'
-local config = lib.load("data.config")
 
 RegisterServerEvent('ND_Police:deploySpikestrip', function(data)
     local count = Ox_inventory:Search(source, 'count', 'spikestrip')
@@ -93,14 +92,14 @@ end)
 RegisterNetEvent("ND_Police:impoundVehicle", function(netId, impoundReclaimPrice)
     local src = source
 
-    if not impoundReclaimPrice or impoundReclaimPrice > config.maxImpoundPrice or impoundReclaimPrice < config.minImpoundPrice then
+    if not impoundReclaimPrice or impoundReclaimPrice > config.MaxImpoundPrice or impoundReclaimPrice < config.MinImpoundPrice then
         return Bridge.notify({
             type = "error",
             description = "Invalid impound reclaim price."
         })
     end
 
-    if not Bridge.hasJobs(src, config.policeGroups) then
+    if not Bridge.hasJobs(src, config.PoliceGroups) then
         return Bridge.notify({
             type = "error",
             description = "You don't have permission to do this."

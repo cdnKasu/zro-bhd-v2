@@ -12,7 +12,7 @@ local function checkGsr(state)
         inWater = true
     end
 
-    if inWater and time-timeEnteredWater > (Config.clearGSRinWater*60) then
+    if inWater and time-timeEnteredWater > (Config.ClearGSRInWater*60) then
         local ped = cache.ped
         ClearPedBloodDamage(ped)
         ClearPedEnvDirt(ped)
@@ -24,7 +24,7 @@ local function checkGsr(state)
         state:set('shot', false, true)
     end
 
-    if time-lastShot > (Config.clearGSR*60) then
+    if time-lastShot > (Config.ClearGSR*60) then
         lib.notify({
             type = 'inform',
             description = 'GSR has faded'
@@ -45,7 +45,7 @@ exports.ox_target:addGlobalPlayer({
     {
         icon = 'fa-solid fa-gun',
         label = 'GSR Test',
-        groups = Config.policeGroups,
+        groups = Config.PoliceGroups,
 	    distance = 1.5,
         onSelect = function(data)
             TriggerServerEvent('ND_Police:gsrTest', GetPlayerServerId(NetworkGetPlayerIndexFromPed(data.entity)))

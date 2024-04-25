@@ -10,6 +10,7 @@ Config.Target = {
         size = vec3(0.7, 4.8, 3.25), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "MRPD",
         },
         [2] = {
         name = "LM_Armory", -- Name
@@ -17,6 +18,7 @@ Config.Target = {
         size = vec3(0.4, 3.3, 2.4), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "La Mesa",
         },
         [3] = {
         name = "R68_Armory", -- Name
@@ -24,6 +26,7 @@ Config.Target = {
         size = vec3(2.9, 0.55, 2.3), -- Width, Depth, Height
         rotation = 358.5, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "Harmony",
         },
     },
     Lockers = {
@@ -33,6 +36,7 @@ Config.Target = {
         size = vec3(0.5, 4.75, 3.2), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "MRPD",
         },
         [2] = {
         name = "LM_Lockers", -- Name
@@ -40,6 +44,7 @@ Config.Target = {
         size = vec3(2.05, 0.5, 2.1), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "La Mesa",
         },
         [3] = {
         name = "R68_Lockers", -- Name
@@ -47,6 +52,7 @@ Config.Target = {
         size = vec3(0.65, 1.5, 2.1), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "Harmony",
         },
     },
     Evidence = {
@@ -56,6 +62,7 @@ Config.Target = {
         size = vec3(1.2, 6.15, 2.35), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "MRPD",
         },
         [2] = {
         name = "LM_Evidence", -- Name
@@ -63,6 +70,7 @@ Config.Target = {
         size = vec3(5.7, 0.25, 2.7), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "La Mesa",
         },
         [3] = {
         name = "R68_Evidence", -- Name
@@ -70,15 +78,17 @@ Config.Target = {
         size = vec3(1.4, 0.15, 2.3), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "Harmony",
         },
     },
-    laboratory = { -- ONLY LAB FOR FORENSICS IS AT MRPD
+    Laboratory = { -- ONLY LAB FOR FORENSICS IS AT MRPD
         [1] = {
         name = "MRPD_Laboratory", -- Name
         coords = vec3(448.8, -1009.15, 36.0), -- Coords
         size = vec3(0.75, 1.55, 2.25), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "MRPD",
         },
     },
     Duty = {
@@ -88,13 +98,15 @@ Config.Target = {
         size = vec3(0.6, 0.15, 0.45), -- Width, Depth, Height
         rotation = 356.75, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "MRPD",
         },
         [2] = {
-        name = "MRPD_Duty", -- Name
+        name = "LM_Duty", -- Name
         coords = vec3(837.7, -1289.35, 28.3), -- Coords
         size = vec3(0.5, 0.4, 0.1), -- Width, Depth, Height
         rotation = 345.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "La Mesa",
         },
         [3] = {
         name = "R68_Duty", -- Name
@@ -102,6 +114,7 @@ Config.Target = {
         size = vec3(0.6, 0.4, 0.15), -- Width, Depth, Height
         rotation = 357.75, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "Harmony",
         },
     },
     Wardrobe = {
@@ -111,6 +124,7 @@ Config.Target = {
         size = vec3(1.75, 8.65, 2.6), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "MRPD",
         },
         [2] = {
         name = "LM_Wardrobe", -- Name
@@ -118,6 +132,7 @@ Config.Target = {
         size = vec3(0.25, 4.2, 2.15), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "La Mesa",
         },
         [3] = {
         name = "R68_Wardrobe", -- Name
@@ -125,6 +140,21 @@ Config.Target = {
         size = vec3(3.55, 0.6, 2.15), -- Width, Depth, Height
         rotation = 0.0, -- Heading
         drawSprite = true, -- Dot Shows Up?
+        location = "Harmony",
         },
     }
 }
+
+Config.PoliceGroups = {
+    "lspd",
+    "bcso",
+    "sast",
+    "usms"
+}
+
+Config.ClearGSR = 15 -- time in minutes
+Config.ClearGSRInWater = 1 -- minutes
+
+Config.MinImpoundPrice = 100
+Config.MaxImpoundPrice = 500
+Config.DefaultImpoundPrice = 200 -- this should be within max an min range.

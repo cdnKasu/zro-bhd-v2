@@ -1,5 +1,4 @@
 local QBCore = exports['zro-core']:GetCoreObject()
-Config = lib.load("data.config")
 local activeLoop = false
 
 AddEventHandler("ox_inventory:currentWeapon", function(weaponData)
@@ -30,7 +29,7 @@ exports.ox_target:addGlobalVehicle({
     {
         icon = "fa-solid fa-car-side",
         label = "Impound vehicle",
-        groups = Config.policeGroups,
+        groups = Config.PoliceGroups,
 	    distance = 1.5,
         onSelect = function(data)
             local input = lib.inputDialog("Impound vehicle", {
@@ -39,9 +38,9 @@ exports.ox_target:addGlobalVehicle({
                     label = "Impound reclaim price",
                     description = "How much does the owner have to pay to reclaim the vehicle from the impound?",
                     icon = "dollar-sign",
-                    min = Config.minImpoundPrice,
-                    max = Config.maxImpoundPrice,
-                    default = Config.defaultImpoundPrice
+                    min = Config.MinImpoundPrice,
+                    max = Config.MaxImpoundPrice,
+                    default = Config.DefaultImpoundPrice
                 }
             })
             
