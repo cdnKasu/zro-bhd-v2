@@ -16,6 +16,18 @@ local function openPersonalLocker(location)
     exports.ox_inventory:openInventory('stash', {id=stashid, owner=PlayerData.citizenid})
 end
 
+local function openArmory(armoryID)
+    local PlayerData = QBCore.Functions.GetPlayerData()
+    PlayerJob = PlayerData.job
+    if not Config.PoliceGroups[PlayerJob.name] then
+        QBCore.Functions.Notify('You do not have a key to a locker here!', 'error', 7500)
+        return
+    end
+    TriggerServerEvent("InteractSound_SV:PlayOnSource", "LockerOpen", 0.4)
+    exports.ox_inventory:openInventory('shop', { type = 'PoliceArmoury', id = armoryID })
+end
+
+
 local function openEvidenceLocker()
     local PlayerData = QBCore.Functions.GetPlayerData()
     PlayerJob = PlayerData.job
@@ -77,6 +89,7 @@ for targetType, targets in pairs(Config.Target) do
                 icon = 'fa-solid fa-box',
                 label = "Open Armory",
                 onSelect = function (data)
+                    openArmory(_)
                 end,
                 distance = 2.0
             }
