@@ -146,10 +146,11 @@ Config.Target = {
 }
 
 Config.PoliceGroups = {
-    "lspd",
-    "bcso",
-    "sast",
-    "usms"
+    ["police"] = { id = "police" },
+    ["lspd"] = { id = "lspd" },
+    ["bcso"] = { id = "bcso" },
+    ["sast"] = { id = "sast" },
+    ["usms"] = { id = "usms" }
 }
 
 Config.ClearGSR = 15 -- time in minutes
