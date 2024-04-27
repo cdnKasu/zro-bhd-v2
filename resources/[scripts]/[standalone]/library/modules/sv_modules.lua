@@ -48,5 +48,9 @@ end
 exports("LoadModule", LoadModule)
 
 AddEventHandler('onResourceStart', function(resource)
-    
+    -- Once Loaded:
+    if resource == _resourceName then
+        Wait(5000)
+        TriggerEvent("library:loaded")
+    end
 end)
