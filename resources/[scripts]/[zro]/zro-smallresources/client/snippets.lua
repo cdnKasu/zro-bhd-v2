@@ -1,5 +1,27 @@
 local QBCore = exports['zro-core']:GetCoreObject()
 
+-- Imports
+_resourceName = GetCurrentResourceName() ---@diagnostic disable-line
+library = exports['library']:LoadModule({"DebugPrint", "LoadAnimDict"}) ---@diagnostic disable-line
+
+-- Variables
+---@diagnostic disable-next-line
+_playerPed = PlayerPedId() -- This being global or local soley depends on the scope of your script, if there is multiple client/*.lua(s) then make this global. 
+lib.onCache("ped", function(key)
+   _playerPed = key ---@diagnostic disable-line
+end)
+
+---@diagnostic disable-next-line
+_playerVeh = 0 -- This being global or local soley depends on the scope of your script, if there is multiple client/*.lua(s) then make this global. 
+lib.onCache("vehicle", function(key)
+    _playerVeh = key ---@diagnostic disable-line
+end)
+---@diagnostic disable-next-line
+_playerSeat = nil -- This being global or local soley depends on the scope of your script, if there is multiple client/*.lua(s) then make this global. 
+lib.onCache("seat", function(key)
+    _playerSeat = key ---@diagnostic disable-line
+end)
+
 local density = {
     ['parked'] = 0.8,
     ['vehicle'] = 0.8,
@@ -30,45 +52,6 @@ local disableHudComponents = {1, 2, 3, 4, 6, 7, 8, 9, 13, 14, 19, 20, 21, 22}
 local disableControls = {37, 99}
 local displayAmmo = false
 
-
-
----- Debug Tool ----
-local debugmode = false
-
-RegisterCommand('debugmode', function()
-    if debugmode then
-        debugmode = false
-        print('^6Debug mode has been^7 ^2disabled!')
-    else
-        debugmode = true
-        print('^6Debug mode has been^7 ^2enabled!')
-        -- ^2 = Green
-        -- ^5 = Blue
-        -- ^6 = Purple
-        -- ^7 = Default ? Reset
-    end
-end, false)
-
-RegisterNetEvent('zro-debug:print', function(resourcename, message)
-    if debugmode then
-       print("^2"..resourcename.."^7 ^6is requesting to print:^7 ^5" ..message) 
-    end
-end)
-
-RegisterCommand('debugPrintTest', function ()
-    local resourcename = GetCurrentResourceName()
-    TriggerEvent('zro-debug:print', resourcename, "This is a test debug print for the client!")
-end, false)
-
-AddEventHandler('pefcl:open:atm', function ()
-    local playerPed = PlayerPedId()
-    RequestAnimDict('amb@prop_human_atm@male@enter')
-    while not HasAnimDictLoaded('amb@prop_human_atm@male@enter') do
-        Wait(0)
-    end
-    TaskPlayAnim(playerPed, 'amb@prop_human_atm@male@enter', "enter", 1.0,-1.0, 3000, 1, 1, true, true, true)
-end)
-
 -- Speed Limiter:
 
 local vehicleClasses = {
@@ -95,24 +78,15 @@ local vehicleClasses = {
     [20] = true,
     [21] = false
 }
-local function IsDriver()
-    local ped = PlayerPedId()
-    return GetPedInVehicleSeat(GetVehiclePedIsIn(ped, false), -1) == ped
-end
 
----comment
----@param speed integer "Value from GetEntitySpeed() function"
----@return integer "Returned in MPH format."
-
-local function TransformToMph(speed) 
-    return math.floor(speed * 2.2369 + 0.5) 
+local function TransformToMph(speed)
+    return math.floor(speed * 2.2369 + 0.5)
 end
 
 local limiting = false
 
 local function SpeedLimiter()
-    local ped = PlayerPedId()
-    local Vehicle = GetVehiclePedIsIn(ped, false)
+    local Vehicle = GetVehiclePedIsIn(_playerPed, false)
     local speed = GetEntitySpeed(Vehicle)
     if limiting then
         limiting = false
@@ -125,7 +99,7 @@ local function SpeedLimiter()
             QBCore.Functions.Notify("Speed limiter enabled: "..TransformToMph(speed)..' MPH', "primary")
             CreateThread(function()
                 while limiting do
-                    if not IsDriver() then
+                    if not GetPedInVehicleSeat(GetVehiclePedIsIn(_playerPed, false), -1) == _playerPed then
                         QBCore.Functions.Notify("Speed limiter disabled", "primary")
                         SetVehicleMaxSpeed(Vehicle, 0.0)
                         limiting = false
@@ -141,9 +115,9 @@ local function SpeedLimiter()
 end
 
 RegisterCommand('speedlimiter', function()
-    local veh = GetVehiclePedIsIn(PlayerPedId())
+    local veh = GetVehiclePedIsIn(_playerPed)
     local vehClass = GetVehicleClass(veh)
-    if IsDriver() then
+    if GetPedInVehicleSeat(GetVehiclePedIsIn(_playerPed, false), -1) == _playerPed then
         if vehicleClasses[vehClass] then
             SpeedLimiter()
         else
@@ -161,12 +135,11 @@ local VehicleData = nil
 local vehicletimetoflip = 10
 RegisterNetEvent('zro-flipcar')
 AddEventHandler('zro-flipcar', function()
-    local ped = PlayerPedId()
-    local inside = IsPedInAnyVehicle(ped, true)
+    local inside = IsPedInAnyVehicle(_playerPed, true)
     if inside then
         QBCore.Functions.Notify('You cannot flip the car from inside!', 'error', 7500)
     else
-        local pedcoords = GetEntityCoords(ped)
+        local pedcoords = GetEntityCoords(_playerPed)
         VehicleData = QBCore.Functions.GetClosestVehicle()
         local dist = #(pedcoords - GetEntityCoords(VehicleData))
         local cancelled = false
@@ -176,7 +149,7 @@ AddEventHandler('zro-flipcar', function()
             while not HasAnimDictLoaded("missfinale_c2ig_11") do
                 Wait(10)
             end
-            TaskPlayAnim(ped, 'missfinale_c2ig_11', 'pushcar_offcliff_m', 2.0, -8.0, -1, 35, 0, 0, 0, 0)
+            TaskPlayAnim(_playerPed, 'missfinale_c2ig_11', 'pushcar_offcliff_m', 2.0, -8.0, -1, 35, 0, 0, 0, 0)
             flipping = true
             QBCore.Functions.Progressbar("flipping_car", "Flipping Car", (vehicletimetoflip*1000), false, true, {
                 disableMovement = true,
@@ -190,12 +163,12 @@ AddEventHandler('zro-flipcar', function()
                     SetEntityRotation(VehicleData, carCoords[1], 0, carCoords[3], 2, true)
                     SetVehicleOnGroundProperly(VehicleData)
                     -- QBCore.Functions.Notify('Flipped!', 'error', 7500
-                    StopAnimTask(ped, "missfinale_c2ig_11", "pushcar_offcliff_m", 3.0, 3.0, -1, 2, 0, 0, 0, 0)
+                    StopAnimTask(_playerPed, "missfinale_c2ig_11", "pushcar_offcliff_m", 3.0, 3.0, -1, 2, 0, 0, 0, 0)
                 end
             end,     
             function() -- Cancel
                 QBCore.Functions.Notify('Cancelled.', "error")
-                StopAnimTask(ped, "missfinale_c2ig_11", "pushcar_offcliff_m", 3.0, 3.0, -1, 2, 0, 0, 0, 0)
+                StopAnimTask(_playerPed, "missfinale_c2ig_11", "pushcar_offcliff_m", 3.0, 3.0, -1, 2, 0, 0, 0, 0)
             end)
         else
             QBCore.Functions.Notify('Too far!', 'error', 7500)
@@ -220,7 +193,7 @@ end)
 
 -- REMOVE ONE SHOT HEADHOT
 CreateThread(function()
-    SetPedSuffersCriticalHits(PlayerPedId(), false)
+    SetPedSuffersCriticalHits(_playerPed, false)
 end)
 
 
@@ -244,6 +217,50 @@ RegisterNetEvent('jumpcooldown', function()
     end
 end)
 
+local GetVehiclePedIsIn = GetVehiclePedIsIn
+local GetEntityModel = GetEntityModel
+local GetSelectedPedWeapon = GetSelectedPedWeapon
+local DisableControlAction = DisableControlAction
+local EnableControlAction = EnableControlAction
+local IsPedArmed = IsPedArmed
+local IsPedBeingStunned = IsPedBeingStunned
+local SetPedMinGroundTimeForStungun = SetPedMinGroundTimeForStungun
+local GetPedInVehicleSeat = GetPedInVehicleSeat
+local GetIsTaskActive = GetIsTaskActive
+local SetPedIntoVehicle = SetPedIntoVehicle
+local SetPedConfigFlag = SetPedConfigFlag
+local IsPedInAnyVehicle = IsPedInAnyVehicle
+local IsControlPressed = IsControlPressed
+local GetIsVehicleEngineRunning = GetIsVehicleEngineRunning
+local IsEntityDead = IsEntityDead
+local TaskLeaveVehicle = TaskLeaveVehicle
+local SetVehicleEngineOn = SetVehicleEngineOn
+local DoesEntityExist = DoesEntityExist
+local IsThisModelABoat = IsThisModelABoat
+local IsThisModelAHeli = IsThisModelAHeli
+local IsThisModelAPlane = IsThisModelAPlane
+local IsThisModelAQuadbike = IsThisModelAQuadbike
+local IsEntityInAir = IsEntityInAir
+local GetVehicleClass = GetVehicleClass
+local GetEntityRoll = GetEntityRoll
+local GetEntitySpeed = GetEntitySpeed
+local IsPedInVehicle = IsPedInVehicle
+local IsPlayerFreeAiming = IsPlayerFreeAiming
+local GetFollowPedCamViewMode = GetFollowPedCamViewMode
+local IsPedOnAnyBike = IsPedOnAnyBike
+local SetCamViewModeForContext = SetCamViewModeForContext
+local SetFollowVehicleCamViewMode = SetFollowVehicleCamViewMode
+local GetFollowVehicleCamViewMode = GetFollowVehicleCamViewMode
+local IsPedShooting = IsPedShooting
+local IsPedJumping = IsPedJumping
+local IsPedClimbing = IsPedClimbing
+local HideHudComponentThisFrame = HideHudComponentThisFrame
+local DisplayAmmoThisFrame = DisplayAmmoThisFrame
+local SetParkedVehicleDensityMultiplierThisFrame = SetParkedVehicleDensityMultiplierThisFrame
+local SetVehicleDensityMultiplierThisFrame = SetVehicleDensityMultiplierThisFrame
+local SetRandomVehicleDensityMultiplierThisFrame = SetRandomVehicleDensityMultiplierThisFrame
+local SetPedDensityMultiplierThisFrame = SetPedDensityMultiplierThisFrame
+local SetScenarioPedDensityMultiplierThisFrame = SetScenarioPedDensityMultiplierThisFrame
 
 CreateThread(function()
     -- Death Base Events --
@@ -256,10 +273,10 @@ CreateThread(function()
         end
         return nil
     end
-    local function GetPedVehicleSeat(ped)
-        local vehicle = GetVehiclePedIsIn(ped, false)
+    local function GetPedVehicleSeat(_playerPed)
+        local vehicle = GetVehiclePedIsIn(_playerPed, false)
         for i=-2,GetVehicleMaxNumberOfPassengers(vehicle) do
-            if(GetPedInVehicleSeat(vehicle, i) == ped) then return i end
+            if(GetPedInVehicleSeat(vehicle, i) == _playerPed) then return i end
         end
         return -2
     end
@@ -272,17 +289,15 @@ CreateThread(function()
 
     while true do
         Wait(0)
-        local ped = PlayerPedId()
         local plyId = PlayerId()
-        local vehPedIsIn = GetVehiclePedIsIn(ped, false)
-        local vehPedWasIn = GetVehiclePedIsIn(ped, true)
-        local vehModel = GetEntityModel(vehPedIsIn)
+
+        local vehModel = GetEntityModel(_playerVeh)
         -- Weapons
 
         -- Stop Weapon Attacks If You Are Holding a weapon.
-        local weapon = GetSelectedPedWeapon(ped)
-		if weapon ~= GetHashKey("WEAPON_UNARMED") then
-			if IsPedArmed(ped, 6) then
+        local weapon = GetSelectedPedWeapon(_playerPed)
+		if weapon ~= `WEAPON_UNARMED` then
+			if IsPedArmed(_playerPed, 6) then
 				DisableControlAction(1, 140, true)
 				DisableControlAction(1, 141, true)
 				DisableControlAction(1, 142, true)
@@ -290,132 +305,138 @@ CreateThread(function()
 		end
 
         -- Stun Gun Length
-		if IsPedBeingStunned(ped, 0) then
-			SetPedMinGroundTimeForStungun(ped, math.random(4000, 7000))
+		if IsPedBeingStunned(_playerPed, 0) then
+			SetPedMinGroundTimeForStungun(_playerPed, math.random(4000, 7000))
 		end
 
-        if IsPedInAnyVehicle(ped, false) and disableShuffle then
-            if GetPedInVehicleSeat(vehPedIsIn, 0) == ped then
-                if GetIsTaskActive(ped, 165) then
-                    SetPedIntoVehicle(ped, vehPedIsIn, 0)
-                    SetPedConfigFlag(ped, 184, true)
-                end
-            end
-        end
+
 
         -- Vehicles ---
 
-        -- Leave Vehicle Running --
-        if IsPedInAnyVehicle(ped, false) and IsControlPressed(2, 75) and GetIsVehicleEngineRunning(vehPedWasIn) and not IsEntityDead(ped) then
-            TaskLeaveVehicle(ped, vehPedIsIn, 0)
-            Wait(500)
-            SetVehicleEngineOn(vehPedIsIn, true, true, false)
-        end
-
-        --- Vehicle Control In Air
-        if DoesEntityExist(vehPedIsIn) and not IsEntityDead(vehPedIsIn) then
-            -- If it's not a boat, plane or helicopter, and the vehilce is off the ground with ALL wheels, then block steering/leaning left/right/up/down.
-            if not IsThisModelABoat(vehModel) and not IsThisModelAHeli(vehModel) and not IsThisModelAPlane(vehModel) and IsEntityInAir(vehPedIsIn) then
-                local vehclass = GetVehicleClass(vehPedIsIn)
-                if vehclass ~= '8' or vehclass ~= '13' then
-                    DisableControlAction(0, 59) -- leaning left/right
-                    DisableControlAction(0, 60) -- leaning up/down
+        if _playerVeh then
+            if _playerVeh and _playerVeh ~= 0 and disableShuffle then
+                if GetPedInVehicleSeat(_playerVeh, 0) == _playerPed then
+                    if GetIsTaskActive(_playerPed, 165) then
+                        SetPedIntoVehicle(_playerPed, _playerVeh, 0)
+                        SetPedConfigFlag(_playerPed, 184, true)
+                    end
                 end
             end
-        end
-
-        -- Disable vehicle roll
-        local roll = GetEntityRoll(vehPedIsIn)
-        if (roll > 75.0 or roll < -75.0) and GetEntitySpeed(vehPedIsIn) < 2 then
-            DisableControlAction(2,59,true) -- Disable left/right
-            DisableControlAction(2,60,true) -- Disable up/down
-        end
-
-        -- Remove Motorcycle Helmet on Bike Entry
-        SetPedConfigFlag(ped, 35, false)
-
-        -- Disable vehicle turning on when pressing W while the car is off.
-        local engineRunning = GetIsVehicleEngineRunning(vehPedIsIn)
-        if IsPedInVehicle(ped, vehPedIsIn, false) then
-            if not engineRunning then
-                DisableControlAction(0, 71, true)
-            else
-                EnableControlAction(0, 71, true)
+    
+            -- Leave Vehicle Running --
+            if IsPedInAnyVehicle(_playerPed, false) and IsControlPressed(2, 75) and GetIsVehicleEngineRunning(GetVehiclePedIsIn(_playerPed, true)) and not IsEntityDead(_playerPed) then
+                TaskLeaveVehicle(_playerPed, _playerVeh, 0)
+                CreateThread(function()
+                    Wait(500)
+                    SetVehicleEngineOn(_playerVeh, true, true, false)
+                end)
             end
-        end
-
-        --- Remove First Person Shooting In Cars
-        if IsPlayerFreeAiming(plyId) then
-            if GetFollowPedCamViewMode() == 4 and not check then
-                check = false
-            else
-                local isBike = IsPedOnAnyBike(ped) or IsThisModelAQuadbike(vehModel)
-                if isBike then
-                    SetCamViewModeForContext(2, 4)
+    
+            --- Vehicle Control In Air
+            if DoesEntityExist(_playerVeh) and not IsEntityDead(_playerVeh) then
+                -- If it's not a boat, plane or helicopter, and the vehilce is off the ground with ALL wheels, then block steering/leaning left/right/up/down.
+                if not IsThisModelABoat(vehModel) and not IsThisModelAHeli(vehModel) and not IsThisModelAPlane(vehModel) and IsEntityInAir(_playerVeh) then
+                    local vehclass = GetVehicleClass(_playerVeh)
+                    if vehclass ~= '8' or vehclass ~= '13' then
+                        DisableControlAction(0, 59) -- leaning left/right
+                        DisableControlAction(0, 60) -- leaning up/down
+                    end
+                end
+            end
+    
+            -- Disable vehicle roll
+            local roll = GetEntityRoll(_playerVeh)
+            if (roll > 75.0 or roll < -75.0) and GetEntitySpeed(_playerVeh) < 2 then
+                DisableControlAction(2,59,true) -- Disable left/right
+                DisableControlAction(2,60,true) -- Disable up/down
+            end
+    
+            -- Remove Motorcycle Helmet on Bike Entry
+            SetPedConfigFlag(_playerPed, 35, false)
+    
+            -- Disable vehicle turning on when pressing W while the car is off.
+            local engineRunning = GetIsVehicleEngineRunning(_playerVeh)
+            if IsPedInVehicle(_playerPed, _playerVeh, false) then
+                if not engineRunning then
+                    DisableControlAction(0, 71, true)
                 else
-                    SetFollowVehicleCamViewMode(4)
+                    EnableControlAction(0, 71, true)
                 end
-                check = true
             end
-        else
-            if check == true then
-                SetFollowVehicleCamViewMode(1)
-                check = false
-            end
-        end
+    
 
-        -- Figre out what this shit is:
 
-        if IsPedShooting(ped) and shot == false and GetFollowPedCamViewMode() ~= 4 then
-            check2 = true
-            shot = true
-            SetFollowVehicleCamViewMode(4)
-        end
-
-        if IsPedShooting(ped) and shot == true and GetFollowPedCamViewMode() == 4 then
-            count = 0
-        end
-
-        if not IsPedShooting(ped) and shot == true then
-            count = count + 1
-        end
-
-        if not IsPedShooting(ped) and shot == true then
-            if not IsPedShooting(ped) and shot == true and count > 20 then
-                if check2 == true then
-                    check2 = false
-                    shot = false
+            --- Remove First Person Shooting In Cars
+            if IsPlayerFreeAiming(plyId) then
+                if GetFollowPedCamViewMode() == 4 and not check then
+                    check = false
+                else
+                    local isBike = IsPedOnAnyBike(_playerPed) or IsThisModelAQuadbike(vehModel)
+                    if isBike then
+                        SetCamViewModeForContext(2, 4)
+                    else
+                        SetFollowVehicleCamViewMode(4)
+                    end
+                    check = true
+                end
+            else
+                if check == true then
                     SetFollowVehicleCamViewMode(1)
+                    check = false
                 end
             end
-        end
+    
+            -- Figre out what this shit is:
 
-        -- Remove Last View Mode From Vehicle Camera
-        local VehicleCurrentCamViewMode = GetFollowVehicleCamViewMode(ped)
-
-        if VehicleCurrentCamViewMode == 2 then
-            TriggerEvent('zro-debug:print', GetCurrentResourceName(), 'Current Vehicle Cam View mode: '..VehicleCurrentCamViewMode..'. Setting to first person!')
-            SetFollowVehicleCamViewMode(4)
+            if IsPedShooting(_playerPed) and shot == false and GetFollowPedCamViewMode() ~= 4 then
+                check2 = true
+                shot = true
+                SetFollowVehicleCamViewMode(4)
+            end
+    
+            if IsPedShooting(_playerPed) and shot == true and GetFollowPedCamViewMode() == 4 then
+                count = 0
+            end
+    
+            if not IsPedShooting(_playerPed) and shot == true then
+                count = count + 1
+            end
+    
+            if not IsPedShooting(_playerPed) and shot == true then
+                if not IsPedShooting(_playerPed) and shot == true and count > 20 then
+                    if check2 == true then
+                        check2 = false
+                        shot = false
+                        SetFollowVehicleCamViewMode(1)
+                    end
+                end
+            end
+    
+            -- Remove Last View Mode From Vehicle Camera
+            local VehicleCurrentCamViewMode = GetFollowVehicleCamViewMode(_playerPed)
+    
+            if VehicleCurrentCamViewMode == 2 then
+                SetFollowVehicleCamViewMode(4)
+            end
         end
 
         -- End Vehicles --
 
 
         -- Remove Last View Mode From Player Camera
-        local CurrentCamViewMode = GetFollowPedCamViewMode(ped)
+        local CurrentCamViewMode = GetFollowPedCamViewMode(_playerPed)
         if CurrentCamViewMode == 2 then
-            TriggerEvent('zro-debug:print', GetCurrentResourceName(), 'Current Player Cam View mode: '..CurrentCamViewMode..'. Setting to first person!')
             SetFollowPedCamViewMode(4)
         end
 
-        -- if IsPedOnFoot(ped) then 
+        -- if IsPedOnFoot(_playerPed) then 
         --     SetRadarZoom(1100)
-        -- elseif IsPedInAnyVehicle(ped, true) then
+        -- elseif IsPedInAnyVehicle(_playerPed, true) then
         --     SetRadarZoom(1100)
         -- end
 
         if IsControlJustReleased(0, 22) then
-            if IsPedJumping(ped) or IsPedClimbing(ped) then
+            if IsPedJumping(_playerPed) or IsPedClimbing(_playerPed) then
                 if JustJumped then
                     DisableJumping = true
                 end
@@ -438,7 +459,7 @@ CreateThread(function()
 			DisableControlAction(2, disableControls[i], true)
 		end
 
-		DisplayAmmoThisFrame(displayAmmo)
+		DisplayAmmoThisFrame(false)
 
         -- Density
         SetParkedVehicleDensityMultiplierThisFrame(density['parked'])
@@ -448,102 +469,101 @@ CreateThread(function()
 		SetScenarioPedDensityMultiplierThisFrame(density['scenario'], density['scenario']) -- Walking NPC Density
 
 
+        -- -- Base Events
 
-        -- Base Events
+        -- -- Death Base Events --
 
-        -- Death Base Events --
+        -- if NetworkIsPlayerActive(plyId) then
+        --     if IsPedFatallyInjured(_playerPed) and not isDead then
+        --         isDead = true
+        --         if not diedAt then
+        --         	diedAt = GetGameTimer()
+        --         end
 
-        if NetworkIsPlayerActive(plyId) then
-            if IsPedFatallyInjured(ped) and not isDead then
-                isDead = true
-                if not diedAt then
-                	diedAt = GetGameTimer()
-                end
+        --         local killer, killerweapon = NetworkGetEntityKillerOfPlayer(plyId)
+		-- 		local killerentitytype = GetEntityType(killer)
+		-- 		local killertype = -1
+		-- 		local killerinvehicle = false
+		-- 		local killervehiclename = ''
+        --         local killervehicleseat = 0
+		-- 		if killerentitytype == 1 then
+		-- 			killertype = GetPedType(killer)
+		-- 			if IsPedInAnyVehicle(killer, false) == 1 then
+		-- 				killerinvehicle = true
+		-- 				killervehiclename = GetDisplayNameFromVehicleModel(GetEntityModel(GetVehiclePedIsUsing(killer)))
+        --                 killervehicleseat = GetPedVehicleSeat(killer)
+		-- 			else killerinvehicle = false
+		-- 			end
+		-- 		end
 
-                local killer, killerweapon = NetworkGetEntityKillerOfPlayer(plyId)
-				local killerentitytype = GetEntityType(killer)
-				local killertype = -1
-				local killerinvehicle = false
-				local killervehiclename = ''
-                local killervehicleseat = 0
-				if killerentitytype == 1 then
-					killertype = GetPedType(killer)
-					if IsPedInAnyVehicle(killer, false) == 1 then
-						killerinvehicle = true
-						killervehiclename = GetDisplayNameFromVehicleModel(GetEntityModel(GetVehiclePedIsUsing(killer)))
-                        killervehicleseat = GetPedVehicleSeat(killer)
-					else killerinvehicle = false
-					end
-				end
+		-- 		local killerid = GetPlayerByEntityID(killer)
+		-- 		if killer ~= _playerPed and killerid ~= nil and NetworkIsPlayerActive(killerid) then
+        --             killerid = GetPlayerServerId(killerid)
+		-- 		else
+        --             killerid = -1
+		-- 		end
 
-				local killerid = GetPlayerByEntityID(killer)
-				if killer ~= ped and killerid ~= nil and NetworkIsPlayerActive(killerid) then
-                    killerid = GetPlayerServerId(killerid)
-				else
-                    killerid = -1
-				end
+        --         if killer == _playerPed or killer == -1 then
+        --             TriggerEvent('baseevents:onPlayerDied', killertype, { table.unpack(GetEntityCoords(_playerPed)) })
+        --             TriggerServerEvent('baseevents:onPlayerDied', killertype, { table.unpack(GetEntityCoords(_playerPed)) })
+        --             hasBeenDead = true
+        --         else
+        --             TriggerEvent('baseevents:onPlayerKilled', killerid, {killertype=killertype, weaponhash = killerweapon, killerinveh=killerinvehicle, killervehseat=killervehicleseat, killervehname=killervehiclename, killerpos={table.unpack(GetEntityCoords(_playerPed))}})
+        --             TriggerServerEvent('baseevents:onPlayerKilled', killerid, {killertype=killertype, weaponhash = killerweapon, killerinveh=killerinvehicle, killervehseat=killervehicleseat, killervehname=killervehiclename, killerpos={table.unpack(GetEntityCoords(_playerPed))}})
+        --             hasBeenDead = true
+        --         end
+        --     elseif not IsPedFatallyInjured(_playerPed) then
+        --         isDead = false
+        --         diedAt = nil
+        --     end
 
-                if killer == ped or killer == -1 then
-                    TriggerEvent('baseevents:onPlayerDied', killertype, { table.unpack(GetEntityCoords(ped)) })
-                    TriggerServerEvent('baseevents:onPlayerDied', killertype, { table.unpack(GetEntityCoords(ped)) })
-                    hasBeenDead = true
-                else
-                    TriggerEvent('baseevents:onPlayerKilled', killerid, {killertype=killertype, weaponhash = killerweapon, killerinveh=killerinvehicle, killervehseat=killervehicleseat, killervehname=killervehiclename, killerpos={table.unpack(GetEntityCoords(ped))}})
-                    TriggerServerEvent('baseevents:onPlayerKilled', killerid, {killertype=killertype, weaponhash = killerweapon, killerinveh=killerinvehicle, killervehseat=killervehicleseat, killervehname=killervehiclename, killerpos={table.unpack(GetEntityCoords(ped))}})
-                    hasBeenDead = true
-                end
-            elseif not IsPedFatallyInjured(ped) then
-                isDead = false
-                diedAt = nil
-            end
+        --     -- check if the player has to respawn in order to trigger an event
+        --     if not hasBeenDead and diedAt ~= nil and diedAt > 0 then
+        --         TriggerEvent('baseevents:onPlayerWasted', { table.unpack(GetEntityCoords(_playerPed)) })
+        --         TriggerServerEvent('baseevents:onPlayerWasted', { table.unpack(GetEntityCoords(_playerPed)) })
 
-            -- check if the player has to respawn in order to trigger an event
-            if not hasBeenDead and diedAt ~= nil and diedAt > 0 then
-                TriggerEvent('baseevents:onPlayerWasted', { table.unpack(GetEntityCoords(ped)) })
-                TriggerServerEvent('baseevents:onPlayerWasted', { table.unpack(GetEntityCoords(ped)) })
+        --         hasBeenDead = true
+        --     elseif hasBeenDead and diedAt ~= nil and diedAt <= 0 then
+        --         hasBeenDead = false
+        --     end
+        -- end
 
-                hasBeenDead = true
-            elseif hasBeenDead and diedAt ~= nil and diedAt <= 0 then
-                hasBeenDead = false
-            end
-        end
-
-        -- Vehicle Base Events ---
-        if not isInVehicle and not IsPlayerDead(PlayerId()) then
-			if DoesEntityExist(GetVehiclePedIsTryingToEnter(ped)) and not isEnteringVehicle then
-				-- trying to enter a vehicle!
-				local vehicle = GetVehiclePedIsTryingToEnter(ped)
-				local seat = GetSeatPedIsTryingToEnter(ped)
-				local netId = VehToNet(vehicle)
-				isEnteringVehicle = true
-				TriggerServerEvent('baseevents:enteringVehicle', vehicle, seat, GetDisplayNameFromVehicleModel(GetEntityModel(vehicle)), netId)
-			elseif not DoesEntityExist(GetVehiclePedIsTryingToEnter(ped)) and not IsPedInAnyVehicle(ped, true) and isEnteringVehicle then
-				-- vehicle entering aborted
-				TriggerServerEvent('baseevents:enteringAborted')
-				isEnteringVehicle = false
-			elseif IsPedInAnyVehicle(ped, false) then
-				-- suddenly appeared in a vehicle, possible teleport
-				isEnteringVehicle = false
-				isInVehicle = true
-				currentVehicle = GetVehiclePedIsUsing(ped)
-				currentSeat = GetPedVehicleSeat(ped)
-				local model = GetEntityModel(currentVehicle)
-				local name = GetDisplayNameFromVehicleModel()
-				local netId = VehToNet(currentVehicle)
-				TriggerServerEvent('baseevents:enteredVehicle', currentVehicle, currentSeat, GetDisplayNameFromVehicleModel(GetEntityModel(currentVehicle)), netId)
-			end
-		elseif isInVehicle then
-			if not IsPedInAnyVehicle(ped, false) or IsPlayerDead(PlayerId()) then
-				-- bye, vehicle
-				local model = GetEntityModel(currentVehicle)
-				local name = GetDisplayNameFromVehicleModel()
-				local netId = VehToNet(currentVehicle)
-				TriggerServerEvent('baseevents:leftVehicle', currentVehicle, currentSeat, GetDisplayNameFromVehicleModel(GetEntityModel(currentVehicle)), netId)
-				isInVehicle = false
-				currentVehicle = 0
-				currentSeat = 0
-			end
-		end
+        -- -- Vehicle Base Events ---
+        -- if not isInVehicle and not IsPlayerDead(PlayerId()) then
+		-- 	if DoesEntityExist(GetVehiclePedIsTryingToEnter(_playerPed)) and not isEnteringVehicle then
+		-- 		-- trying to enter a vehicle!
+		-- 		local vehicle = GetVehiclePedIsTryingToEnter(_playerPed)
+		-- 		local seat = GetSeatPedIsTryingToEnter(_playerPed)
+		-- 		local netId = VehToNet(vehicle)
+		-- 		isEnteringVehicle = true
+		-- 		TriggerServerEvent('baseevents:enteringVehicle', vehicle, seat, GetDisplayNameFromVehicleModel(GetEntityModel(vehicle)), netId)
+		-- 	elseif not DoesEntityExist(GetVehiclePedIsTryingToEnter(_playerPed)) and not IsPedInAnyVehicle(_playerPed, true) and isEnteringVehicle then
+		-- 		-- vehicle entering aborted
+		-- 		TriggerServerEvent('baseevents:enteringAborted')
+		-- 		isEnteringVehicle = false
+		-- 	elseif IsPedInAnyVehicle(_playerPed, false) then
+		-- 		-- suddenly appeared in a vehicle, possible teleport
+		-- 		isEnteringVehicle = false
+		-- 		isInVehicle = true
+		-- 		currentVehicle = GetVehiclePedIsUsing(_playerPed)
+		-- 		currentSeat = GetPedVehicleSeat(_playerPed)
+		-- 		local model = GetEntityModel(currentVehicle)
+		-- 		local name = GetDisplayNameFromVehicleModel()
+		-- 		local netId = VehToNet(currentVehicle)
+		-- 		TriggerServerEvent('baseevents:enteredVehicle', currentVehicle, currentSeat, GetDisplayNameFromVehicleModel(GetEntityModel(currentVehicle)), netId)
+		-- 	end
+		-- elseif isInVehicle then
+		-- 	if not IsPedInAnyVehicle(_playerPed, false) or IsPlayerDead(PlayerId()) then
+		-- 		-- bye, vehicle
+		-- 		local model = GetEntityModel(currentVehicle)
+		-- 		local name = GetDisplayNameFromVehicleModel()
+		-- 		local netId = VehToNet(currentVehicle)
+		-- 		TriggerServerEvent('baseevents:leftVehicle', currentVehicle, currentSeat, GetDisplayNameFromVehicleModel(GetEntityModel(currentVehicle)), netId)
+		-- 		isInVehicle = false
+		-- 		currentVehicle = 0
+		-- 		currentSeat = 0
+		-- 	end
+		-- end
     end
 end)
 
@@ -554,58 +574,28 @@ CreateThread(function()
 
     while true do
         Wait(1000)
-        local ped = PlayerPedId()
-
-        -- Store Ped in State Bag
-        LocalPlayer.state.ped = ped
 
         -- Disable Bulletproof Helmets
-        SetPedConfigFlag(ped, 438, true)
+        SetPedConfigFlag(_playerPed, 438, true)
 
-        --- Female Ped Health Fix
-        if GetEntityMaxHealth(ped) ~= 200 then 
-            SetEntityMaxHealth(ped, 200)
-            SetEntityHealth(ped, 200)
+        --- Female _playerPed Health Fix
+        if GetEntityMaxHealth(_playerPed) ~= 200 then
+            SetEntityMaxHealth(_playerPed, 200)
+            SetEntityHealth(_playerPed, 200)
         end
+
         -- Action Aim Remove
-		if IsPedUsingActionMode(ped) then
-			SetPedUsingActionMode(ped, false, -1, 'DEFAULT_ACTION')
-			SetPedUsingActionMode(ped, -1, -1, 1)
+		if IsPedUsingActionMode(_playerPed) then
+			SetPedUsingActionMode(_playerPed, false, -1, 'DEFAULT_ACTION')
+			SetPedUsingActionMode(_playerPed, -1, -1, 1)
 		end
 
         -- Set Fire Extenguisher Unlimited.
-        if weapon == GetHashKey("WEAPON_FIREEXTINGUISHER")then
-            if IsPedShooting(ped) then
-                SetPedInfiniteAmmo(ped, true, GetHashKey("WEAPON_FIREEXTINGUISHER"))
+        if weapon == `WEAPON_FIREEXTINGUISHER` then
+            if IsPedShooting(_playerPed) then
+                SetPedInfiniteAmmo(_playerPed, true, `WEAPON_FIREEXTINGUISHER`)
             end
         end
-
-        -- Removed for now to find a better solution to vehicle keys:
-
-        local isInVeh = IsPedInAnyVehicle(ped, false)
-        local veh
-
-        if isInVeh then
-            veh = GetVehiclePedIsIn(ped, false)
-        end
-
-        -- Store Vehicle Ped is in, in a State Bag
-        if veh then
-            LocalPlayer.state.vehicle = {veh = veh, net = NetworkGetNetworkIdFromEntity(veh)}
-        else
-            LocalPlayer.state.vehicle = nil
-        end
-
-        -- if isInVeh and veh and not HasKeys(GetVehicleNumberPlateText(veh)) then
-        --     -- BringVehicleToHalt(
-        --     --     veh --[[ Vehicle ]], 
-        --     --     25.0 --[[ number ]], 
-        --     --     5000 --[[ integer ]], 
-        --     --     false --[[ boolean ]]
-        --     -- )
-        --     print("stopping vehicle")
-        --     SetVehicleEngineOn(veh, false, true, false)
-        -- end
     end
 end)
 
@@ -617,10 +607,9 @@ end, false)
 
 -- Seat Shuffle
 RegisterNetEvent('SeatShuffle', function()
-    local ped = PlayerPedId()
-	if IsPedInAnyVehicle(ped, false) then
+	if IsPedInAnyVehicle(_playerPed, false) then
 		disableShuffle = false
-        SetPedConfigFlag(ped, 184, false)
+        SetPedConfigFlag(_playerPed, 184, false)
         Wait(3000)
         disableShuffle = true
 	else
