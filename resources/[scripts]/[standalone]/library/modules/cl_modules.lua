@@ -28,9 +28,9 @@ function LoadModule(moduleName, debugPrints, errCb)
                     if Modules["DebugPrint"] and debugPrints then
                         Modules["DebugPrint"](
                             _resourceName, debug.getinfo(1, "l").currentline,
-                            string.format(moduleExists and "[Library.LoadModule] - Successfully Loaded Module (%s)", i)
+                            string.format(moduleExists and "^7[^5Library^7.^2LoadModule^7] - ^2Successfully Loaded Module ^7(^2%s^7)", moduleName) 
                             or
-                            string.format("[Library.LoadModule] - Failed to Load Module (%s)", i)
+                            string.format("^7[^5Library^7.^2LoadModule^7] - ^1Failed to Load Module ^7(^5%s^7)", moduleName)
                         )
                     end
                 end
@@ -44,16 +44,16 @@ function LoadModule(moduleName, debugPrints, errCb)
             if Modules["DebugPrint"] and debugPrints then
                 Modules["DebugPrint"](
                     _resourceName, debug.getinfo(1, "l").currentline,
-                    string.format(moduleExists and "[Library.LoadModule] - Successfully Loaded Module (%s)", moduleName) 
+                    string.format(moduleExists and "^7[^5Library^7.^2LoadModule^7] - ^2Successfully Loaded Module ^7(^2%s^7)", moduleName) 
                     or
-                    string.format("[Library.LoadModule] - Failed to Load Module (%s)", moduleName)
+                    string.format("^7[^5Library^7.^2LoadModule^7] - ^1Failed to Load Module ^7(^5%s^7)", moduleName)
                 )
             end
 
             local toReturn = moduleExists and Modules[moduleName] or false
 
             if not toReturn then
-                errCb(string.format("[Library.LoadModule] - Failed to Load Module (%s)", moduleName))
+                errCb(string.format("^7[^5Library^7.^2LoadModule^7] - ^1Failed to Load Module ^7(^5%s^7)", moduleName))
             end
 
             -- If there is only one module requested, then return that one, if it doesn't exist, then return false.

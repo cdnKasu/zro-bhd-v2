@@ -6,7 +6,9 @@ Modules = {}
 --- Loads a specified / multiple modules. 
 ---@param moduleName string|table | "If table, it gets all modules requested, if string, it only returns that specific module, if nothing, it returns all modules."
 ---@return table|boolean "Returns the request module, or all modules."
-function LoadModule(moduleName)
+function LoadModule(moduleName, debugPrints, errCb)
+    debugPrints = debugPrints and true or false
+
     if not moduleName then
         -- If we don't have specific modules requested, we will return all of them. For memory sake, let's try not to do this that often.
         return Modules
@@ -22,6 +24,15 @@ function LoadModule(moduleName)
                 -- If that module exists, add it with the same name to the toReturn table.
                 if Modules[key] then
                     toReturn[key] = Modules[key]
+
+                    if Modules["DebugPrint"] and debugPrints then
+                        Modules["DebugPrint"](
+                            _resourceName, debug.getinfo(1, "l").currentline,
+                            string.format(moduleExists and "^7[^5Library^7.^2LoadModule^7] - ^2Successfully Loaded Module ^7(^2%s^7)", moduleName) 
+                            or
+                            string.format("^7[^5Library^7.^2LoadModule^7] - ^1Failed to Load Module ^7(^5%s^7)", moduleName)
+                        )
+                    end
                 end
             end
 
@@ -33,14 +44,20 @@ function LoadModule(moduleName)
             if Modules["DebugPrint"] and debugPrints then
                 Modules["DebugPrint"](
                     _resourceName, debug.getinfo(1, "l").currentline,
-                    string.format(moduleExists and "[Library.LoadModule] - Successfully Loaded Module (%s)", moduleName) 
+                    string.format(moduleExists and "^7[^5Library^7.^2LoadModule^7] - ^2Successfully Loaded Module ^7(^2%s^7)", moduleName) 
                     or
-                    string.format("[Library.LoadModule] - Failed to Load Module (%s)", moduleName)
+                    string.format("^7[^5Library^7.^2LoadModule^7] - ^1Failed to Load Module ^7(^5%s^7)", moduleName)
                 )
             end
 
+            local toReturn = moduleExists and Modules[moduleName] or false
+
+            if not toReturn then
+                errCb(string.format("^7[^5Library^7.^2LoadModule^7] - ^1Failed to Load Module ^7(^5%s^7)", moduleName))
+            end
+
             -- If there is only one module requested, then return that one, if it doesn't exist, then return false.
-            return moduleExists and Modules[moduleName] or false
+            return toReturn
         end
     end
 end
