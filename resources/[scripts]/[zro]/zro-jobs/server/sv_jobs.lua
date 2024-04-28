@@ -146,7 +146,7 @@ local function GetPlayerCurrentJob(plyCitizenId)
 end exports("GetPlayerCurrentJob", GetPlayerCurrentJob)
 
 local function PlayerHasJob(plySource, plyCitizenId, jobId)
-    if (not plySource and not plyCitizenId) or jobId then
+    if (not plySource and not plyCitizenId) or not jobId then
         return false, "INVALID_ARGS"
     end
 
@@ -198,29 +198,43 @@ local function SetDutyForJob(jobId, plySource, newDuty, isTemp)
         return false, "CITIZEN_ID_INVALID"
     end
 
-    local plyJobData = PlayerJobs[tostring(cid)][tostring(jobId)] or nil
+    local plyJobData
+
+    if not isTemp then
+        plyJobData = PlayerJobs[tostring(cid)][tostring(jobId)] or nil
+    end
 
     print(json.encode(plyJobData))
 
     print(jobId or "no job id")
 
-    if plyJobData and plyJobData[jobId] then
-        plyJobData = plyJobData[jobId]
-        print(json.encode(plyJobData[jobId]))
-    else
+    if not plyJobData and not isTemp then
         return false, "DOESNT_HAVE_JOB"
     end
+
+    print(json.encode(plyJobData))
 
     local plyState = Player(plySource).state
 
     if newDuty then
-        plyState:set("job", {
-            id = jobId,
-            level = plyJobData.level,
-            label = Config.Jobs[jobId][plyJobData.level].label
-        }, true)
         plyState:set("onDuty", jobId, true)
-        PlayerJobs[plyCitizenId][jobId].onDuty = true
+
+        if not isTemp then
+            if not plyJobData then
+                return false, "DOESNT_HAVE_JOB"
+            end
+            plyState:set("job", {
+                id = jobId,
+                level = plyJobData.level,
+                label = Config.Jobs[jobId]['levels'][plyJobData.level].label
+            }, true)
+            PlayerJobs[plyCitizenId][jobId].onDuty = true
+        else
+            plyState:set("job", {
+                id = jobId,
+                isTemp = true,
+            }, true)
+        end
 
         return true, "DUTY_SET"
     end
@@ -245,7 +259,7 @@ local function UpdatePlayerJobLevel(plySource, citizenId, jobId, newLevel, reaso
         end
 
         citizenId = Ply.PlayerData.citizenid
-        if not cid then
+        if not citizenId then
             return false, "CITIZEN_ID_INVALID"
         end
     end
@@ -278,7 +292,7 @@ local function UpdatePlayerJobLevel(plySource, citizenId, jobId, newLevel, reaso
 
     if Shared.Debug then
         library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, (
-            "^7[^4onResourceStart^7] - ^Updated Job For Player (^5%s^2) ^7: (^2jobId^7:^5 %s ^7| ^2level^7:^5 %s ^7| ^2label^7:^5 %s^7)"):format(
+            "^7[^4onResourceStart^7] - ^2Updated Job For Player ^7(^5%s^7): (^2jobId^7:^5 %s ^7| ^2level^7:^5 %s ^7| ^2label^7:^5 %s^7)"):format(
             tostring(citizenId), jobId, newLevel, Config.Jobs[jobId]["levels"][newLevel].label
         ))
     end
@@ -352,6 +366,8 @@ local function AddPlayerJob(plySource, jobId, level, reason)
     local affectedRows = MySQL.update.await('UPDATE player_jobs SET jobs = ? WHERE citizen_id = ?', {
         newJobs, cid
     })
+
+    return true
 end exports("AddPlayerJob", AddPlayerJob)
 
 local function RemovePlayerJob(plySource, jobId, reason)
@@ -378,8 +394,8 @@ local function RemovePlayerJob(plySource, jobId, reason)
 
     local plyJobData = PlayerJobs[cid]
 
-    if plyJobData and plyJobData[jobId] then
-        return true, "ALREADY_HAS_JOB"
+    if not plyJobData or not plyJobData[jobId] then
+        return false, "DOESNT_HAVE_JOB"
     end
 
     if PlayerJobs[cid][jobId] then
@@ -400,6 +416,8 @@ local function RemovePlayerJob(plySource, jobId, reason)
     })
 
     print(affectedRows)
+
+    return true
 end exports("RemovePlayerJob", RemovePlayerJob)
 
 AddEventHandler('onResourceStart', function(resource)
@@ -457,23 +475,26 @@ end)
 -- Bunch of Test Commands
 
 RegisterCommand("addjob", function (source, args)
-    local jobId = args[1]
+    local jobId = args[1] or "up-n-atom"
 
-    AddPlayerJob(source, jobId or "up-n-atom", 1, "COMMAND")
+    local success, err = AddPlayerJob(source, jobId, 1, "COMMAND")
+    print(tostring(success), err and err or "Yay!")
 end, false)
 
 RegisterCommand("removejob", function (source, args)
-    local jobId = args[1]
+    local jobId = args[1] or "up-n-atom"
 
-    RemovePlayerJob(source, jobId or "up-n-atom", "COMMAND")
+    local success, err = RemovePlayerJob(source, jobId , "COMMAND")
+    print(tostring(success), err and err or "Yay!")
 end, false)
 
 
 RegisterCommand("updatejob", function (source, args)
-    local jobId = args[1]
-
+    local jobId = args[1] or "up-n-atom"
     
-    UpdatePlayerJobLevel(source, jobId or "up-n-atom", 1, "COMMAND")
+    local success, err = UpdatePlayerJobLevel(source, nil, jobId, 3, "COMMAND")
+
+    print(tostring(success), err and err or "Yay!")
 end, false)
 
 RegisterCommand("getjobs", function (source, args)
@@ -514,7 +535,7 @@ end, false)
 
 
 RegisterCommand("ondutyjob", function (source, args)
-    local jobId = "up-n-atom"
+    local jobId = "salvage_temp"
 
     local Player = QBCore.Functions.GetPlayer(source)
     if not Player then
@@ -526,7 +547,7 @@ RegisterCommand("ondutyjob", function (source, args)
         return false, "CITIZEN_ID_INVALID"
     end
 
-    local dutySet, err = SetDutyForJob(jobId, source, true, false)
+    local dutySet, err = SetDutyForJob(jobId, source, true, true)
 
     print(dutySet and "Success!" or "Failed to set duty! : ".. err)
 end, false)
@@ -544,7 +565,7 @@ RegisterCommand("hasjob", function (source, args)
         return false, "CITIZEN_ID_INVALID"
     end
 
-    local dutySet, err = PlayerHasJob(source, nil, jobId)
+    local dutySet, err = PlayerHasJob(source, cid, jobId)
 
-    print(dutySet and "Success!" or "Failed to set duty! : ".. err)
+    print(dutySet and "Success!" or "False, Return: ".. err)
 end, false)

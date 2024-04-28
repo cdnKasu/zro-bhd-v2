@@ -106,3 +106,13 @@ AddEventHandler('onResourceStart', function(resource)
         end
     end
 end)
+
+RegisterCommand("printstate", function ()
+    local job = LocalPlayer.state['job']
+
+    print(json.encode(job))
+
+    local onDuty = LocalPlayer.state.onDuty
+
+    print(onDuty)
+end, false)

@@ -2,7 +2,8 @@ fx_version 'cerulean'
 game 'gta5'
 version '1.0.0'
 shared_scripts {
-    'shared/sh_config.lua'
+    '@ox_lib/init.lua',
+    'shared/sh_config.lua',
 }
 
 server_scripts {

@@ -36,7 +36,17 @@ Config.Jobs = {
                 id = "owner",
                 label = "Owner",
                 payment_per_cycle = 500,
-            }
+            },
+            [2] = {
+                id = "owner2",
+                label = "Owner2",
+                payment_per_cycle = 500,
+            },
+            [3] = {
+                id = "owner3",
+                label = "Owner3",
+                payment_per_cycle = 500,
+            },
         }
     }
 }
