@@ -130,10 +130,10 @@ lib.onCache('seat', function(seat)
 			local fuelTick = 0
 
 			while cache.seat == -1 do
-				local fuel = state.fuel
-				local newFuel = fuel
+				local fuel = tonumber(state.fuel)
+				local newFuel = fuel or 0
 
-				if fuel > 0 then
+				if fuel and type(fuel) == "number" and fuel > 0 then
 					if GetIsVehicleEngineRunning(vehicle) then
 						local usage = Config.rpmUsage[math.floor(GetVehicleCurrentRpm(vehicle) * 10) / 10]
 						newFuel -= usage * multiplier
