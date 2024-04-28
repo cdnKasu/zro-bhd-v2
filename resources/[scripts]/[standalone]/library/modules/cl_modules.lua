@@ -1,6 +1,24 @@
 ---@diagnostic disable-next-line
 _resourceName = GetCurrentResourceName()
 
+-- Variables
+---@diagnostic disable-next-line
+_playerPed = PlayerPedId() -- This being global or local soley depends on the scope of your script, if there is multiple client/*.lua(s) then make this global. 
+lib.onCache("ped", function(key)
+   _playerPed = key ---@diagnostic disable-line
+end)
+
+---@diagnostic disable-next-line
+_playerVeh = 0 -- This being global or local soley depends on the scope of your script, if there is multiple client/*.lua(s) then make this global. 
+lib.onCache("vehicle", function(key)
+    _playerVeh = key ---@diagnostic disable-line
+end)
+---@diagnostic disable-next-line
+_playerSeat = nil -- This being global or local soley depends on the scope of your script, if there is multiple client/*.lua(s) then make this global. 
+lib.onCache("seat", function(key)
+    _playerSeat = key ---@diagnostic disable-line
+end)
+
 Modules = {}
 
 --- Loads a specified / multiple modules. 
@@ -64,5 +82,10 @@ end
 
 exports("LoadModule", LoadModule)
 
--- Once Loaded:
-TriggerEvent("library:client:loaded")
+-- Once Loaded --
+AddEventHandler('onResourceStart', function(resource)
+    if resource == _resourceName then
+        Wait(5000)
+        TriggerEvent("library:client:loaded")
+    end
+end)

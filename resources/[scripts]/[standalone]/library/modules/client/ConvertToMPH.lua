@@ -1,7 +1,5 @@
 Modules["ConvertToMPH"] = function(speedNum)
-    local validType = type(speedNum) ~= "number" and false or true
-
-    if not validType then
+    if type(speedNum) ~= "number" then
         return false, "NOT_A_NUMBER"
     end
 

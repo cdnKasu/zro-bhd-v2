@@ -3,6 +3,10 @@ game 'gta5'
 description 'Libraries, used for importing various simple functions.'
 lua54 'yes'
 
+shared_scripts { 
+    '@ox_lib/init.lua',
+}
+
 client_scripts {
     -- Export:
     'modules/cl_modules.lua',

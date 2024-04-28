@@ -1,12 +1,16 @@
 Modules["GetOrdinalIndicator"] = function(num)
-    local lastDigit = num % 10
-    if lastDigit == 1 and num ~= 11 then
-        return "st"
-    elseif lastDigit == 2 and num ~= 12 then
-        return "nd"
-    elseif lastDigit == 3 and num ~= 13 then
-        return "rd"
-    else
+    if num % 100 == 11 or num % 100 == 12 or num % 100 == 13 then
         return "th"
+    else
+        local lastDigit = num % 10
+        if lastDigit == 1 then
+            return "st"
+        elseif lastDigit == 2 then
+            return "nd"
+        elseif lastDigit == 3 then
+            return "rd"
+        else
+            return "th"
+        end
     end
 end
