@@ -1,55 +1,36 @@
-fx_version 'cerulean'
-game 'gta5'
-author 'https://www.github.com/CodineDev' -- Base Refueling System: (https://github.com/InZidiuZ/LegacyFuel), other code by Codine (https://www.github.com/CodineDev).
-description 'zro-fuel'
-version '2.1.8'
+--[[ FX Information ]]--
+fx_version   'cerulean'
+use_experimental_fxv2_oal 'yes'
+lua54        'yes'
+game         'gta5'
 
-client_scripts {
-    '@PolyZone/client.lua',
-    'client/fuel_cl.lua',
-    'client/electric_cl.lua',
-    'client/station_cl.lua',
-    'client/utils.lua'
-}
+--[[ Resource Information ]]--
+name         'ox_fuel'
+author       'Overextended'
+version      '1.4.0'
+repository   'https://github.com/overextended/ox_fuel'
+description  'Fuel management system with ox_inventory support'
 
-server_scripts {
-    'server/fuel_sv.lua',
-    'server/station_sv.lua',
-    'server/electric_sv.lua',
-    '@oxmysql/lib/MySQL.lua',
+--[[ Manifest ]]--
+dependencies {
+	'ox_lib',
+	'ox_inventory',
 }
 
 shared_scripts {
-    'shared/config.lua',
-    '@zro-core/shared/locale.lua',
-    -- '@ox_lib/init.lua', -- OX_Lib, only line this in if you have ox_lib and are using them.
-    'locales/en.lua', -- English Locales
-    -- 'locales/de.lua', -- German / Deutsch Locales
-    -- 'locales/fr.lua', -- French / Français Locales
-    -- 'locales/es.lua', -- Spanish / Español / Española Locales
-    -- 'locales/ee.lua', -- Estonian Locales
+	'@ox_lib/init.lua',
+	'config.lua'
 }
 
-exports { -- Call with exports['zro-fuel']:GetFuel or exports['zro-fuel']:SetFuel
-    'GetFuel',
-    'SetFuel'
+server_scripts {
+	'server.lua'
 }
 
-lua54 'yes'
-
-dependencies { -- Make sure these are started before zro-fuel in your server.cfg!
-    'PolyZone',
-    'interact-sound',
-    -- QB-Core Functionality (Input, Target, Menu)
-    -- 'qb-target',
-    -- 'qb-input',
-    -- 'zro-menus',
-    -- QBox | Overextended Functionalities (Input, Progressbar, Target, Menu etc.)
-    -- 'ox_lib', -- Ox Library
-    -- 'ox_target',
+client_scripts {
+	'data/stations.lua',
+	'client.lua'
 }
 
-data_file 'DLC_ITYP_REQUEST' 'stream/[electric_nozzle]/electric_nozzle_typ.ytyp'
-data_file 'DLC_ITYP_REQUEST' 'stream/[electric_charger]/electric_charger_typ.ytyp'
-
-provide 'zro-syphoning' -- This is used to override zro-syphoning(https://github.com/CodineDev/zro-syphoning) if you have it installed. If you don't have it installed, don't worry about this. If you do, we recommend removing it and using this instead.
+files {
+	'locales/*.json'
+}
