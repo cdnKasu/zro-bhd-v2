@@ -64,39 +64,53 @@ lib.onCache("ped", function(key)
    _playerPed = key ---@diagnostic disable-line
 end)
 
+local seatbeltOn = false
 
-
-
-
+---@diagnostic disable-next-line
+_playerCurVeh = GetVehiclePedIsIn(_playerPed) or nil -- This being global or local soley depends on the scope of your script, if there is multiple client/*.lua(s) then make this global. 
+lib.onCache("vehicle", function(key)
+   _playerCurVeh = key ---@diagnostic disable-line
+   if not DoesEntityExist(key) then
+      seatbeltOn = false
+      library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, (
+         "Set Player Seatbelt State ^7(%s^7)"):format("^1Off"
+      ))
+      library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, (
+         "Caching Player Vehicle ^7(^2%s^7)"):format((tostring(key) or "Nil")
+      ))
+   else
+      library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, (
+         "Caching Player Vehicle ^7(^2%s^7)"):format((tostring(key) or "Nil")
+      ))
+   end
+end)
 
 SendNUIMessage({
    data = 'STRESS',
    stress = 0,
 })
 
+-- Citizen.CreateThread(function()
+--    while true do
+--       Citizen.Wait(150)
+
+--    end
+-- end)
 
 
-Citizen.CreateThread(function()
-   while true do
-      Citizen.Wait(150)
-
-   end
-end)
-
-
-local hunger, thirst = 0, 0 
+local hunger, thirst = 0, 0
 
 local function handleStatus()
     SendNUIMessage({data = "STATUS", hunger = math.floor(hunger), thirst = math.floor(thirst)})
 end
 
 local function updateStatus(name, value)
-    if name == "hunger" then
-        hunger = math.floor(value / 10000)
-    elseif name == "thirst" then
-        thirst = math.floor(value / 10000)
-    end
-    handleStatus() 
+   if name == "hunger" then
+      hunger = math.floor(value / 10000)
+   elseif name == "thirst" then
+      thirst = math.floor(value / 10000)
+   end
+   handleStatus() 
 end
 
 RegisterNetEvent('esx:setJob')
@@ -418,7 +432,7 @@ end
 
 -- Seatbelt
 
-local seatbeltOn = false
+
 local speedBuffer = {nil, nil}
 local velBuffer = {nil, nil}
 
