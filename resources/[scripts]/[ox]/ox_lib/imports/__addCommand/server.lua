@@ -11,6 +11,14 @@ AddEventHandler('playerJoining', function(source)
     TriggerClientEvent('chat:addSuggestions', source, commands)
 end)
 
+
+AddEventHandler('onResourceStart', function(resource)
+    if resource == "zro-chat" then
+        Wait(500)
+        TriggerClientEvent('chat:addSuggestions', -1, commands)
+    end
+end)
+
 local function chatSuggestion(name, parameters, help)
     local params = {}
 
@@ -30,7 +38,7 @@ local function chatSuggestion(name, parameters, help)
     end
 
     commands[#commands + 1] = {
-        name = '/' .. name,
+        name = name,
         help = help,
         params = params
     }

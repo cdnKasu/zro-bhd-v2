@@ -559,3 +559,7 @@ function QBCore.Functions.PrepForSQL(source, data, pattern)
     end
     return true
 end
+
+function QBCore.Functions.Log(resourceName, logLine, plySource, type, toLog)
+    
+end

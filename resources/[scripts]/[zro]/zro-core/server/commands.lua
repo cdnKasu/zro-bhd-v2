@@ -24,6 +24,14 @@ function QBCore.Commands.Add(name, help, arguments, argsrequired, callback, perm
     --     callback(source, args, restricted)
     -- end, arguments, {permissionLevel = permission, description = help})
 
+    if argsrequired then
+        for k, _ in pairs(arguments) do
+            arguments[k].required = true
+        end
+    end
+
+    exports['zro-chat']:AddCommandData(name, help or "No Description Provided", arguments)
+
     RegisterCommand(name, function(source, args, rawCommand) -- Register command within fivem
         if argsrequired and #args < #arguments then
             return TriggerClientEvent('chat:addMessage', source, {
@@ -71,12 +79,12 @@ function QBCore.Commands.Refresh(source)
             local hasPerm = IsPlayerAceAllowed(tostring(src), 'command.'..command)
             if hasPerm then
                 suggestions[#suggestions + 1] = {
-                    name = '/' .. command,
+                    name = command,
                     help = info.help,
                     params = info.arguments
                 }
             else
-                TriggerClientEvent('chat:removeSuggestion', src, '/'..command)
+                TriggerClientEvent('chat:removeSuggestion', src, command)
             end
         end
         TriggerClientEvent('chat:addSuggestions', src, suggestions)
@@ -297,11 +305,12 @@ QBCore.Commands.Add('me', Lang:t("command.me.help"), {{name = Lang:t("command.me
 end, 'user')
 
 AddEventHandler('onResourceStart', function(resource)
-    -- if resource == "zro-chat" then
-    --     for command, data in pairs(QBCore.Commands.List) do
-    --         exports["zro-chat"]:RegisterNewCommand(command, function(source, args, restricted)
-    --             data.callback(source, args, restricted)
-    --         end, data.arguments, {permissionLevel = data.permission, description = data.help})
-    --     end
-    -- end
+    if resource == "zro-chat" then
+        Wait(500)
+        for command, data in pairs(QBCore.Commands.List) do
+            exports["zro-chat"]:AddCommandData(
+                command, data.help or "No Description Provided", data.arguments or false
+            )
+        end
+    end
 end)
