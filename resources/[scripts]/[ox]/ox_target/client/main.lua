@@ -295,6 +295,8 @@ local function startTargeting()
             state.setActive(false)
         end
 
+        local withinDist = distance < 6.0 or false
+
         if not hasTick then
             hasTick = true
             local dict, texture = utils.getTexture()
@@ -306,7 +308,10 @@ local function startTargeting()
                         DrawMarker(28, endCoords.x, endCoords.y, endCoords.z, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.2, 255, 42, 24, 100, false, false, 0, true, false, false, false)
                     end
 
-                    drawZoneSprites(dict, texture)
+                    if withinDist then
+                        drawZoneSprites(dict, texture)
+                    end
+
                     DisablePlayerFiring(cache.playerId, true)
                     DisableControlAction(0, 25, true)
                     DisableControlAction(0, 140, true)
