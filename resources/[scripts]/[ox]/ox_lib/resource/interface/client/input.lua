@@ -39,6 +39,8 @@ function lib.inputDialog(heading, rows, options)
         end
     end
 
+    exports.ox_target:disableTargeting(true)
+
     lib.setNuiFocus(false)
     SendNUIMessage({
         action = 'openDialog',
@@ -48,6 +50,8 @@ function lib.inputDialog(heading, rows, options)
             options = options
         }
     })
+
+    exports.ox_target:disableTargeting(false)
 
     return Citizen.Await(input)
 end
