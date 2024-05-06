@@ -110,6 +110,12 @@ lib.callback('ox_doorlock:getDoors', false, function(data)
 	end
 end)
 
+AddEventHandler("doorlock:doorAnim", function()
+    lib.requestAnimDict("anim@heists@keycard@")
+    TaskPlayAnim(cache.ped, "anim@heists@keycard@", "exit", 5.0, 1.0, -1, 48, 0, 0, 0, 0)
+    RemoveAnimDict("anim@heists@keycard@")
+end)
+
 RegisterNetEvent('ox_doorlock:setState', function(id, state, source, data)
 	if not doors then return end
 
@@ -269,14 +275,15 @@ end)
 local lastTriggered = 0
 
 local function useClosestDoor()
-	if not ClosestDoor then return false end
+    if not ClosestDoor then return false end
 
-	local gameTimer = GetGameTimer()
+    local gameTimer = GetGameTimer()
 
-	if gameTimer - lastTriggered > 500 then
-		lastTriggered = gameTimer
-		TriggerServerEvent('ox_doorlock:setState', ClosestDoor.id, ClosestDoor.state == 1 and 0 or 1)
-	end
+    if gameTimer - lastTriggered > 500 then
+        lastTriggered = gameTimer
+        TriggerEvent("doorlock:doorAnim")
+        TriggerServerEvent('ox_doorlock:setState', ClosestDoor.id, ClosestDoor.state == 1 and 0 or 1)
+    end
 end
 
 exports('useClosestDoor', useClosestDoor)
