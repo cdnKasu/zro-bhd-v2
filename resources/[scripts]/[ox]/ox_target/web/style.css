@@ -5,6 +5,23 @@
   --color-default: #f8f8fa;
   --color-hover: rgb(106, 177, 105);
   --highlight-color: rgb(106, 177, 105);
+  ---container-bg: #284146ab;
+  ---dark-contrast: #23323598;
+  ---dark-contrast-hover: #24434bab;
+  ---dark-contrast-active: #366672ab;
+  ---contrast: #27646db7;
+  ---button: #5f8b9498;
+  ---button-hover: #599fb4de;
+  ---button-2: #5cb0c5ab;
+  ---button-2-hover: #62e0ff6e;
+  ---green-button: #cc111177;
+  ---red-button: #4d8d4c96;
+  ---gradient: linear-gradient(
+    90deg,
+    #5cb0c5ab 0%,
+    #5cb0c580 80%,
+    #5cb0c54d 100%
+  );
 }
 
 body {
@@ -29,25 +46,51 @@ p {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 22pt;
-  fill: var(--highlight-color);
+  font-size: 32pt;
+  fill: var(---button-2);
+  height: 28wpt;
+  width: 28pt;
 }
 
 #eyeSvg {
-  -webkit-text-stroke: 1px black;
-  color: rgba(106, 177, 105, 0.65);
-  font-size: 0.65rem;
+  /* -webkit-text-stroke: 1px black; */
+  color: var(---button-2);
+  font-size: 1rem;
+}
+
+.eye-icon {
+  display: flex;
+  align-items: center; /* Center vertically */
+  justify-content: center; /* Center horizontally */
+  background-color: var(---button);
+  aspect-ratio: 1/1;
+  transform: rotate(45deg);
+  border-radius: 0.4rem;
+  border-top: 2px solid var(---button-2-hover);
+  border-bottom: 2px solid var(---button-2-hover);
+  border-left: 2px solid var(---button-2-hover);
+  border-right: 2px solid var(---button-2-hover);
+  color: white;
+}
+
+.eye-icon * {
+  transform: rotate(-45deg);
+  color: white;
 }
 
 .eye-hover {
-  color: var(--highlight-color) !important;
-  -webkit-text-stroke: 1px black;
+  background-color: var(---button-2) !important;
+  box-shadow: 0 0.024rem 0.5rem var(---button-2-hover); /* Add drop shadow */
+  /* -webkit-text-stroke: 1px black; */
 }
 
 #options-wrapper {
   position: absolute;
   top: calc(48.4%);
-  left: calc(50% + 18pt);
+  left: calc(50% + 24pt);
+  gap: 1pt;
+  display: flex;
+  flex-direction: column;
 }
 
 .option-container {
@@ -57,36 +100,37 @@ p {
   justify-content: flex-start;
   align-items: center;
   font-family: "Mohave";
-  background: linear-gradient(
-    90deg,
-    rgba(20, 20, 20, 0.8) 0%,
-    rgba(20, 20, 20, 0.6) 80%,
-    rgba(47, 48, 53, 0) 100%
-  );
+  background: var(---container-bg);
   stroke: 2px solid black;
   font-size: 11pt;
   line-height: 22pt;
   vertical-align: middle;
-  margin: 2pt;
+  margin: 2.25pt;
   transition: 300ms;
   transform-origin: left top;
   scale: 1;
   height: 25pt;
   width: 175pt;
   top: 0;
-  border-radius: 0.2rem;
+  border-radius: 0.4rem;
+  border-top: 2px solid var(---button-2-hover);
+  border-bottom: 2px solid var(---button-2-hover);
+  border-left: 2px solid var(---button-2-hover);
+  border-right: 2px solid var(---button-2-hover);
 }
 
 .option-highlighted {
-  background: linear-gradient(
-    90deg,
-    rgba(106, 177, 105, 0.8) 0%,
-    rgba(106, 177, 105, 0.6) 80%,
-    rgba(47, 48, 53, 0) 100%
-  );
+  background: var(---gradient);
   transform-origin: left top;
   color: white;
   margin-left: 4pt;
+  border-top: 2px solid var(---button-2-hover);
+  border-bottom: 2px solid var(---button-2-hover);
+  border-left: 2px solid var(---button-2-hover);
+  border-right: 2px solid var(---button-2-hover);
+  box-shadow: 0 0.024rem 0.5rem var(---button-2-hover); /* Add drop shadow */
+  /* border-image: linear-gradient(var(--angle), #97e2ef,#2584c300,#2596c300,#2584c300,#97e2ef) 1;
+  animation: 3s rotate linear infinite,gradient 15s ease infinite; */
 }
 
 .option-icon {
@@ -99,4 +143,144 @@ p {
 
 .option-label {
   font-weight: 500;
+}
+
+/* Animations */
+@keyframes lds-ring {
+  0% {
+      transform: rotate(0deg);
+  }
+  100% {
+      transform: rotate(360deg);
+  }
+}
+
+@keyframes shake-slow {
+  0% {
+      transform: translate(0, 0) rotate(0)
+  }
+  15% {
+      transform: translate(4px, 2px) rotate(-.1deg)
+  }
+  30% {
+      transform: translate(3px, -5px) rotate(0.5deg)
+  }
+  50% {
+      transform: translate(4px, -3px) rotate(-.5deg)
+  }
+  70% {
+      transform: translate(-3px, 3px) rotate(1.2deg)
+  }
+  85% {
+      transform: translate(-3px, 3px) rotate(1.2deg)
+  }
+  100% {
+      transform: translate(0, 0) rotate(0)
+  }
+}
+
+@keyframes shake-slow3 {
+  0% {
+      filter: brightness(0.90);
+      transform: translate(0, 0) rotate(0)
+  }
+  15% {
+      transform: translate(4px, 2px) rotate(-.1deg)
+  }
+  30% {
+      transform: translate(3px, -5px) rotate(0.5deg);
+              filter: brightness(1);
+  }
+  50% {
+      filter: brightness(1.5);
+      transform: translate(4px, -3px) rotate(-.5deg)
+  }
+  70% {
+      transform: translate(-3px, 3px) rotate(1.2deg);
+              filter: brightness(1);
+  }
+  85% {
+      transform: translate(-3px, 3px) rotate(1.2deg)
+  }
+  100% {
+      transform: translate(0, 0) rotate(0);
+      filter: brightness(0.90);
+  }
+}
+
+@keyframes shake-slow2{
+  0%{transform:translate(0, 0) rotate(0) perspective(1600px) rotateY(30deg)}
+  15%{transform:translate(4px, 2px) rotate(-.1deg) perspective(1600px) rotateY(30deg)}
+  30%{transform:translate(3px, -5px) rotate(0.5deg) perspective(1600px) rotateY(30deg)}
+  50%{transform:translate(4px, -3px) rotate(-.5deg) perspective(1600px) rotateY(30deg)}
+  70%{transform:translate(-3px, 3px) rotate(1.2deg) perspective(1600px) rotateY(30deg)}
+  85%{transform:translate(-3px, 3px) rotate(1.2deg) perspective(1600px) rotateY(30deg)}
+  100%{transform:translate(0, 0) rotate(0) perspective(1600px) rotateY(30deg)}
+
+}
+
+@keyframes logo-entrada {
+  0% {
+      transform: scale(0.8);
+      opacity: 0;
+  }
+  100% {
+      transform: scale(1);
+      opacity: 100;
+  }
+}
+
+@keyframes blinkxd {
+  0% {
+      filter: brightness(0.75)
+  }
+  50% {
+      filter: brightness(1.75)
+  }
+  100% {
+      filter: brightness(0.75)
+  }
+}
+
+@keyframes entrada-iniciar {
+  0% {
+      opacity: 0%;
+  }
+  100% {
+      opacity: 100%;
+  }
+}
+
+@keyframes boton-click {
+  0% {
+      transform: scale(1.5);
+      opacity: 0;
+  }
+  100% {
+      transform: scale(1.0);
+      opacity: 100;
+  }
+}
+
+@keyframes rotate {
+  to {
+    --angle: 360deg;
+  }
+}
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes gradient {
+  0% {
+      background-position: 0% 50%;
+  }
+  50% {
+      background-position: 100% 50%;
+  }
+  100% {
+      background-position: 0% 50%;
+  }
 }

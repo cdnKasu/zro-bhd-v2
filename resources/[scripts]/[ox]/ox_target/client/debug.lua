@@ -8,8 +8,27 @@ AddEventHandler('ox_target:debug', function(data)
 end)
 
 if GetConvarInt('ox_target:debug', 0) ~= 1 then return end
-
 local ox_target = exports.ox_target
+
+ox_target:addBoxZone({
+    name = "elevator_mrpd",
+    coords = vec3(451.8, -974.7, 31.35),
+    size = vec3(1, 1, 0.35),
+    rotation = 0.0,
+    debug = drawZones,
+    drawSprite = true,
+    interactType = "pointer",
+    options = {
+        {
+            name = '_____--__-__',
+            event = 'ox_target:debug',
+            icon = 'fa-solid fa-elevator',
+            label = "Call Elevator",
+            interactType = "pointer",
+        }
+    }
+})
+
 local drawZones = true
 
 ox_target:addBoxZone({
@@ -18,12 +37,14 @@ ox_target:addBoxZone({
     rotation = 45,
     debug = drawZones,
     drawSprite = true,
+    type = "talk",
     options = {
         {
             name = 'box',
             event = 'ox_target:debug',
             icon = 'fa-solid fa-cube',
             label = locale('debug_box'),
+            type = "talk",
         }
     }
 })
@@ -58,6 +79,7 @@ ox_target:addGlobalPed({
         event = 'ox_target:debug',
         icon = 'fa-solid fa-male',
         label = locale('debug_ped'),
+        interactType = "talk",
     }
 })
 

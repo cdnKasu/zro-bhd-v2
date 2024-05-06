@@ -68,6 +68,7 @@ api.addGlobalVehicle({
         label = locale('toggle_front_driver_door'),
         bones = { 'door_dside_f', 'seat_dside_f' },
         distance = 2,
+        type = "talk",
         canInteract = function(entity, distance, coords, name)
             return canInteractWithDoor(entity, coords, 0)
         end,

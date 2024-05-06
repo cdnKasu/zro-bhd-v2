@@ -176,11 +176,11 @@ CreateThread(function ()
                     InteractionPeds[pedId].entityCreated = createdPed
 
                     library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, string.format("[CreateInteractionPed] - Successfully Created Ped With Model: (%s), Entity Id: (%s).", ped.model, InteractionPeds[pedId].entityCreated))
-                end
 
-                if InteractionPeds[pedId].target then
-                    exports['zro-target']:AddTargetEntity(InteractionPeds[pedId].entityCreated, InteractionPeds[pedId].target)
-                    library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, string.format("[CreateInteractionPed] - Successfully Added Target To Ped (%s).", pedId))
+                    if InteractionPeds[pedId].target then
+                        exports['zro-target']:AddTargetEntity(InteractionPeds[pedId].entityCreated, InteractionPeds[pedId].target)
+                        library.DebugPrint(_resourceName, debug.getinfo(1, "l").currentline, string.format("[CreateInteractionPed] - Successfully Added Target To Ped (%s).", pedId))
+                    end
                 end
             else
                 if InteractionPeds[pedId].entityCreated then
@@ -213,7 +213,7 @@ AddEventHandler("onResourceStop", function (stoppedResource)
 end)
 
 RegisterCommand("testPedCreation", function (source, args)
-    local createdPed = CreateInteractionPed("example_ped", `G_M_Y_Azteca_01`, vector4(130.07, -717.59, 47.08 - 1.0, 46.91), 25.0, 
+    local createdPed = CreateInteractionPed("example_ped", `s_m_y_cop_01`, vector4(443.09, -984.26, 31.03 -1.0, 263.24), 25.0, 
     {
         options = {
             {
@@ -223,10 +223,12 @@ RegisterCommand("testPedCreation", function (source, args)
                     TriggerEvent("zro-crimes:client:annikaDialogue", entity)
                 end,
                 icon = "fa-solid fa-clipboard-list",
-                label = "Speak with Annika",
+                label = "Speak with Feds",
+                interactType = "talk",
             },
         },
         distance = 3.1,
+        interactType = "talk",
     },
     {
         scenario = "WORLD_HUMAN_SMOKING",

@@ -6,6 +6,12 @@ const body = document.body;
 const eye = document.getElementById("eyeSvg");
 let currentHighlightedOption = 0; // Initialize the currently highlighted option index
 
+let iconOpt = {
+  ["grab"]: "fas fa-hand-back-fist",
+  ["pointer"]: "fas fa-hand-pointer",
+  ["talk"]: "fas fa-comment",
+}
+
 
 window.addEventListener("message", (event) => {
   optionsWrapper.innerHTML = "";
@@ -16,21 +22,31 @@ window.addEventListener("message", (event) => {
 
       if (!event.data.state) {
         currentHighlightedOption = 0;
+        eye.innerHTML = `<i class="fas fa-hand"></i>`
       }
 
       return eye.classList.remove("eye-hover");
     }
 
     case "leftTarget": {
+      eye.innerHTML = `<i class="fas fa-hand"></i>`
       return eye.classList.remove("eye-hover");
     }
 
     case "setTarget": {
       eye.classList.add("eye-hover");
 
+      let interactType = "grab";
+
       if (event.data.options) {
+        console.log(JSON.stringify(event.data.options))
         for (const type in event.data.options) {
           event.data.options[type].forEach((data, id) => {
+            if (id == 0) {
+              if (data.interactType) { 
+                interactType = data.interactType;
+              };
+            }
             createOptions(type, data, id + 1);
           });
         }
@@ -39,10 +55,18 @@ window.addEventListener("message", (event) => {
       if (event.data.zones) {
         for (let i = 0; i < event.data.zones.length; i++) {
           event.data.zones[i].forEach((data, id) => {
+            if (id == 0) {
+              if (data.interactType) { 
+                interactType = data.interactType;
+              };
+            }
             createOptions("zones", data, id + 1, i + 1);
           });
         }
       }
+
+      // Change Middle Icon If Applicable //
+      eye.innerHTML = `<i class="${iconOpt[interactType] || "fas fa-hand"}"></i>`
 
       // Calculate the new highlighted option based on the scroll direction
       // currentHighlightedOption = 0;
