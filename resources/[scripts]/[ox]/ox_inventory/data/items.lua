@@ -133,11 +133,6 @@ return {
 		}
 	},
 
-	['lockpick'] = {
-		label = 'Lockpick',
-		weight = 160,
-	},
-
 	['phone'] = {
 		label = 'Phone',
 		weight = 190,
@@ -297,4 +292,32 @@ return {
     ["projectile"] = {
         label = "Projectile"
     },
+	['carkey'] = {
+		label = 'Carkey',
+	},
+	
+	['lockpick'] = {
+		label = 'Lockpick',
+		weight = 160,
+		decay = true,
+		server = {
+			export = 'mVehicle.lockpick'
+		}
+	},
+	
+	['hotwire'] = {
+		label = 'Cutter',
+		weight = 160,
+		server = {
+			export = 'mVehicle.hotwire'
+		}
+	},
+	
+	['fakeplate'] = {
+		label = 'Fake Plate',
+		consume = 0,
+		server = {
+			export = 'mVehicle.fakeplate'
+		}
+	},
 }
