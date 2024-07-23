@@ -132,15 +132,15 @@ local function GetPlayerCurrentJob(plyCitizenId)
             return false, "COULDNT_FETCH_JOB"
         end
 
-        local promise = promise:new()
+        local p = promise:new()
 
-        promise:resolve(RequestSyncOnJobs(plyCitizenId))
+        p:resolve(RequestSyncOnJobs(plyCitizenId))
 
-        Citizen.Await(promise)
+        Citizen.Await(p)
 
         refreshed = true
 
-        if promise then
+        if p then
             goto restart
         end
 
@@ -414,7 +414,7 @@ local function RemovePlayerJob(plySource, jobId, reason)
     if PlayerJobs[cid][jobId] then
         if PlayerJobs[cid][jobId].onDuty then
             local p = promise:new()
-            promise:resolve(SetDutyForJob(jobId, plySource, false))
+            p:resolve(SetDutyForJob(jobId, plySource, false))
             Citizen.Await(p)
         end
     end
