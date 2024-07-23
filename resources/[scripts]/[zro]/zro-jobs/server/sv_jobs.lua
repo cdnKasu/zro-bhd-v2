@@ -109,6 +109,9 @@ local function RequestSyncOnJobs(plyCitizenId)
             ))
         end
     end
+
+    -- Return the new jobs!
+    return PlayerJobs[plyCitizenId]
 end exports("RequestSyncOnJobs", RequestSyncOnJobs)
 
 local function GetPlayerCurrentJob(plyCitizenId)
@@ -116,8 +119,8 @@ local function GetPlayerCurrentJob(plyCitizenId)
 
     :: restart ::
 
-    if PlayerJobs[plyCitizenId] and PlayerJobs[plyCitizenId] then
-        for k, job in pairs(PlayerJobs[plyCitizenId]) do
+    if PlayerJobs[plyCitizenId] then
+        for _, job in pairs(PlayerJobs[plyCitizenId]) do
             if job.onDuty then
                 return job
             end
@@ -303,6 +306,12 @@ local function UpdatePlayerJobLevel(plySource, citizenId, jobId, newLevel, reaso
     local affectedRows = MySQL.update.await('UPDATE player_jobs SET jobs = ? WHERE citizen_id = ?', {
         newJobs, citizenId
     })
+
+    if affectedRows and #affectedRows > 0 then
+        return true
+    else
+        return false
+    end
 end exports("UpdatePlayerJobLevel", UpdatePlayerJobLevel)
 
 local function AddPlayerJob(plySource, jobId, level, reason)
@@ -367,7 +376,11 @@ local function AddPlayerJob(plySource, jobId, level, reason)
         newJobs, cid
     })
 
-    return true
+    if affectedRows and #affectedRows > 0 then
+        return true
+    else
+        return false
+    end
 end exports("AddPlayerJob", AddPlayerJob)
 
 local function RemovePlayerJob(plySource, jobId, reason)
@@ -415,9 +428,11 @@ local function RemovePlayerJob(plySource, jobId, reason)
         newJobs, cid
     })
 
-    print(affectedRows)
-
-    return true
+    if affectedRows and #affectedRows > 0 then
+        return true
+    else
+        return false
+    end
 end exports("RemovePlayerJob", RemovePlayerJob)
 
 AddEventHandler('onResourceStart', function(resource)
