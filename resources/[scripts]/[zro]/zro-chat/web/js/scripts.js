@@ -26,8 +26,8 @@ window.onload = function() {
 
     function postToClient(event, data) {
         // Post to Script //
-        console.log("Posting to client: " + `https://zro-dialog/${event}`)
-        console.log(JSON.stringify(data))
+        // console.log("Posting to client: " + `https://zro-dialog/${event}`)
+        // console.log(JSON.stringify(data))
         $.post(`https://zro-chat/${event}`, JSON.stringify(data));  
     }
 
@@ -41,8 +41,8 @@ window.onload = function() {
     function ToggleUIVisibility(state) {
         var body = document.body;
 
-        console.log(body.style.display);
-        console.log(`New State: ${state}`);
+        // console.log(body.style.display);
+        // console.log(`New State: ${state}`);
 
         body.style.display = state ? "flex" : "none";
 
@@ -56,8 +56,8 @@ window.onload = function() {
                 commandInput.value = ``;
                 event.preventDefault();
             } else {
-                console.log(document.activeElement);
-                console.log("Active Element is the Command Input Element!");
+                // console.log(document.activeElement);
+                // console.log("Active Element is the Command Input Element!");
                 return;
             };
         } else {
@@ -66,17 +66,17 @@ window.onload = function() {
     }
 
     DoesTargetHaveClassFromArray = function(target, classes) {
-        console.log(`DoesTargetHaveClassFromArray?`)
-        console.log(`Target: ${target}`);
-        console.log(`Classes: ${classes}`);
+        // console.log(`DoesTargetHaveClassFromArray?`)
+        // console.log(`Target: ${target}`);
+        // console.log(`Classes: ${classes}`);
         for (let checkClass = 0; checkClass < classes.length; checkClass++) {
             const curClass = classes[checkClass];
             if (target.classList.includes(curClass)) { 
                 return true;
             };
         }
-        // console.log(classes)
-        console.log(`Target Doesn't Include a Class From List.`)
+        // // console.log(classes)
+        // console.log(`Target Doesn't Include a Class From List.`)
         return false;
     };
 
@@ -86,7 +86,7 @@ window.onload = function() {
         var chatContainer = document.getElementById("chat-container");
         chatContainer.style.display = `grid`;
         Chat.IsVisible = true;
-        console.log(Chat.IsVisible)
+        // console.log(Chat.IsVisible)
         var inputContainer = document.getElementById("chat-input");
         if (!shouldShowInput) {
             inputContainer.style.display = `none`;
@@ -99,12 +99,12 @@ window.onload = function() {
         var chatContainer = document.getElementById("chat-container");
         chatContainer.style.display = `none`;
         Chat.IsVisible = false;
-        console.log(Chat.IsVisible);
+        // console.log(Chat.IsVisible);
         postToClient("toggleVisibility", {state: false});
     };
 
     Chat.AddCommand = function(commandData) {
-        console.log(JSON.stringify(commandData))
+        // console.log(JSON.stringify(commandData))
 
         commandData["name"] = trimPrefix(commandData["name"])
         
@@ -119,21 +119,21 @@ window.onload = function() {
 
     Chat.LoadCommandList = function(list) {
         // Chat.Commands = list;
-        console.log("New List:");
-        console.log(JSON.stringify(list));
+        // console.log("New List:");
+        // console.log(JSON.stringify(list));
 
         // Commands \\
         Commands = {};
 
         for (let key = 0; key < list.length; key++) {
             const command = list[key];
-            console.log("Command:")
-            console.log(JSON.stringify(command));
+            // console.log("Command:")
+            // console.log(JSON.stringify(command));
 
             let suggestions = {};
             for (let index = 0; index < command.args.length; index++) {
                 const arg = command.args[index];
-                console.log(JSON.stringify(arg));
+                // console.log(JSON.stringify(arg));
                 suggestions[key] = {
                    description: arg.description || "No Description",
                    title: arg.label || "No Label",
@@ -146,8 +146,8 @@ window.onload = function() {
                 args: suggestions,
             }
 
-            console.log(`Loaded New Command [${key}]:`)
-            console.log(JSON.stringify(Commands[key]))
+            // console.log(`Loaded New Command [${key}]:`)
+            // console.log(JSON.stringify(Commands[key]))
         }
     };
 
@@ -197,9 +197,9 @@ window.onload = function() {
                     commandArgsString += ` [${arg.name}]`;
                 });
 
-                console.log(`Suggestion for Command:\n${command}`);
-                console.log(argsList);
-                console.log(commandArgsString);
+                // console.log(`Suggestion for Command:\n${command}`);
+                // console.log(argsList);
+                // console.log(commandArgsString);
                 
                 suggestions.push({
                     command: `${command}`,
@@ -221,9 +221,9 @@ window.onload = function() {
                         }
                     };
 
-                    console.log(`Suggestion for Command:\n${command}`);
-                    console.log(Commands[command].args);
-                    console.log(commandArgsString);
+                    // console.log(`Suggestion for Command:\n${command}`);
+                    // console.log(Commands[command].args);
+                    // console.log(commandArgsString);
 
                     suggestions.push({
                         command: `${command}`,
@@ -251,7 +251,7 @@ window.onload = function() {
     
             let commandText = document.createElement('div');
             commandText.classList.add('chat-suggested-item-text');
-            console.log(suggestion)
+            // console.log(suggestion)
             commandText.innerHTML = `<div class="command-text">/${suggestion.label || suggestion.command}</div>`;
             
             if (suggestion.argsList) {
@@ -261,14 +261,14 @@ window.onload = function() {
                 
                 let index = 0;
 
-                console.log("Current Space Index: " + spaceCount)
+                // console.log("Current Space Index: " + spaceCount)
 
                 let argsCount = Object.keys(argsArray).length;
 
-                console.log(`${argsCount} <? ${spaceCount}`);
+                // console.log(`${argsCount} <? ${spaceCount}`);
 
                 if (argsCount < spaceCount) {
-                    console.log(`more spaces then possible.`);
+                    // console.log(`more spaces then possible.`);
                     commandText.innerHTML = commandText.innerHTML;
                     commandInput.value = (commandInput.value).trim();
                     Chat.Suggestions.Load(commandInput.value);
@@ -276,7 +276,7 @@ window.onload = function() {
                 }
 
                 argsArray.forEach(function(arg) {
-                    console.log(JSON.stringify(arg));
+                    // console.log(JSON.stringify(arg));
                     index++;
                     addClass = ``;
                     if (spaceCount == index) {
@@ -367,13 +367,13 @@ window.onload = function() {
         // Combines all args (words) after /ooc into one sentence.
         if (command == "ooc") { 
             let string = Object.values(args).join(' ');
-            console.log("Command: OOC", "ARGS: " + string);
+            // console.log("Command: OOC", "ARGS: " + string);
         };
 
         // Verify if the command exists or not, if not, it will not trigger.
         if (Chat && Chat.Commands && Chat.Commands.hasOwnProperty(command)) {
             let commandData = Chat.Commands[command]
-            console.log("Command Data: ", commandData)
+            // console.log("Command Data: ", commandData)
             if (!(numOfArgs >= commandData.argsRequired)) {
                 Chat.SendMessage(`The number of arguments (${numOfArgs}) does not meet the amount required.`);
                 return;
@@ -389,9 +389,9 @@ window.onload = function() {
         ToggleUIVisibility(false);
 
         if (DebugMode) {
-            console.log("Attempt to execute command with the following data:");
-            console.log('Command:', command);
-            console.log('Arguments:', JSON.stringify(args));
+            // console.log("Attempt to execute command with the following data:");
+            // console.log('Command:', command);
+            // console.log('Arguments:', JSON.stringify(args));
         };
     };
 
@@ -409,7 +409,7 @@ window.onload = function() {
 
     commandInput.addEventListener('keydown', function(event) {
         if (event.key) {
-            // console.log(`Key Pressed: ${event.key}`)
+            // // console.log(`Key Pressed: ${event.key}`)
         }
 
         // Escape is Pressed
@@ -452,9 +452,9 @@ window.onload = function() {
 
         if (event.key == "Tab") {
             // Tab Pressed
-            console.log("Attempt Load Suggestion: ")
-            console.log(suggestions[0])
-            console.log(suggestions)
+            // console.log("Attempt Load Suggestion: ")
+            // console.log(suggestions[0])
+            // console.log(suggestions)
             if (commandInput.value != suggestions[0].command) {
                 commandInput.value = `${suggestions[0].command}`;
                 Chat.Suggestions.Load(suggestions[0].command);
@@ -469,7 +469,7 @@ window.onload = function() {
 
     document.addEventListener('keydown', function(event) {
         if (event.key) {
-            console.log(`Key Pressed: ${event.key}`);
+            // console.log(`Key Pressed: ${event.key}`);
         }
 
         if (event.keyCode === 84) {
@@ -483,8 +483,8 @@ window.onload = function() {
                 commandInput.value = ``;
                 event.preventDefault();
             } else {
-                console.log(document.activeElement);
-                console.log("Active Element is the Command Input Element!");
+                // console.log(document.activeElement);
+                // console.log("Active Element is the Command Input Element!");
                 return;
             };
         };
@@ -495,11 +495,11 @@ window.onload = function() {
     });
 
     document.addEventListener("click", function(event) {
-        console.log(event.target);
+        // console.log(event.target);
 
         // Thing to close chat if u click off
         // if (DoesTargetHaveClassFromArray(event.target, ["label", "message", "chat-message"])) {
-        //     console.log(`active container is chat message container.`)
+        //     // console.log(`active container is chat message container.`)
         //     return;
         // }
 
@@ -520,20 +520,20 @@ window.onload = function() {
     // }, 1500);
 
     window.addEventListener('message', (event) => {
-        // console.log(`UI Payload:`);
-        // console.log(JSON.stringify(event.data));
+        // // console.log(`UI Payload:`);
+        // // console.log(JSON.stringify(event.data));
 
-        console.log(JSON.stringify(event))
+        // console.log(JSON.stringify(event))
 
         if (event.data.action === 'toggleVisibility') {
             let newState = event.data.newState;
             ToggleUIVisibility(newState);
-            console.log(newState);
+            // console.log(newState);
         };
 
         if (event.data.action == "ON_SUGGESTION_ADD") {
             let success, err = Chat.AddCommand(event.data.commandData);
-            console.log(success, err);
+            // console.log(success, err);
         };
 
         if (event.data.action === "ON_SUGGESTION_REMOVE") {
@@ -543,8 +543,8 @@ window.onload = function() {
         if (event.data.action === "updateList") { 
             let commandList = event.data.commandList || {};
             Chat.LoadCommandList(commandList);
-            console.log(event.data.action);
-            console.log(JSON.stringify(event.data.commandList));
+            // console.log(event.data.action);
+            // console.log(JSON.stringify(event.data.commandList));
         };
     });
     
@@ -555,7 +555,7 @@ window.onload = function() {
 
     
     DebugListCommands = function() {
-        console.log(JSON.stringify(Commands));
+        // console.log(JSON.stringify(Commands));
     }
 
     DebugListCommands();

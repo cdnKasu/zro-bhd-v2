@@ -12,7 +12,7 @@ local function ToggleChatVisibility()
 end
 
 RegisterNetEvent('zro-chat:client:updateCommandList', function(commandList)
-    print("attempting to update command list with data: "..json.encode(commandList))
+  --  print("attempting to update command list with data: "..json.encode(commandList))
 
     SendNUIMessage({
         action = 'updateList',
@@ -34,7 +34,7 @@ RegisterNUICallback('toggleVisibility', function(data, cb)
 end)
 
 RegisterNUICallback('executeCommand', function(data, cb)
-    print(json.encode(data))
+ --   print(json.encode(data))
 
     -- SetNuiFocus(hasFocus, hasCursor)
 
@@ -66,7 +66,7 @@ RegisterNUICallback('executeCommand', function(data, cb)
 
     -- args = stringJoin(args)
 
-    print(json.encode(args), args:sub(2))
+   -- print(json.encode(args), args:sub(2))
 
     ExecuteCommand(args)
 
@@ -82,7 +82,7 @@ lib.callback.register('zro-chat:client:callback:executecommand', function(comman
         return false, "Command Doesn't Exist!"
     end
 
-    print("Attempt Execute Command: "..command, "with args: "..json.encode(args))
+   -- print("Attempt Execute Command: "..command, "with args: "..json.encode(args))
     
     ExecuteCommand(command, args or {})
 
@@ -123,7 +123,7 @@ exports['zro-keybinds']:InitKeybind("+open_text_chat", "Hud | Use Text Chat", 'k
 
 RegisterCommand("refreshcommands", function (source, args, raw)
     lib.callback('zro-chat:server:callbacks:refreshcommands', false, function()
-        print("Refreshed Commands!")
+      --  print("Refreshed Commands!")
     end)
 end, false)
 

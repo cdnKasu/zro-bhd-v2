@@ -243,7 +243,7 @@ function client.openInventory(inv, data)
 					Utils.PlayAnim(0, 'pickup_object', 'putdown_low', 5.0, 1.5, 1000, 48, 0.0, 0, 0, 0)
 				end
 			end
-
+			TriggerServerEvent("InteractSound_SV:PlayOnSource", "invopen", 0.05)
 			plyState.invOpen = true
 
 			SetInterval(client.interval, 100)

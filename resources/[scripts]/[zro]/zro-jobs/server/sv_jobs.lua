@@ -247,7 +247,6 @@ local function SetDutyForJob(jobId, plySource, newDuty, isTemp)
     return true, "DUTY_SET"
 end exports("SetDutyForJob", SetDutyForJob)
 
--- Do this retard @kylend
 local function UpdatePlayerJobLevel(plySource, citizenId, jobId, newLevel, reason)
     if not plySource or not jobId or not newLevel then
         return false
