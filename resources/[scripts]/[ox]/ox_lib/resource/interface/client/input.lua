@@ -18,8 +18,10 @@ local input
 ---@field required? boolean
 ---@field format? string
 ---@field returnString? boolean
----@field clearable? string
+---@field clearable? boolean
+---@field searchable? boolean
 ---@field description? string
+---@field maxSelectedValues? number
 
 ---@class InputDialogOptionsProps
 ---@field allowCancel? boolean
@@ -39,8 +41,6 @@ function lib.inputDialog(heading, rows, options)
         end
     end
 
-    exports.ox_target:disableTargeting(true)
-
     lib.setNuiFocus(false)
     SendNUIMessage({
         action = 'openDialog',
@@ -50,8 +50,6 @@ function lib.inputDialog(heading, rows, options)
             options = options
         }
     })
-
-    exports.ox_target:disableTargeting(false)
 
     return Citizen.Await(input)
 end
