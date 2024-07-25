@@ -59,6 +59,9 @@ CreateThread(function()
                         event = "ps-banking:client:open:bank",
                         icon = "fas fa-credit-card",
                         label = locale("openBank"),
+                        canInteract = function(_, distance)
+                            return distance < 2.5
+                        end,
                     },
                 },
             })

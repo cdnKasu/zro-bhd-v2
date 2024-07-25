@@ -286,9 +286,56 @@ local function validateMessages()
 	updateChanges = true
 end
 
+-- Delete mails update
+local function validateDeleteMail()
+	if not tables.phone_mail_deleted then
+		MySQL.rawExecute.await([[
+			CREATE TABLE IF NOT EXISTS `phone_mail_deleted` (
+				`message_id` VARCHAR(10) NOT NULL,
+				`address` VARCHAR(100) NOT NULL,
+
+				PRIMARY KEY (`message_id`, `address`),
+				FOREIGN KEY (`message_id`) REFERENCES `phone_mail_messages`(`id`) ON DELETE CASCADE,
+				FOREIGN KEY (`address`) REFERENCES `phone_mail_accounts`(`address`) ON DELETE CASCADE
+			) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+		]])
+
+		updateChanges = true
+	end
+end
+
+-- Remove phone_number foreign keys from phone_message_x
+local function validateMessageForeignKeyNumbers()
+	if not Config.DatabaseChecker.AutoFix then
+		return
+	end
+
+	local membersFk = MySQL.scalar.await([[
+		SELECT `CONSTRAINT_NAME` FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+		WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = "phone_message_members" AND `COLUMN_NAME` = "phone_number" AND `CONSTRAINT_NAME` != "PRIMARY"
+	]], { database })
+
+	local messagesFk = MySQL.scalar.await([[
+		SELECT `CONSTRAINT_NAME` FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+		WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = "phone_message_messages" AND `COLUMN_NAME` = "sender" AND `CONSTRAINT_NAME` != "PRIMARY"
+	]], { database })
+
+	if membersFk then
+		MySQL.rawExecute.await("ALTER TABLE `phone_message_members` DROP FOREIGN KEY `" .. membersFk .. "`")
+		infoprint("info", "Found & removed foreign key phone_message_members(phone_number) - " .. membersFk)
+	end
+
+	if messagesFk then
+		MySQL.rawExecute.await("ALTER TABLE `phone_message_messages` DROP FOREIGN KEY `" .. messagesFk .. "`")
+		infoprint("info", "Found & removed foreign key phone_message_messages(sender) - " .. messagesFk)
+	end
+end
+
 validatePhotoAlbums()
 validateNotificationsId()
 validateMessages()
+validateDeleteMail()
+validateMessageForeignKeyNumbers()
 
 if updateChanges then
 	fetchTables()

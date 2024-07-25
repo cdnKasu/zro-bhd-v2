@@ -137,10 +137,14 @@ if (!window.componentsLoaded) {
         fetchNui('toggleInput', toggle, 'lb-phone');
     }
 
+    let addedHandlers = [];
+
     function refreshInputs(inputs) {
         inputs.forEach((input) => {
-            input.onfocus = () => toggleInput(true);
-            input.onblur = () => toggleInput(false);
+            if (addedHandlers.includes(input)) return console.log('already added handler for', input);
+
+            input.addEventListener('focus', () => toggleInput(true));
+            input.addEventListener('blur', () => toggleInput(false));
         });
     }
 

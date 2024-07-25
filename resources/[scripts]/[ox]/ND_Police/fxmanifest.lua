@@ -28,7 +28,6 @@ shared_scripts {
 
 server_scripts {
     'server/main.lua',
-    'server/evidence.lua',
     'server/cuff.lua',
     'server/departments.lua'
 }
@@ -37,8 +36,6 @@ client_scripts {
     'client/main.lua',
     'client/cuff.lua',
     'client/escort.lua',
-    'client/evidence.lua',
-    'client/gsr.lua',
     'client/spikes.lua',
     'client/shield.lua',
     'client/shotspotter.lua',

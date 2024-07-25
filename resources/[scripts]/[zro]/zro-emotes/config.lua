@@ -99,7 +99,7 @@ Config = {
     NewscamEnabled = true, -- If set to true, the /newscam command will be enabled. This is enabled by default as it is an integral part of zro-emotes
 	
 	-- OFFICAL UPDATES CHECKER
-	CheckForUpdates = true, -- This is set to false by default and will check for any future updates on the official zro-emotes repository by TayMcKenzieNZ, as intended.
+	CheckForUpdates = false, -- This is set to false by default and will check for any future updates on the official zro-emotes repository by TayMcKenzieNZ, as intended.
 	
 
 }

@@ -128,10 +128,6 @@ UploadMethods = {
             success = {
                 path = "url"
             },
-            error = {
-                path = "success",
-                value = false
-            },
         },
         Image = {
             url = "https://api.fivemanage.com/api/image",
@@ -141,11 +137,7 @@ UploadMethods = {
             },
             success = {
                 path = "url"
-            },
-            error = {
-                path = "success",
-                value = false
-            },
+            }
         },
         Audio = {
             url = "https://api.fivemanage.com/api/audio",
@@ -155,11 +147,7 @@ UploadMethods = {
             },
             success = {
                 path = "url"
-            },
-            error = {
-                path = "success",
-                value = false
-            },
+            }
         },
     },
     LBUpload = {

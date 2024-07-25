@@ -163,6 +163,24 @@ function contains(t, v)
     return false
 end
 
+function table.compare(t1, t2)
+    if type(t1) ~= "table" or type(t2) ~= "table" then
+        return false
+    end
+
+    for k, v in pairs(t1) do
+        if type(v) == "table" then
+            if not table.compare(v, t2[k]) then
+                return false
+            end
+        elseif t2[k] ~= v then
+            return false
+        end
+    end
+
+    return true
+end
+
 local function GenerateLocales(localesFile)
     local tempLocals = {}
 
@@ -313,14 +331,18 @@ if IsDuplicityVersion() then
                 return cb(defaultReturn)
             end
 
+            if not Config.Debug then
+                local result = callback(source, phoneNumber, ...)
+
+                return cb(result)
+            end
+
             local startTime = os.nanotime()
             local result = callback(source, phoneNumber, ...)
             local finishTime = os.nanotime()
             local ms = (finishTime - startTime) / 1e6
 
-            if Config.Debug then
-                debugprint(("Callback ^5%s^7 took %.4fms"):format(event, ms))
-            end
+            debugprint(("Callback ^5%s^7 took %.4fms"):format(event, ms))
 
             return cb(result)
         end)

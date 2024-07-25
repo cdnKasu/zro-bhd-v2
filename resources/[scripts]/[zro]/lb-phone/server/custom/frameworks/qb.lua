@@ -266,7 +266,7 @@ end, "admin")
 QB.Commands.Add("changepassword", "Change a user's password", {
     {
         name = "app",
-        help = "The app: trendy, instapic or birdy"
+        help = "The app: trendy, instapic, birdy or mail"
     },
     {
         name = "username",
@@ -285,7 +285,8 @@ QB.Commands.Add("changepassword", "Change a user's password", {
         ["tiktok"] = true,
         ["birdy"] = true,
         ["trendy"] = true,
-        ["instapic"] = true
+        ["instapic"] = true,
+        ["mail"] = true
     }
 
     if not allowedApps[app:lower()] then

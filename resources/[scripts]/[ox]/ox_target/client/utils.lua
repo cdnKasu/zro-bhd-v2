@@ -37,12 +37,12 @@ local SetDrawOrigin = SetDrawOrigin
 local DrawSprite = DrawSprite
 local ClearDrawOrigin = ClearDrawOrigin
 local colour = vector(155, 155, 155, 175)
-local hover = vector(95, 139, 148, 185)
+local hover = vector(98, 224, 255, 255)
 local currentZones = {}
 local previousZones = {}
 local drawZones = {}
 local drawN = 0
-local width = 0.015
+local width = 0.02
 local height = width * GetAspectRatio(false)
 
 if drawZoneSprites == 0 then drawZoneSprites = -1 end
@@ -191,12 +191,14 @@ SetTimeout(0, function()
         end)
     end
 
-    if utils.hasExport('ox_core.GetPlayerData') then
+    if utils.hasExport('ox_core.GetPlayer') then
         require 'client.framework.ox'
     elseif utils.hasExport('es_extended.getSharedObject') then
         require 'client.framework.esx'
     elseif utils.hasExport('qb-core.GetCoreObject') then
         require 'client.framework.qb'
+    elseif utils.hasExport('ND_Core.getPlayer') then
+        require 'client.framework.nd'
     end
 end)
 

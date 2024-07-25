@@ -13,7 +13,7 @@ client_scripts {
 ui_page 'web/index.html'
 
 files {
-	'web/**',
+	-- 'web/**',
     'client/*.lua',
 }
 
@@ -24,7 +24,7 @@ server_scripts {
     -- OxMySQL
     '@oxmysql/lib/MySQL.lua',
     -- Export:
-    'modules/sv_modules.lua',
+    -- 'modules/sv_modules.lua',
     -- Init Modules:
-    'modules/server/*.lua',
+    -- 'modules/server/*.lua',
 }

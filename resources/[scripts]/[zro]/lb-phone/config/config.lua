@@ -47,8 +47,11 @@ Config.PhoneOffset = vector3(0.0, -0.005, 0.0) -- the offset of the phone when a
 Config.DynamicIsland = true -- if enabled, the phone will have a Iphone 14 Pro inspired Dynamic Island.
 Config.SetupScreen = true -- if enabled, the phone will have a setup screen when the player first uses the phone.
 
-Config.AutoDeleteNotifications = false -- notifications that are more than X hours old, will be deleted. set to false to disable. if set to true, it will delete 1 week old notifications.
+Config.AutoDeleteNotifications = true -- notifications that are more than X hours old, will be deleted. set to false to disable. if set to true, it will delete 1 week old notifications.
 Config.MaxNotifications = 100 -- the maximum amount of notifications a player can have. if they have more than this, the oldest notifications will be deleted. set to false to disable
+Config.DisabledNotifications = { -- an array of apps that should not send notifications, note that you should use the app identifier, found in config.json
+    -- "DarkChat",
+}
 
 Config.WhitelistApps = {
     -- ["test-app"] = {"police", "ambulance"}
@@ -326,6 +329,7 @@ Config.CustomTime = false -- NOTE: disable Config.RealTime if using this. you ca
 
 Config.EmailDomain = "lbphone.com"
 Config.AutoCreateEmail = false -- should the phone automatically create an email for the player when they set up the phone?
+Config.DeleteMail = true -- allow players to delete mails in the mail app?
 
 Config.DeleteMessages = true -- allow players to delete messages in the messages app?
 
@@ -342,7 +346,7 @@ Config.AllowExternal = { -- allow people to upload external images? (note: this 
     MarketPlace = false,
     Mail = false,
     Messages = false,
-    Other = false, -- other apps that don't have a specific setting (ex: setting a profile picture for a contact, backgrounds for the phone etc)
+    Other = true, -- other apps that don't have a specific setting (ex: setting a profile picture for a contact, backgrounds for the phone etc)
 }
 
 -- Blacklisted domains for external images. You will not be able to upload from these domains.

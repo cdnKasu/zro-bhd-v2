@@ -88,8 +88,8 @@ end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function(data)
     InitMenus()
-    SpawnFishingPeds()
-    SpawnTaxiPeds()
+    -- SpawnFishingPeds()
+    -- SpawnTaxiPeds()
 end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function(data)
@@ -101,8 +101,8 @@ AddEventHandler('onResourceStart', function(resource)
     if resource == GetCurrentResourceName() then
         if LocalPlayer.state['isLoggedIn'] then
             InitMenus()
-            SpawnFishingPeds()
-            SpawnTaxiPeds()
+            -- SpawnFishingPeds()
+            -- SpawnTaxiPeds()
         end
     end
 end)

@@ -109,7 +109,7 @@ RegisterNUICallback("Services", function(data, cb)
         local timer = GetGameTimer() + 1500
         while GetGameTimer() < timer do
             Wait(100)
-            exports["zro-menus"]:closeMenu()
+            exports["qb-menu"]:closeMenu()
         end
     end
 end)
