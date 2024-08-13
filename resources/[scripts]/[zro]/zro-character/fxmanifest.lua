@@ -19,6 +19,7 @@ shared_scripts {
 
 client_script {
    'c_main.lua',
+   'client/cl_main.lua',
    'client/cl_camera.lua',
 }
 
@@ -38,4 +39,4 @@ files {
 
 lua54 'yes'
 
-dependencies { 'ox_lib', 'oxmysql' }
+dependencies { 'zro-core', 'ox_lib', 'oxmysql' }

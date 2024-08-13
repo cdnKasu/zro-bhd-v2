@@ -1,28 +1,28 @@
-fx_version 'cerulean'
-game 'gta5'
+-- fx_version 'cerulean'
+-- game 'gta5'
 
-description 'zro-multicharacter'
-version '1.0.0'
+-- description 'zro-multicharacter'
+-- version '1.0.0'
 
-shared_script 'config.lua'
-client_script 'client/main.lua'
-server_scripts  {
-    '@oxmysql/lib/MySQL.lua',
-    'server/main.lua'
-}
+-- shared_script 'config.lua'
+-- client_script 'client/main.lua'
+-- server_scripts  {
+--     '@oxmysql/lib/MySQL.lua',
+--     'server/main.lua'
+-- }
 
-ui_page 'html/index.html'
+-- ui_page 'html/index.html'
 
-files {
-    'html/index.html',
-    'html/style.css',
-    'html/reset.css',
-    'html/script.js'
-}
+-- files {
+--     'html/index.html',
+--     'html/style.css',
+--     'html/reset.css',
+--     'html/script.js'
+-- }
 
-dependencies {
-    'zro-core',
-    'zro-spawn'
-}
+-- dependencies {
+--     'zro-core',
+--     'zro-spawn'
+-- }
 
-lua54 'yes'
+-- lua54 'yes'

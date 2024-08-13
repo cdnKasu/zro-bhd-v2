@@ -15,7 +15,7 @@
       </main>
       <div class="character-boxes">
         <div
-          v-for="(character, index) in characters"
+          v-for="(character, index) in globalStore.$state.characters"
           :key="index"
           class="character-box"
           @click="selectCharacter(character.citizenid)"
@@ -28,8 +28,8 @@
             <div class="character-information">
               <p class="character-name">{{ character.name }}</p>
               <p class="character-data"><div class="key">SID: </div>{{ character.citizenid }}</p>
-              <p class="character-data"><div class="key">Phone: </div>{{ "512-222-5219" }}</p>
-              <p class="character-data"><div class="key">Bank Acc: </div>{{ "155-225" }}</p>
+              <p class="character-data"><div class="key">Phone: </div>{{ character.phone }}</p>
+              <p class="character-data"><div class="key">Bank: </div>{{ character.bank }}</p>
             </div>
           </div>
         </div>
@@ -164,7 +164,6 @@ const exitMenu = async () => {
   --box-shadow-color: #42c2e2f3;
   --text-color: #ffffff;
   --text-color-grey: #c7c7c7;
-  --blur-radius: 10px;
   --header-font: 'Mohave', sans-serif;
   --box-width: 250pt;
   --box-height: 110pt;

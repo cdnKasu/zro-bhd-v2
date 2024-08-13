@@ -1,19 +1,5 @@
 local display = false
 
-local Characters = { 
-   -- ["1001"] = { 
-   --    cid = 1001,
-   -- }
-}
-
-local function LoadCharacterData()
-   
-end
-
-local function RefreshCharacters()
-   
-end
-
 -- SendPlayerDataToApp() -> example of sending data to the app and changing its corresponding state in the vuex store
 function SendPlayerDataToApp()
    local playerID = PlayerPedId()
@@ -39,8 +25,6 @@ function SetDisplay(bool, view)
    end
    SetNuiFocus(bool, bool)
 end
-
-
 
 -- This callback is used as an example of receiving data from the app
 RegisterNUICallback('receiveData', function(data)
@@ -87,7 +71,7 @@ RegisterCommand("openview", function()
    SetDisplay(not display, "base")
 end)
 
-RegisterCommand("getChars", function ()
-   local characters = lib.callback.await('zro-character:server:getAllCharacters', false)
-   print(json.encode(characters))
-end, false)
+-- RegisterCommand("getChars", function ()
+--    local characters = lib.callback.await('zro-character:server:getAllCharacters', false)
+--    print(json.encode(characters))
+-- end, false)

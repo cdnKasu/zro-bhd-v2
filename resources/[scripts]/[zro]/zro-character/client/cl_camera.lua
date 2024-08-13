@@ -9,142 +9,17 @@ Config = {
     DefaultPosition = vector4(-261.63, -949.26, 75.83, 90.99),
 }
 
-
-local createdPeds = {}
 local _dofOn = false
 local cam
+local _camConfig
 
--- Register the command that triggers the camera creation
-RegisterCommand("enhancecam", function()
-    TriggerEvent('CameraEnhancements:client:CreateEnhancedCam')
-end, false)
-
--- Register the event
-RegisterNetEvent('CameraEnhancements:client:CreateEnhancedCam')
-AddEventHandler('CameraEnhancements:client:CreateEnhancedCam', function()
-    -- Functions
-    createEnhancedCamera() -- Create and apply the enhanced camera
-end)
-
--- Function: createEnhancedCamera
-function createEnhancedCamera()
-    -- Local Variables
-    cam = CreateCamWithParams( -- Create the camera with specific parameters
-        "DEFAULT_SCRIPTED_CAMERA",
-        Config.DefaultPosition.x,
-        Config.DefaultPosition.y,
-        Config.DefaultPosition.z + 0.5, -- Raise the camera up a bit
-        -5.5, -- Camera X Rotation
-        0.0, -- Camera Y Rotation
-        Config.DefaultPosition.w, -- Camera Z Rotation/Heading
-        Config.CameraFoV, -- Camera Field of View
-        false, -- Camera Active
-        0 -- Rotation Order
-    )
-
-    -- Native Functions
-    ShakeCam(cam, Config.ShakeType, Config.CameraShake) -- Apply camera shake
-
-    -- Functions
-    -- cameraDoF(cam) -- Apply depth of field to the camera
-
-    renderCamera(cam, true)
-end
-
-function renderCamera(cam, bool)
+local function renderCamera(cam, bool)
     SetCamActive(cam, bool) -- Activate the camera
     RenderScriptCams(bool, false, 1, bool, bool) -- Render the camera
-    _renderingCam = bool
 end
 
-function setCamDefaultPos()
-    SetCamParams(
-        cam,
-        Config.DefaultPosition.x,
-        Config.DefaultPosition.y,
-        Config.DefaultPosition.z + 0.5, -- Raise the camera up a bit
-        -5.5, -- Camera X Rotation
-        0.0, -- Camera Y Rotation
-        Config.DefaultPosition.w, -- Camera Z Rotation/Heading
-        Config.CameraFoV,
-        500,
-        1,
-        3,
-        1
-    )
-    _dofOn = false
-end
-
-function testCam(ped)
-    local pedHeading = (GetEntityHeading(ped) + 180.0) -- Make the camera face the opposite direction of the ped
-    local camCoords = GetOffsetFromEntityInWorldCoords(ped, 0.0, 1.0, 0.0) -- Set the coordinates slightly in front of the player
-    SetCamParams(
-        cam,
-        camCoords.x,
-        camCoords.y,
-        camCoords.z + 0.65, -- Raise the camera up a bit
-        -5.5, -- Camera X Rotation
-        0.0, -- Camera Y Rotation
-        pedHeading,
-        50.0,
-        500,
-        1,
-        3,
-        1
-    )
-    cameraDoF(cam)
-end
-
-RegisterCommand("resetCam", function ()
-    setCamDefaultPos()
-end, false)
-
-RegisterCommand("faceEntity", function (s, args)
-    local ped = args[1] and (createdPeds[tostring(args[1])] and createdPeds[tostring(args[1])] or PlayerPedId()) or PlayerPedId()
-
-    testCam(ped)
-end, false)
-
-RegisterNUICallback('resetCamera', function ()
-    setCamDefaultPos()
-end)
-
-
-RegisterNUICallback('hoveredCharacter', function(hoveredCid)
-    print("penis is soft rn, will be hard later.")
- 
-    if not hoveredCid then
-       return
-    end
- 
-    print("penis?")
-    
-    print(json.encode(hoveredCid))
- 
-    print(("[^4Trace^5] - ^2Hovered on Character ^5(%s)"):format(hoveredCid))
- 
-    hoveredCid = tonumber(hoveredCid) - 1000
-
-    local ped = createdPeds[tostring(hoveredCid)] and createdPeds[tostring(hoveredCid)]
- 
-    if not ped then
-        print("no ped to hvr")
-        return
-    end
-
-    testCam(ped)
-
-    -- local entity = Characters[hoveredCid].ped
-    -- if not DoesEntityExist(entity) then
-    --    print("Cannot Attach Camera To Entity Asw It Doesn't Exist!")
-    -- end
- 
-    -- Attach To Ped.
- 
- end)
-
--- Function: cameraDoF
-function cameraDoF(cam)
+-- Function: AddDepthOfFieldToCam
+local function AddDepthOfFieldToCam(cam)
     -- Native Functions
     SetCamUseShallowDofMode(cam, true) -- Enable shallow depth of field
     SetCamNearDof(cam, Config.CameraNearDof) -- Set near DOF
@@ -165,42 +40,100 @@ function cameraDoF(cam)
     end)
 end
 
-local function EnsurePedModel(pedModel)
-    RequestModel(pedModel)
-    while not HasModelLoaded(pedModel) do
-        Wait(10)
+local function setCamDefaultPos()
+    local coords = _camConfig?.coords or Config.DefaultPosition
+    local offset = _camConfig?.offset or 0.5
+    local fov = _camConfig?.fov or 32
+
+    SetCamParams(
+        cam,
+        coords and coords.x or Config.DefaultPosition.x,
+        coords and coords.y or Config.DefaultPosition.y,
+        coords and coords.z + _camConfig.offset or Config.DefaultPosition.z + offset, -- Raise the camera up a bit
+        -5.5 + _camConfig.xOffset, -- Camera X Rotation
+        0.0 + _camConfig.yOffset, -- Camera Y Rotation
+        coords and coords.w or Config.DefaultPosition.w, -- Camera Z Rotation/Heading
+        fov, -- Camera Field of View
+        500,
+        1,
+        3,
+        1
+    )
+    _dofOn = false
+end
+
+local function PointCamToPed(ped)
+    local pedHeading = (GetEntityHeading(ped) + 180.0) -- Make the camera face the opposite direction of the ped
+    local camCoords = GetOffsetFromEntityInWorldCoords(ped, _camConfig?.entityOffset?.x or 0.0, _camConfig?.entityOffset?.y or 1.0, _camConfig?.entityOffset?.z or 0.0) -- Set the coordinates slightly in front of the player
+    SetCamParams(
+        cam,
+        camCoords.x,
+        camCoords.y,
+        camCoords.z + _camConfig?.zoomOffset, -- Raise the camera up a bit
+        -5.5 + _camConfig?.zoomRotationOffset?.x, -- Camera X Rotation
+        0.0 + _camConfig?.zoomRotationOffset?.y, -- Camera Y Rotation
+        pedHeading + _camConfig?.zoomRotationOffset?.z or 0.0,
+        50.0,
+        500,
+        1,
+        3,
+        1
+    )
+    AddDepthOfFieldToCam(cam)
+end
+
+function CleanupCam()
+    _camConfig = nil
+    renderCamera(cam, false)
+    cam = nil
+    _dofOn = false
+end
+
+-- Function: createEnhancedCamera
+function createEnhancedCamera(config)
+    local coords = config?.coords or Config.DefaultPosition
+    local offset = config?.offset or 0.5
+    local fov = config?.fov or 32
+
+    -- Local Variables
+    cam = CreateCamWithParams( -- Create the camera with specific parameters
+        "DEFAULT_SCRIPTED_CAMERA",
+        coords and coords.x or Config.DefaultPosition.x,
+        coords and coords.y or Config.DefaultPosition.y,
+        coords and coords.z or Config.DefaultPosition.z + offset, -- Raise the camera up a bit
+        -5.5, -- Camera X 
+        0.0, -- Camera Y Rotation
+        coords and coords.w or Config.DefaultPosition.w, -- Camera Z Rotation/Heading
+        fov, -- Camera Field of View
+        false, -- Camera Active
+        0 -- Rotation Order
+    )
+
+    _camConfig = config
+    -- Native Functions
+    ShakeCam(cam, Config.ShakeType, Config.CameraShake) -- Apply camera shake
+    renderCamera(cam, true)
+end
+
+RegisterNUICallback('resetCamera', function ()
+    setCamDefaultPos()
+end)
+
+RegisterNUICallback('hoveredCharacter', function(hoveredCid)
+    print("[^4Trace^5] - ^2Hovered on Character ^1(Invalid)")
+
+    if not hoveredCid then
+       return
     end
-end
 
-function CreatePedAtCoords(pedModel, coords)
-    pedModel = type(pedModel) == "string" and joaat(pedModel) or pedModel
-    EnsurePedModel(pedModel)
-    local ped = CreatePed(0, pedModel, coords.x, coords.y, coords.z - 0.98, coords.w, false, false)
-    FreezeEntityPosition(ped, true)
-    SetEntityVisible(ped, true)
-    SetEntityInvincible(ped, true)
-    PlaceObjectOnGroundProperly(ped)
-    SetBlockingOfNonTemporaryEvents(ped, true)
-    return ped
-end
+    print(json.encode(hoveredCid))
+    print(("[^4Trace^5] - ^2Hovered on Character ^5(%s)"):format(hoveredCid))
 
-local pedsTable = {
-    [1] = {
-        model = `csb_brucie2`,
-        coords = vector4(-271.68, -946.65, 75.83, 248.21),
-    },
-    [2] = {
-        model = `csb_tomcasino`,
-        coords = vector4(-272.85, -949.34, 75.83, 261.1),
-    },
-    [3] = {
-        model = `csb_ramp_gang`,
-        coords = vector4(-267.93, -950.58, 75.83, 274.29),
-    },
-}
+    local ped = createdPeds[tostring(hoveredCid)] and createdPeds[tostring(hoveredCid)]
+    if not ped then
+        print("no ped to hvr")
+        return
+    end
 
-for k, v in pairs(pedsTable) do
-    local entity = CreatePedAtCoords(v.model, v.coords)
-    createdPeds[tostring(k)] = entity
-    print("Created Ped: " .. createdPeds[tostring(k)])
-end
+    PointCamToPed(ped)
+end)
