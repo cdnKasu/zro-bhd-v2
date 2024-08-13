@@ -79,6 +79,11 @@ local function PointCamToPed(ped)
         3,
         1
     )
+    local dist = #(GetCamCoord(cam) - vector3(camCoords.x, camCoords.y, camCoords.z + _camConfig?.zoomOffset))
+    while dist > 0.2 do
+        Wait(5)
+        dist = #(GetCamCoord(cam) - vec3(camCoords.x,camCoords.y,camCoords.z + _camConfig?.zoomOffset))
+    end
     AddDepthOfFieldToCam(cam)
 end
 
