@@ -282,7 +282,7 @@ local function CreateSceneWithCharacters(characters)
             local coords = pos.coords
             local anim = pos.animation and pos.animation or false
             local scenario = pos.animation.scenario and pos.animation.scenario or false
-            local model = char.ped.model
+            local model = char?.ped?.model or `mp_m_freemode_01`
 
             print(("Position Data:\nCoords: %s\nAnim: %s\nScenario: %s\nModel:"):format(
                 coords, json.encode(anim), scenario, model
@@ -291,7 +291,7 @@ local function CreateSceneWithCharacters(characters)
             print(("Loading Model %s"):format(model))
             if not HasModelLoaded(model) then loadModel(model) end
             local ped = CreatePed(0, model, coords.x, coords.y, coords.z - 0.98, coords.w, false, false)
-            setPedLook(ped, char.ped.skin)
+            if char.ped then setPedLook(ped, char.ped.skin) end
             FreezeEntityPosition(ped, true)
             SetEntityVisible(ped, true)
             SetEntityInvincible(ped, true)

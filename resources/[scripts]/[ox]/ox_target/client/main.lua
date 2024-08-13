@@ -462,7 +462,7 @@ RegisterNUICallback('select', function(data, cb)
         state.setActive(false)
     end
 
-    if option?.shouldHideTarget then
+    if not option?.shouldHideTarget or option?.shouldHideTarget == true then
         print(option?.shouldHideTarget and "Hiding Target Because shouldHideTarget was triggered!" or "Target Not Hidden shouldHideTarget wasn't set true!")
         state.setActive(false)
     end
