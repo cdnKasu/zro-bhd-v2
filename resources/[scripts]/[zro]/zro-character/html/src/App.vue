@@ -1,38 +1,57 @@
 <template>
-  <v-app theme="dark" v-if="isVisible">
-    <component :is="currentView" />
-  </v-app>
+  <div id="app">
+    <component :is="currentView" v-if="isVisible"></component>
+  </div>
 </template>
+
 <script setup>
-import { ref, shallowRef, onMounted, onUnmounted } from "vue";
+import { ref, shallowRef, onMounted, onUnmounted, provide } from "vue";
 import { useGlobalStore } from "./stores/global";
 import CharacterSelection from "./views/CharacterSelection.vue";
-
-const currentView = shallowRef(CharacterSelection);
+import Welcome from "./views/Welcome.vue";
+import Loading from "./views/Loading.vue";
+let currentView = shallowRef(Loading);
 const isVisible = ref(false);
 const globalStore = useGlobalStore();
 
-const toggleShow = (show = null, view = "" ) => {
+const toggleShow = (show = null, view = "") => {
+  console.log(`Requested View: ${view}`);
+
   switch (view) {
-    case "base":
+    case "welcome":
+      currentView.value = Welcome;
+      currentView = shallowRef(Welcome);
+      globalStore.$state.currentView = "welcome";
+      break;
+    case "loading":
+      currentView.value = Loading;
+      currentView = shallowRef(Loading);
+      globalStore.$state.currentView = "loading";
+      break;
+    case "select":
       currentView.value = CharacterSelection;
+      currentView = shallowRef(CharacterSelection);
+      globalStore.$state.currentView = "select";
       break;
     default:
       break;
   }
 
-  console.log("cock", show, view)
+  console.log("Current view is set to:", globalStore.$state.currentView);
 
-  // Check if show is provided and is a boolean, then set the visibility
-  // Otherwise, toggle the current visibility state
+  // Set the visibility based on provided value or toggle the current state
   if (typeof show === "boolean") {
     isVisible.value = show;
   } else {
-    isVisible.value = !isVisible.value;
+    // Ensuring visibility is always true when changing view
+    isVisible.value = true;
   }
 
-  console.log(`Visibility ${show} == ${isVisible.value}`)
+  console.log(`Visibility set to: ${isVisible.value}`);
 };
+
+// Provide the toggleShow function to child components
+provide('toggleShow', toggleShow);
 
 const setPlayerID = (id) => {
   globalStore.$state.playerID = id;
@@ -42,6 +61,9 @@ const setChars = (chars) => {
   console.log("Setting Chars:")
   console.log(chars);
   globalStore.$state.characters = chars;
+  setTimeout(() => {
+    toggleShow(null, "welcome");
+  }, 5000);
 }
 
 const handlers = {

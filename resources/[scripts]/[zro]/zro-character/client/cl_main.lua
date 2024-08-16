@@ -1,8 +1,9 @@
 local _selectingCharacter = false
 createdPeds = {} ---@diagnostic disable-line
-
+local _currentView = "none"
 local _currentDisplay = false
 local _currentScene
+
 local scenes = {
     ["sceneId"] = {
         camera = {
@@ -114,6 +115,9 @@ function SetDisplay(bool, view)
             payload = payload
         })
         _currentDisplay = bool
+        if view then
+            _currentView = view
+        end
         SetNuiFocus(bool, bool)
         return
     end
@@ -121,13 +125,16 @@ function SetDisplay(bool, view)
     if (not view) then
         SendNUIMessage({
             type = 'toggleShow',
-            payload = { bool = _currentDisplay }
+            payload = { visibility = _currentDisplay }
         })
     else
         SendNUIMessage({
             type = 'toggleShow',
-            payload = { bool = _currentDisplay, view = view }
+            payload = { visibility = _currentDisplay, view = view }
         })
+        if view then
+            _currentView = view
+        end
     end
     SetNuiFocus(_currentDisplay, _currentDisplay)
 end
@@ -150,11 +157,7 @@ RegisterNUICallback('receiveData', function(data)
         color = { 100, 100, 255 }
     end
 
-    TriggerEvent("chat:addMessage", {
-        color = color,
-        multiline = true,
-        args = { username, msg }
-    })
+    print(msg and msg or "recievedData null")
 
     SetDisplay(false)
 end)
@@ -170,7 +173,7 @@ RegisterNUICallback('selectCharacter', function(selectedCid)
     local attemptSelection, err = lib.callback.await('zro-character:server:selectCharacter', false, selectedCid)
     if not attemptSelection then
         print(err)
-        SetDisplay(true, "view")
+        SetDisplay(true, "base")
         return
     end
     print("Selected Char")
@@ -210,7 +213,7 @@ end
 local function fetchCharacters()
     if not _selectingCharacter then
         print("cannot fetch characters while not in selection!")
-        return
+        return false
     end
 
     local characters = lib.callback.await('zro-character:server:getAllCharacters', false)
@@ -312,19 +315,24 @@ local function CreateSceneWithCharacters(characters)
     return true, scene.camera
 end
 
+
 local function showSelect()
+    SetDisplay(true, "loading")
+    print("Showing Loading Screen")
     -- Toggle Controls For Player --
     _selectingCharacter = true
     local characters, numChars = fetchCharacters()
+    while not characters do
+        Wait(5)
+    end
     SendCharacterDataToApp(characters)
-
     -- Hide HUD --
-
-    DoScreenFadeIn(250)
-
+    -- exports['zro-hud']:hideHud()
+    Wait(3000)
     local sceneCreated, camera = CreateSceneWithCharacters(characters)
     createEnhancedCamera(camera)
-    SetDisplay(true, "base")
+    SetDisplay(true, "select")
+    print("Showing Welcome")
     print("showing ui")
 end exports("showSelect", showSelect)
 
@@ -334,6 +342,12 @@ end exports("showSelect", showSelect)
 -- end, false)
 
 -- RegisterNetEvent("zro-character:client:showCharSelect", showSelect)
+
+RegisterNUICallback('loadCharacters', showSelect)
+
+RegisterNUICallback('screenFade', function()
+    DoScreenFadeIn(1000)
+end)
 
 AddEventHandler('onResourceStart', function(resource)
     if resource == GetCurrentResourceName() then
@@ -345,13 +359,13 @@ AddEventHandler('onResourceStart', function(resource)
 end)
 
 CreateThread(function ()
+    DoScreenFadeOut(0)
+
     while not NetworkIsSessionStarted() do
         Wait(0)
-        if NetworkIsSessionStarted() then
-            showSelect()
-            return
-        end
     end
+
+    Wait(1000)
 
     if NetworkIsSessionStarted() then
         showSelect()

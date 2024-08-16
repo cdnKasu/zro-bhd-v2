@@ -19,7 +19,7 @@ local function renderCamera(cam, bool)
 end
 
 -- Function: AddDepthOfFieldToCam
-local function AddDepthOfFieldToCam(cam)
+local function AddDepthOfFieldToCam(cam, camCoords)
     -- Native Functions
     SetCamUseShallowDofMode(cam, true) -- Enable shallow depth of field
     SetCamNearDof(cam, Config.CameraNearDof) -- Set near DOF
@@ -30,36 +30,85 @@ local function AddDepthOfFieldToCam(cam)
     Wait(1)
 
     -- Loops
-    Citizen.CreateThread(function()
+    CreateThread(function()
         _dofOn = true
 
-        while DoesCamExist(cam) and _dofOn do
+        while DoesCamExist(cam) and _dofOn and (#(GetCamCoord(cam) - vec3(camCoords.x,camCoords.y,camCoords.z + _camConfig?.zoomOffset)) < 0.2) do
             SetUseHiDof() -- Enable high depth of field
             Citizen.Wait(0) -- Loop with no delay
         end
+
+        _dofOn = false
     end)
 end
+
+local function lerp(a, b, t)
+    return a + (b - a) * t
+end
+
+-- local function MoveCameraInCurve(camera, startCoords, startRotation, targetCoords, targetRotation, duration)
+--     local steps = 100
+--     local stepDuration = duration / steps
+--     local heightOffset = 1.0 -- Adjust this for the curve height
+
+--     -- SetCamActive(camera, true)
+--     -- RenderScriptCams(true, false, 0, true, true)
+
+--     for i = 0, steps do
+--         Citizen.Wait(stepDuration)
+--         local t = i / steps
+--         local x = lerp(startCoords.x, targetCoords.x, t)
+--         local y = lerp(startCoords.y, targetCoords.y, t)
+--         local z = lerp(startCoords.z, targetCoords.z, t)
+
+--         local pitch = lerp(startRotation.x, targetRotation.x, t)
+--         local roll = lerp(startRotation.y, targetRotation.y, t)
+--         local yaw = lerp(startRotation.z, targetRotation.z, t)
+--         SetCamCoord(camera, x, y, z)
+--         SetCamRot(camera, pitch, roll, yaw, 2)
+--     end
+--     SetCamCoord(camera, targetCoords.x, targetCoords.y, targetCoords.z)
+--     SetCamRot(camera, targetRotation.x, targetRotation.y, targetRotation.z, 2)
+--     return true
+-- end
 
 local function setCamDefaultPos()
     local coords = _camConfig?.coords or Config.DefaultPosition
     local offset = _camConfig?.offset or 0.5
     local fov = _camConfig?.fov or 32
+    local curCoords = GetCamCoord(cam)
 
-    SetCamParams(
-        cam,
-        coords and coords.x or Config.DefaultPosition.x,
-        coords and coords.y or Config.DefaultPosition.y,
-        coords and coords.z + _camConfig.offset or Config.DefaultPosition.z + offset, -- Raise the camera up a bit
-        -5.5 + _camConfig.xOffset, -- Camera X Rotation
-        0.0 + _camConfig.yOffset, -- Camera Y Rotation
-        coords and coords.w or Config.DefaultPosition.w, -- Camera Z Rotation/Heading
-        fov, -- Camera Field of View
-        500,
-        1,
-        3,
-        1
-    )
+    -- if #(vec3(curCoords.x, curCoords.y, curCoords.z) - vec3(coords.x, coords.y, coords.z)) > 1.0 then
+    --     MoveCameraInCurve(cam, curCoords, GetCamRot(cam), {
+    --         x = coords and coords.x or Config.DefaultPosition.x,
+    --         y = coords and coords.y or Config.DefaultPosition.y,
+    --         z = coords and coords.z + _camConfig.offset or Config.DefaultPosition.z + offset,
+    --     }, {
+    --         x = -5.5 + _camConfig.xOffset, -- Camera X Rotation
+    --         y = 0.0 + _camConfig.yOffset, -- Camera Y Rotation
+    --         z = coords and coords.w or Config.DefaultPosition.w, -- Camera Z Rotation/Heading
+    --     }, 25)
+    -- else
+        SetCamParams(
+            cam,
+            coords and coords.x or Config.DefaultPosition.x,
+            coords and coords.y or Config.DefaultPosition.y,
+            coords and coords.z + _camConfig.offset or Config.DefaultPosition.z + offset, -- Raise the camera up a bit
+            -5.5 + _camConfig.xOffset, -- Camera X Rotation
+            0.0 + _camConfig.yOffset, -- Camera Y Rotation
+            coords and coords.w or Config.DefaultPosition.w, -- Camera Z Rotation/Heading
+            fov, -- Camera Field of View
+            500,
+            1,
+            3,
+            1
+        )
+    -- end
+
+
+
     _dofOn = false
+
 end
 
 local function PointCamToPed(ped)
@@ -81,10 +130,10 @@ local function PointCamToPed(ped)
     )
     local dist = #(GetCamCoord(cam) - vector3(camCoords.x, camCoords.y, camCoords.z + _camConfig?.zoomOffset))
     while dist > 0.2 do
-        Wait(5)
+        Wait(1)
         dist = #(GetCamCoord(cam) - vec3(camCoords.x,camCoords.y,camCoords.z + _camConfig?.zoomOffset))
     end
-    AddDepthOfFieldToCam(cam)
+    AddDepthOfFieldToCam(cam, camCoords)
 end
 
 function CleanupCam()
@@ -126,17 +175,13 @@ end)
 
 RegisterNUICallback('hoveredCharacter', function(hoveredCid)
     print("[^4Trace^5] - ^2Hovered on Character ^1(Invalid)")
-
     if not hoveredCid then
        return
     end
-
     print(json.encode(hoveredCid))
     print(("[^4Trace^5] - ^2Hovered on Character ^5(%s)"):format(hoveredCid))
-
     local ped = createdPeds[tostring(hoveredCid)] and createdPeds[tostring(hoveredCid)]
     if not ped then
-        print("no ped to hvr")
         return
     end
 

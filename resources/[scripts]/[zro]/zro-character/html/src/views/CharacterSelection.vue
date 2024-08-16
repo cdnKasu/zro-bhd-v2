@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <div class="character-selection-container"  @mouseenter="resetCamera()">
+    <div class="character-selection-container" id="character-selection-container" @mouseenter="resetCamera()">
       <header class="header">
         <span class="title">Character Selection</span>
         <span class="description">Choose A Character To Play</span>
@@ -22,6 +22,11 @@
           @mouseenter="hoveredCharacter(character.citizenid)"
         >
           <div class="box-content">
+            <div class="delete-character-icon">
+              <div class="delete-char-button"  @click="deleteCharacter(character.citizenid, false)">
+                <img class="trash-icon" src="../assets/trash-can.png">
+              </div>
+            </div>
             <div class="character-icon">
               <img class="character-image" src="https://i.ibb.co/WFTWxzZ/BLAKE.png">
             </div>
@@ -47,11 +52,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, onMounted} from "vue";
 import { useGlobalStore } from "../stores/global";
 import api from "../api/axios";
 import { type } from "os";
-
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 let maxCharacters = 4;
 interface Character {
   citizenid: string;
@@ -107,9 +112,22 @@ const selectCharacter = async (cid) => {
   }
 }
 
-const getCharacterByCID = async (citizenid: string): Promise<Character | undefined> => {
-  return characters.find(character => character.citizenid === citizenid);
-};
+const deleteCharacter = async (cid, confirmed) => {
+  // Show Modal?
+
+  if (!confirmed) { 
+
+    deleteCharacter(cid, true);
+    return;
+  };
+  
+  try {
+    await api.post("deleteCharacter", cid);
+  } catch (error) {
+    await api.post("error", error.message);
+  }
+}
+
 
 const addCharacter = async () => {
   if (characters.length < maxCharacters) {
@@ -142,7 +160,6 @@ const resetCamera = async () => {
   }
 }
 
-
 const exitMenu = async () => {
   try {
     await api.post("exitMenu");
@@ -150,6 +167,15 @@ const exitMenu = async () => {
     await api.post("error", error.message);
   }
 };
+
+onMounted(() => {
+  // Show Select
+  const charSelectContainer = document.getElementById("character-selection-container");
+  if (charSelectContainer) { 
+    charSelectContainer.style.background = "transparent";
+  }
+});
+
 </script>
 
 <style>
@@ -196,6 +222,8 @@ body {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  background: black;
+  transition: background 1s ease-out;
 }
 
 .header {
@@ -351,6 +379,36 @@ body {
   justify-content: center;
   align-items: center;
   display: flex;
+}
+
+.delete-character-icon { 
+
+  display: flex;
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  border-radius: 0.6rem;
+  justify-content: flex-end;
+  padding: 0.6rem;
+}
+
+.delete-char-button { 
+  height: fit-content;
+  background: var(--box-bg);
+  padding: 0.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.6rem;
+  border: 2px solid red;
+}
+
+.delete-char-button:hover { 
+  filter: brightness(0.8);
+}
+
+.trash-icon { 
+  height: 2rem;
 }
 
 .character-information {
