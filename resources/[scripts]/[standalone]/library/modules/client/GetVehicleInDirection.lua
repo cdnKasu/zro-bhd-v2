@@ -11,4 +11,4 @@ Modules["GetVehicleInDirection"] = function(coordFromOffset, coordToOffset)
     local rayHandle = CastRayPointToPoint(coordFrom.x, coordFrom.y, coordFrom.z, coordTo.x, coordTo.y, coordTo.z, 10, _playerPed, 0)
     local _, _, _, _, vehicle = GetShapeTestResult(rayHandle)
     return vehicle
-end
+end exports("GetVehicleInDirection", Modules["GetVehicleInDirection"])

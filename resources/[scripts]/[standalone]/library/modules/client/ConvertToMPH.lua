@@ -4,4 +4,4 @@ Modules["ConvertToMPH"] = function(speedNum)
     end
 
     return math.floor(speedNum * 2.2369 + 0.5)
-end
+end exports("ConvertToMPH", Modules["ConvertToMPH"])

@@ -50,5 +50,5 @@ Modules["JSON.SQL.Convert"] = function (string, debug)
 
     local _return = string:gsub("\\(.)", "%1")
 
-    return _return or false
+    return (_return and _return) or false
 end

@@ -82,10 +82,24 @@ end
 
 exports("LoadModule", LoadModule)
 
+local function RefreshExports()
+    for key, func in pairs(Modules) do
+        local export = ('__cfx_export_'.._resourceName..'_%s'):format(key)
+        AddEventHandler(export, function(cb)
+            cb(function(...)
+                return func(...)
+            end)
+        end)
+        print("Created Export ("..export..") For Function: "..key)
+    end
+end
+
 -- Once Loaded --
 AddEventHandler('onResourceStart', function(resource)
     if resource == _resourceName then
         Wait(5000)
+        RefreshExports()
         TriggerEvent("library:client:loaded")
     end
 end)
+

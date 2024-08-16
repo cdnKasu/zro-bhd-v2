@@ -13,4 +13,4 @@ Modules["GetOrdinalIndicator"] = function(num)
             return "th"
         end
     end
-end
+end exports("GetOrdinalIndicator", Modules["GetOrdinalIndicator"])
