@@ -315,12 +315,12 @@ RegisterNetEvent('qb-clothes:client:CreateFirstCharacter', function(newData)
     QBCore.Functions.GetPlayerData(function(pd)
         local gender = "Male"
         local skin = 'mp_m_freemode_01'
-        if pd.charinfo.gender == 1 then
+        if pd.charinfo.bodyType == 1 then
             skin = "mp_f_freemode_01"
             gender = "Female"
         end
         local cid = pd.citizenid
-        TriggerServerEvent('apartments:server:SetRoutingBucket', cid)
+
         exports[resourceName]:setPlayerModel(skin)
         -- Fix for tattoo's appearing when creating a new character
         local ped = PlayerPedId()
@@ -330,7 +330,17 @@ RegisterNetEvent('qb-clothes:client:CreateFirstCharacter', function(newData)
         exports[resourceName]:setPedHair(ped, Config.InitialPlayerClothes[gender].Hair)
         ClearPedDecorations(ped)
         local config = getNewCharacterConfig()
-        TriggerEvent("backitems:displayItems", false)
+
+        local defaultSpawn = exports['zro-character']:getDefaultSpawn()
+        SetEntityCoords(ped, defaultSpawn.x, defaultSpawn.y, defaultSpawn.z)
+        SetEntityHeading(ped, defaultSpawn.w)
+        SetEntityVisible(ped, true)
+        TriggerEvent('zro-weather:client:EnableSync')
+
+        if IsScreenFadedOut() then
+            DoScreenFadeIn(500)
+        end
+
         exports[resourceName]:startPlayerCustomization(function(appearance)
             if (appearance) then
                 TriggerServerEvent('fivem-appearance:server:saveAppearance', appearance)
@@ -356,19 +366,15 @@ function OpenShop(config, isPedMenu, shopType)
             QBCore.Functions.Notify("Not enough cash. Need $" .. money, "error")
             return
         end
-        TriggerEvent("backitems:displayItems", false)
         exports[resourceName]:startPlayerCustomization(function(appearance)
             if appearance then
                 if not isPedMenu then
                     TriggerServerEvent("fivem-appearance:server:chargeCustomer", shopType)
                 end
                 TriggerServerEvent('fivem-appearance:server:saveAppearance', appearance)
-                TriggerEvent("backitems:showagain", true)
             else
                 QBCore.Functions.Notify("Cancelled Customization", "error")
             end
-            TriggerEvent("backitems:displayItems", true)
-            TriggerEvent("backitems:showagain", true)
             TriggerServerEvent('zro-emotes:server:walkstyles', 'get')
         end, config)
     end, shopType)
@@ -886,7 +892,6 @@ local function CheckPlayerMeta()
 end
 
 RegisterNetEvent('fivem-appearance:client:reloadSkin', function()
-    TriggerEvent("backitems:showagain", true)
     TriggerServerEvent('zro-emotes:server:walkstyles', 'get')
     if InCooldown() or CheckPlayerMeta() then
         QBCore.Functions.Notify("You cannot use reloadskin right now", "error")

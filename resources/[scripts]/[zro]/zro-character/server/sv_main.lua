@@ -2,10 +2,10 @@ local QBCore = exports['zro-core']:GetCoreObject()
 _resourceName = GetCurrentResourceName()
 
 local Queries = {
-    getAllCharacters = "SELECT * FROM `characters`",
+    getAllCharacters = "SELECT * FROM `players`",
     getPedCustomizationByStateId = "SELECT * FROM `playerskins` WHERE `citizenid` = ?",
-    getCharsByLicense = "SELECT * FROM `characters` WHERE `license` = ?",
-    get = "SELECT * FROM `characters` WHERE `license` = ?",
+    getCharsByLicense = "SELECT * FROM `players` WHERE `license` = ?",
+    get = "SELECT * FROM `players` WHERE `license` = ?",
 }
 
 local CHARACTER_CACHE = {
@@ -17,6 +17,31 @@ local PLAYERS_CACHE = {
 }
 
 local hasDonePreloading = {}
+
+local function giveStarterItems(source)
+    local src = source
+    local Player = QBCore.Functions.GetPlayer(src)
+
+    for _, v in pairs(QBCore.Shared.StarterItems) do
+        local info = {}
+        if v.item == "id_card" then
+            info.citizenid = Player.PlayerData.citizenid
+            info.firstname = Player.PlayerData.charinfo.firstname
+            info.lastname = Player.PlayerData.charinfo.lastname
+            info.birthdate = Player.PlayerData.charinfo.birthdate
+            -- info.bodyType = Player.PlayerData.charinfo.bodyType
+            info.pronouns = Player.PlayerData.charinfo.pronouns
+            info.nationality = Player.PlayerData.charinfo.nationality
+        elseif v.item == "driver_license" then
+            info.firstname = Player.PlayerData.charinfo.firstname
+            info.lastname = Player.PlayerData.charinfo.lastname
+            info.birthdate = Player.PlayerData.charinfo.birthdate
+            info.pronouns = Player.PlayerData.charinfo.pronouns
+            info.type = "Class C Driver License"
+        end
+        Player.Functions.AddItem(v.item, v.amount, false, info)
+    end
+end
 
 local function getCharacterByStateId(stateId)
     if not source then
@@ -41,39 +66,71 @@ local function getCharactersByLicense(source)
     local src = source
     local license = GetPlayerIdentifierByType(src, 'license')
     if not license then
+        print("no license")
         return false, "NO_LICENSE"
     end
+
+    print(Queries.getCharsByLicense, license)
 
     local id = tostring(src)
     local characters = MySQL.query.await(Queries.getCharsByLicense, {
         license
     })
 
+    Wait(250)
+
+    print("fetched by license 9")
+
     if characters then
         PLAYERS_CACHE[id] = {}
 
-        for i = 1, #characters do
+        local returnChars = {}
+
+        local index = 0
+        for k, character in pairs(characters) do
+
+            -- print(json.encode(character))
+
+            print(k)
+
+            local deleted = character?.deleted and character.deleted ~= 0 and true or false
+            print("is deleted? ".. (deleted and "yes" or "no"))
+
+            if deleted then
+                print(("Character #%s (%s) is deleted - skipping."):format(k, character.citizenid))
+                table.remove(characters, k)
+                goto skip
+            end
+
+            index = index + 1
+
             local ped = MySQL.query.await(Queries.getPedCustomizationByStateId, {
-                characters[i].citizenid
+                character.citizenid
             })
 
-            print(json.encode(ped))
-            print(json.encode(characters[i]))
+            -- print(json.encode(ped))
+            -- print(json.encode(character))
 
             -- Remove Useless Data --
-            characters[i].inventory = nil
-            characters[i].metadata = nil
-            characters[i].license = nil
-            characters[i].gang = nil
-            characters[i].name = nil
+            character.inventory = nil
+            character.metadata = nil
+            character.license = nil
+            character.gang = nil
+            character.name = nil
             -- Load Ped --
-            characters[i].ped = ped[1]
-            local citizenId = tostring(characters[i].citizenid)
-            CHARACTER_CACHE[citizenId] = char
-            PLAYERS_CACHE[id][#PLAYERS_CACHE[id]+1] = tostring(citizenId)
+            character.ped = ped[1]
+            local citizenId = tostring(character.citizenid)
+            CHARACTER_CACHE[citizenId] = character
+            PLAYERS_CACHE[id][index] = tostring(citizenId)
+            returnChars[citizenId] = character
+
+            :: skip ::
         end
 
-        return characters
+        print("all player characters:")
+        print(json.encode(returnChars))
+
+        return returnChars
     end
 
     return {}
@@ -87,6 +144,9 @@ local function getPlayerCharactersBySource(source)
 
     local key = tostring(source)
 
+    print("player cache key")
+    -- print(json.encode(PLAYERS_CACHE[key]))
+
     if not PLAYERS_CACHE[key] then
         print("Player Isn't Cached.")
         return getCharactersByLicense(source)
@@ -98,13 +158,31 @@ local function getPlayerCharactersBySource(source)
     for _, v in pairs(characterIds) do
         print(v)
         if CHARACTER_CACHE[v] then
-            print("adding character ", json.encode(CHARACTER_CACHE[v]), ("from id %s"):format(v))
+            print("adding character ", 
+            -- json.encode(CHARACTER_CACHE[v])
+            v
+            , ("from id %s"):format(v))
             table.insert(characters, CHARACTER_CACHE[v])
         end
     end
 
     return characters
 end exports("getPlayerCharactersBySource", getPlayerCharactersBySource)
+
+local function getNumPlayerCharactersBySource(source)
+    if not source then
+        print("Couldn't Fetch Characters, source is not valid.")
+        return false, "NO_SRC"
+    end
+
+    local key = tostring(source)
+    if not PLAYERS_CACHE[key] then
+        print("Player Isn't Cached.")
+        return false
+    end
+
+    return #PLAYERS_CACHE[key]
+end
 
 lib.callback.register('zro-character:server:getAllCharacters', function(source)
     if source then
@@ -114,7 +192,7 @@ lib.callback.register('zro-character:server:getAllCharacters', function(source)
     return {}
 end)
 
-local function CheckPlayerOwnsCharacter(source, citizenId)
+local function checkPlayerOwnsCharacter(source, citizenId)
     local key = tostring(source)
     local cached = PLAYERS_CACHE[key]
     local _citizenId = tostring(citizenId)
@@ -162,10 +240,41 @@ local function loadHouseData(src)
     TriggerClientEvent("qb-houses:client:setHouseConfig", src, Houses)
 end
 
+lib.callback.register('zro-character:server:createdCharacter', function(source, charData)
+    local numPlayerCharacters = getNumPlayerCharactersBySource(source)
+    local newData = {}
+    newData.cid = numPlayerCharacters + 1 or 1
+    newData.charinfo = charData
+    
+    if QBCore.Player.Login(source, false, newData) then
+        repeat
+            Wait(10)
+        until hasDonePreloading[source]
+
+        SetPlayerRoutingBucket(source, GetPlayerPed(source) .. math.random(1,999))
+        QBCore.Commands.Refresh(source)
+        loadHouseData(source)
+        -- TriggerClientEvent("zro-multicharacter:client:closeNUI", src)
+        -- TriggerClientEvent('apartments:client:setupSpawnUI', source, newData)
+        giveStarterItems(source)
+
+        -- data.cid
+
+        -- local p = promise:new()
+
+        -- local getApartment = p:resolve(exports['zro-apt']:CreateNewApartment(source, "standard", "STARTER_APT"))
+
+        -- Citizen.Await(p)
+
+        TriggerClientEvent('qb-clothes:client:CreateFirstCharacter', source, newData)
+    end
+
+end)
+
 lib.callback.register('zro-character:server:selectCharacter', function(source, _citizenId)
     if source and _citizenId then
         local citizenId = tostring(_citizenId)
-        local ownsChar = CheckPlayerOwnsCharacter(source, citizenId)
+        local ownsChar = checkPlayerOwnsCharacter(source, citizenId)
         if not ownsChar then
             return false, "DOESNT_OWN_CHAR"
         end
@@ -261,7 +370,7 @@ AddEventHandler('onResourceStart', function(resource)
     if resource == _resourceName then
         MySQL.update(
             [[
-                CREATE TABLE IF NOT EXISTS `characters` (
+                CREATE TABLE IF NOT EXISTS `players` (
                     `id` int(11) NOT NULL AUTO_INCREMENT,
                     `citizenid` varchar(50) NOT NULL,
                     `cid` int(11) DEFAULT NULL,
@@ -275,22 +384,30 @@ AddEventHandler('onResourceStart', function(resource)
                     `metadata` text NOT NULL,
                     `inventory` longtext DEFAULT NULL,
                     `last_updated` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+                    `deleted` int(11) DEFAULT 0,
                     PRIMARY KEY (`citizenid`),
                     KEY `id` (`id`),
                     KEY `last_updated` (`last_updated`),
                     KEY `license` (`license`)
-                ) ENGINE=InnoDB AUTO_INCREMENT=2239 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+                  ) ENGINE=InnoDB AUTO_INCREMENT=2461 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
             ]], {}, function(success)
             if success then
-                print("[TRACE] ^2`characters` TABLE INITIALIZED!")
+                print("[TRACE] ^2`players` TABLE INITIALIZED!")
             else
-                print("[TRACE] ^3Unable To Find/Create Table `characters`^7")
+                print("[TRACE] ^3Unable To Find/Create Table `players`^7")
             end
         end)
 
-        for _, id in pairs(GetPlayers()) do
-            playerConnecting(id)
-            print(("Refreshing Cache For Player (%s)"):format(id))
-        end
+        -- Wait(500)
+
+        PLAYERS_CACHE = {}
+        CHARACTER_CACHE = {}
+
+        Wait(1000)
+
+        -- for _, playerId in ipairs(GetPlayers()) do
+        --     playerConnecting(playerId)
+        --     print(("Refreshing Cache For Player (%s)"):format(playerId))
+        -- end
    end
 end)

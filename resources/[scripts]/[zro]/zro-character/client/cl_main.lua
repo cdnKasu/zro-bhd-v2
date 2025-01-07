@@ -4,6 +4,8 @@ local _currentView = "none"
 local _currentDisplay = false
 local _currentScene
 
+local defaultSpawn = vector4(-75.31, -803.53, 242.39, 248.44)
+
 local scenes = {
     ["sceneId"] = {
         camera = {
@@ -80,16 +82,30 @@ local function formatPhoneNumber(phoneNumber)
     return phoneNumber:sub(1, 3) .. "-" .. phoneNumber:sub(4, 6) .. "-" .. phoneNumber:sub(7, 10)
 end
 
+local function getDefaultSpawn()
+    return defaultSpawn
+end exports("getDefaultSpawn", getDefaultSpawn)
+
 -- SendCharacterDataToApp() -> example of sending data to the app and changing its corresponding state in the vuex store
 local function SendCharacterDataToApp(chars)
     local sendData = {}
     for k, v in pairs(chars) do
         local charInfo = json.decode(v.charinfo)
         sendData[k] = {}
-        sendData[k].name = charInfo.firstname.." "..charInfo.lastname
+        sendData[k].firstName = charInfo.firstname
+        sendData[k].lastName = charInfo.lastname
         sendData[k].citizenid = v.citizenid
         sendData[k].phone = formatPhoneNumber(charInfo.phone)
         sendData[k].bank = charInfo.account
+        -- print("Attempt to get mugshot for createdPed".. v.citizenid)
+        -- if createdPeds[v.citizenid] and DoesEntityExist(createdPeds[v.citizenid]) then
+        --     local result = exports['zro-peds']:getMugshotForPed(createdPeds[v.citizenid])
+        --     print(json.encode(result))
+            
+        --     if result.success then
+        --         sendData[k].picture = result.base64
+        --     end
+        -- end
     end
     SendNUIMessage({
         type = 'setChars',
@@ -170,13 +186,44 @@ RegisterNUICallback('selectCharacter', function(selectedCid)
     print(("[^4Trace^5] - ^Selected Character ^5(%s)"):format(selectedCid))
     SetDisplay(false)
     DoScreenFadeOut(150)
-    local attemptSelection, err = lib.callback.await('zro-character:server:selectCharacter', false, selectedCid)
+    local attemptSelection, err = lib.callback.await('zro-character:server:selectCharacter', 250, selectedCid)
     if not attemptSelection then
         print(err)
         SetDisplay(true, "base")
         return
     end
     print("Selected Char")
+    _selectingCharacter = false
+    CleanupCam()
+    print("hide ui")
+end)
+
+RegisterNUICallback('deleteCharacter', function(selectedCid)
+    if not selectedCid then
+       return
+    end
+    print(json.encode(hoveredCid))
+    print(("[^4Trace^5] - ^Selected Character ^5(%s)"):format(selectedCid))
+    SetDisplay(false)
+    DoScreenFadeOut(150)
+    local attemptSelection, err = lib.callback.await('zro-character:server:selectCharacter', 250, selectedCid)
+    if not attemptSelection then
+        print(err)
+        SetDisplay(true, "base")
+        return
+    end
+    print("Selected Char")
+    _selectingCharacter = false
+    CleanupCam()
+    print("hide ui")
+end)
+
+RegisterNUICallback('createNewCharacter', function(charData)
+    print("lua recieved new character:")
+    print(json.encode(charData))
+    SetDisplay(false)
+    DoScreenFadeOut(150)
+    local createdCharacter = lib.callback.await('zro-character:server:createdCharacter', 250, charData)
     _selectingCharacter = false
     CleanupCam()
     print("hide ui")
@@ -239,7 +286,7 @@ local function handleMath(vParam0)
 end
 
 local function CreateSceneWithCharacters(characters)
-    local characters = characters and characters or lib.callback.await('zro-character:server:getAllCharacters', false)
+    local characters = characters and characters or lib.callback.await('zro-character:server:getAllCharacters', 250)
     local numChars = characters and #characters or 0
     local sceneId = "sceneId"
     local scene = scenes[sceneId]
@@ -261,16 +308,22 @@ local function CreateSceneWithCharacters(characters)
     end
 
     local loadCoords = scene.positions[1].coords
-    local radius = vector3(2.5652, 0, -4.1481)
 
-    if NewLoadSceneStart(loadCoords.x, loadCoords.y, loadCoords.z, handleMath(radius), 250.0, 0) then
-        while not IsNewLoadSceneLoaded() and _selectingCharacter do
-            Wait(0)
-        end
+    SetEntityCoords(PlayerPedId(), loadCoords.x - 50.0, loadCoords.y + 50.0, loadCoords.z - 5.0)
 
-        NewLoadSceneStop()
-        SetFocusPosAndVel(loadCoords.x, loadCoords.y, loadCoords.z, handleMath(radius))
-    end
+    -- local radius = vector3(2.5652, 0, -4.1481)
+
+    -- CreateThread(function ()
+    --     if NewLoadSceneStart(loadCoords.x, loadCoords.y, loadCoords.z, handleMath(radius), 250.0, 0) then
+    --         while not IsNewLoadSceneLoaded() and _selectingCharacter do
+    --             Wait(0)
+    --         end
+    --         print("stopping load scene")
+    --         NewLoadSceneStop()
+    --         SetFocusPosAndVel(loadCoords.x, loadCoords.y, loadCoords.z, handleMath(radius))
+    --     end
+    -- end)
+
 
     createdPeds = {} ---@diagnostic disable-line
 
@@ -312,7 +365,7 @@ local function CreateSceneWithCharacters(characters)
         end
     end
 
-    return true, scene.camera
+    return true, scene.camera, createdPeds
 end
 
 
@@ -321,19 +374,20 @@ local function showSelect()
     print("Showing Loading Screen")
     -- Toggle Controls For Player --
     _selectingCharacter = true
-    local characters, numChars = fetchCharacters()
+    local characters, _ = fetchCharacters()
     while not characters do
         Wait(5)
     end
-    SendCharacterDataToApp(characters)
+
     -- Hide HUD --
     -- exports['zro-hud']:hideHud()
-    Wait(3000)
-    local sceneCreated, camera = CreateSceneWithCharacters(characters)
+    SendCharacterDataToApp(characters)
+    local _, camera = CreateSceneWithCharacters(characters)
     createEnhancedCamera(camera)
+    Wait(3000)
     SetDisplay(true, "select")
+    
     print("Showing Welcome")
-    print("showing ui")
 end exports("showSelect", showSelect)
 
 -- RegisterCommand("selectChar", function (s, a)
@@ -372,3 +426,47 @@ CreateThread(function ()
         return
     end
 end)
+
+-- CreateThread(function()
+--     while true do
+--         local screenX = GetDisabledControlNormal(0, 239)
+--         local screenY = GetDisabledControlNormal(0, 240)
+    
+--         local world, normal = GetWorldCoordFromScreenCoord(screenX, screenY)
+    
+--         local depth = 10
+    
+--         local target = world + normal * depth
+    
+--         print("mouse is here:")
+--         print(("X: %s Y: %s"):format(screenX, screenY))
+
+--         -- DrawSphere(target.x, target.y, target.z, 1.0, 255, 0, 0, 1.0)
+    
+    
+--         local rayCastHandle = StartShapeTestCapsule(
+--             _camCoords?.x, _camCoords?.y, _camCoords?.z,
+--             target.x, target.y, target.z, 
+--             0.1 --[[ number ]], 
+--             492 --[[ integer ]], 
+--             0 --[[ Entity ]], 
+--             4 --[[ integer ]]
+--         )
+
+--         local retval --[[ integer ]], hit --[[ boolean ]], endCoords --[[ vector3 ]], surfaceNormal --[[ vector3 ]], entityHit --[[ Entity ]] = GetShapeTestResult(
+--             rayCastHandle --[[ integer ]]
+--         )
+
+--         if entityHit then
+--             print(entityHit)
+--             for k, v in pairs(createdPeds) do
+--                 if v == entityHit then
+--                     print(k.. "has been hovered in game.")
+--                 end
+--             end
+--         end
+    
+
+--         Wait(500)
+--     end
+--   end)

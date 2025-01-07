@@ -78,7 +78,7 @@ local function setCamDefaultPos()
     local fov = _camConfig?.fov or 32
     local curCoords = GetCamCoord(cam)
 
-    -- if #(vec3(curCoords.x, curCoords.y, curCoords.z) - vec3(coords.x, coords.y, coords.z)) > 1.0 then
+    -- if #(vec3(curCoords.x, curCoords.y, curCoords.z) - vec3(coords.x, coords.y, coords.z)) > 2.0 then
     --     MoveCameraInCurve(cam, curCoords, GetCamRot(cam), {
     --         x = coords and coords.x or Config.DefaultPosition.x,
     --         y = coords and coords.y or Config.DefaultPosition.y,
@@ -105,13 +105,10 @@ local function setCamDefaultPos()
         )
     -- end
 
-
-
     _dofOn = false
-
 end
 
-local function PointCamToPed(ped)
+function PointCamToPed(ped)
     local pedHeading = (GetEntityHeading(ped) + 180.0) -- Make the camera face the opposite direction of the ped
     local camCoords = GetOffsetFromEntityInWorldCoords(ped, _camConfig?.entityOffset?.x or 0.0, _camConfig?.entityOffset?.y or 1.0, _camConfig?.entityOffset?.z or 0.0) -- Set the coordinates slightly in front of the player
     SetCamParams(
@@ -163,6 +160,13 @@ function createEnhancedCamera(config)
         0 -- Rotation Order
     )
 
+    _camCoords = {
+        x = coords.x,
+        y = coords.y,
+        z = coords.z,
+        w = coords.w,
+    }
+
     _camConfig = config
     -- Native Functions
     ShakeCam(cam, Config.ShakeType, Config.CameraShake) -- Apply camera shake
@@ -176,12 +180,14 @@ end)
 RegisterNUICallback('hoveredCharacter', function(hoveredCid)
     print("[^4Trace^5] - ^2Hovered on Character ^1(Invalid)")
     if not hoveredCid then
-       return
+        setCamDefaultPos()
+        return
     end
     print(json.encode(hoveredCid))
     print(("[^4Trace^5] - ^2Hovered on Character ^5(%s)"):format(hoveredCid))
     local ped = createdPeds[tostring(hoveredCid)] and createdPeds[tostring(hoveredCid)]
     if not ped then
+        setCamDefaultPos()
         return
     end
 

@@ -14,6 +14,11 @@ server_scripts {
 
 client_scripts {
 	'client/cl_main.lua',
+	'client/cl_mugshot.lua',
 }
+
+-- UI
+file "html/index.html"
+ui_page "html/index.html"
 
 lua54 'yes'

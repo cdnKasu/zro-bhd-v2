@@ -77,14 +77,16 @@ function QBCore.Player.CheckPlayerData(source, PlayerData)
 
     -- Charinfo
     PlayerData.charinfo = PlayerData.charinfo or {}
-    PlayerData.charinfo.firstname = PlayerData.charinfo.firstname or 'Firstname'
-    PlayerData.charinfo.lastname = PlayerData.charinfo.lastname or 'Lastname'
-    PlayerData.charinfo.birthdate = PlayerData.charinfo.birthdate or '00-00-0000'
-    PlayerData.charinfo.gender = PlayerData.charinfo.gender or 0
-    PlayerData.charinfo.backstory = PlayerData.charinfo.backstory or 'placeholder backstory'
-    PlayerData.charinfo.nationality = PlayerData.charinfo.nationality or 'USA'
+    PlayerData.charinfo.firstname = PlayerData.charinfo.firstName or 'First'
+    PlayerData.charinfo.lastname = PlayerData.charinfo.lastName or 'Last'
+    PlayerData.charinfo.birthdate = PlayerData.charinfo.birthdate or '01-01-2000'
+    PlayerData.charinfo.bodyType = PlayerData.charinfo.bodyType or 0
+    PlayerData.charinfo.gender = PlayerData.charinfo.bodyType or 0
+    PlayerData.charinfo.pronouns = PlayerData.charinfo.pronouns or "They/Them"
+    PlayerData.charinfo.nationality = PlayerData.charinfo.nationality or 'United States of America'
     PlayerData.charinfo.phone = PlayerData.charinfo.phone or QBCore.Functions.CreatePhoneNumber()
     PlayerData.charinfo.account = PlayerData.charinfo.account or QBCore.Functions.CreateAccountNumber()
+
     -- Metadata
     PlayerData.metadata = PlayerData.metadata or {}
     PlayerData.metadata['hunger'] = PlayerData.metadata['hunger'] or 100
