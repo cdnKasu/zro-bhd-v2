@@ -110,11 +110,11 @@ local function scrollMenuFunctionality(direction, menu)
 end
 
 local function playSoundEffect(soundEffect, volume)
-    SendNUIMessage({
-        playSoundEffect = true,
-        soundEffect = soundEffect,
-        volume = volume
-    })
+    -- SendNUIMessage({
+    --     playSoundEffect = true,
+    --     soundEffect = soundEffect,
+    --     volume = volume
+    -- })
 end
 
 local function isMenuActive(menu)
