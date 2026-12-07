@@ -8,3 +8,6 @@ resources/\[assets\]/
 imgui.ini
 \db/**
 resources/\[scripts\]/\[ox\]/ox_lib/created_zones.lua
+
+# ox_lib runtime database
+ox.db*
