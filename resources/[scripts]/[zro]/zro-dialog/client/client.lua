@@ -32,6 +32,7 @@ local function CloseCamera()
         DestroyCam(camera['ped'], true)
         RenderScriptCams(false, false, 1, true, true)
         FreezeEntityPosition(_playerPed, false)
+        ResetEntityAlpha(_playerPed)
         cameraWorking = false
     end
 end
@@ -45,6 +46,7 @@ function HandleCamera(entity)
         ['ped'] = CreateCamWithParams("DEFAULT_SCRIPTED_CAMERA", (coordsCam.x), (coordsCam.y ), (coordsCam.z ), 0.00, 0.00, 10.00, 50.0, false, 2),
     }
     PointCamAtCoord(camera.ped, entityCoords.x, entityCoords.y, (entityCoords.z + 0.65))
+    SetEntityAlpha(_playerPed, 0, false)
     cameraWorking = true
     SetCamActive(camera.ped, true)
     RenderScriptCams(true, true, 500, true, true)

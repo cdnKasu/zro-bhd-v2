@@ -120,6 +120,21 @@ end
 
 exports("CreateInteractionPed", CreateInteractionPed)
 
+
+local function DeleteInteractionPed(pedId)
+    if not InteractionPeds[pedId] then return false end
+
+    local ped = InteractionPeds[pedId]
+    if ped.entityCreated then
+        DeletePed(ped.entityCreated)
+    end
+
+    InteractionPeds[pedId] = nil
+    return true
+end
+
+exports("DeleteInteractionPed", DeleteInteractionPed)
+
 -- CreateInteractionPed("bobcat_ped")
 
 CreateThread(function ()

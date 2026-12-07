@@ -2,7 +2,7 @@ fx_version "cerulean"
 game "gta5"
 lua54 "yes"
 
-version "1.7.5"
+version "2.0.1"
 
 shared_script {
     "config/*.lua",
