@@ -1,9 +1,19 @@
+--[[
+    https://github.com/overextended/ox_lib
+
+    This file is licensed under LGPL-3.0 or higher <https://www.gnu.org/licenses/lgpl-3.0.en.html>
+
+    Copyright © 2025 Linden <https://github.com/thelindat>
+]]
+
 if cache.game == 'redm' then return end
 
+local Vehicle = require 'Ox.Game.Vehicle'
 ---@class VehicleProperties
 ---@field model? number
 ---@field plate? string
 ---@field plateIndex? number
+---@field lockState? number
 ---@field bodyHealth? number
 ---@field engineHealth? number
 ---@field tankHealth? number
@@ -80,6 +90,7 @@ if cache.game == 'redm' then return end
 ---@field modLivery? number
 ---@field modRoofLivery? number
 ---@field modLightbar? number
+---@field livery? number
 ---@field windows? number[]
 ---@field doors? number[]
 ---@field tyres? table<number | string, 1 | 2>
@@ -99,7 +110,7 @@ RegisterNetEvent('ox_lib:setVehicleProperties', function(netid, data)
     end
 end)
 
-AddStateBagChangeHandler('ox_lib:setVehicleProperties', '', function(bagName, _, value)
+AddStateBagChangeHandler('ox_lib:setVehicleProperties', '', function(bagName, key, value)
     if not value or not GetEntityFromStateBagName then return end
 
     while NetworkIsInTutorialSession() do Wait(0) end
@@ -112,14 +123,20 @@ AddStateBagChangeHandler('ox_lib:setVehicleProperties', '', function(bagName, _,
 
     if not entityExists then return end
 
-    lib.setVehicleProperties(entity, value)
-    Wait(200)
+    local vehicle = Vehicle.fromHandle(entity)
 
-    -- this delay and second-setting of vehicle properties hopefully counters the
-    -- weird sync/ownership/shitfuckery when setting props on server-side vehicles
-    if NetworkGetEntityOwner(entity) == cache.playerId then
-        lib.setVehicleProperties(entity, value)
-        Entity(entity).state:set('ox_lib:setVehicleProperties', nil, true)
+    for i = 1, 10 do
+        local isEntityOwner = NetworkGetEntityOwner(entity) == cache.playerId
+
+        if isEntityOwner then
+            lib.setVehicleProperties(entity, value)
+
+            if not vehicle:setr(key, nil) then break end
+        end
+
+        Wait(400)
+
+        if not vehicle:has(key) then break end
     end
 end)
 
@@ -151,13 +168,6 @@ function lib.getVehicleProperties(vehicle)
             end
         end
 
-        local modLiveryCount = GetVehicleLiveryCount(vehicle)
-        local modLivery = GetVehicleLivery(vehicle)
-
-        if modLiveryCount == -1 or modLivery == -1 then
-            modLivery = GetVehicleMod(vehicle, 48)
-        end
-
         local damage = {
             windows = {},
             doors = {},
@@ -186,7 +196,11 @@ function lib.getVehicleProperties(vehicle)
 
         for i = 0, 7 do
             if IsVehicleTyreBurst(vehicle, i, false) then
-                damage.tyres[i] = IsVehicleTyreBurst(vehicle, i, true) and 2 or 1
+                if not IsVehicleWheelBrokenOff(vehicle, i) then
+                    damage.tyres[i] = IsVehicleTyreBurst(vehicle, i, true) and 2 or 1
+                else
+                    damage.tyres[i] = 3
+                end
             end
         end
 
@@ -200,6 +214,7 @@ function lib.getVehicleProperties(vehicle)
             model = GetEntityModel(vehicle),
             plate = GetVehicleNumberPlateText(vehicle),
             plateIndex = GetVehicleNumberPlateTextIndex(vehicle),
+            lockState = GetVehicleDoorLockStatus(vehicle),
             bodyHealth = math.floor(GetVehicleBodyHealth(vehicle) + 0.5),
             engineHealth = math.floor(GetVehicleEngineHealth(vehicle) + 0.5),
             tankHealth = math.floor(GetVehiclePetrolTankHealth(vehicle) + 0.5),
@@ -273,13 +288,14 @@ function lib.getVehicleProperties(vehicle)
             modTank = GetVehicleMod(vehicle, 45),
             modWindows = GetVehicleMod(vehicle, 46),
             modDoorR = GetVehicleMod(vehicle, 47),
-            modLivery = modLivery,
+            modLivery = GetVehicleMod(vehicle, 48),
             modRoofLivery = GetVehicleRoofLivery(vehicle),
             modLightbar = GetVehicleMod(vehicle, 49),
+            livery = GetVehicleLivery(vehicle),
             windows = damage.windows,
             doors = damage.doors,
             tyres = damage.tyres,
-            bulletProofTyres = GetVehicleTyresCanBurst(vehicle),
+            bulletProofTyres = GetVehicleTyresCanBurst(vehicle), -- inverted; do not change for compatibility
             driftTyres = gameBuild >= 2372 and GetDriftTyresEnabled(vehicle),
             -- no setters?
             -- leftHeadlight = GetIsLeftVehicleHeadlightDamaged(vehicle),
@@ -289,6 +305,8 @@ function lib.getVehicleProperties(vehicle)
         }
     end
 end
+
+local setLockState = GetConvarBool('ox:setLockState', false)
 
 ---@param vehicle number
 ---@param props VehicleProperties
@@ -317,6 +335,10 @@ function lib.setVehicleProperties(vehicle, props, fixVehicle)
 
     if props.plateIndex then
         SetVehicleNumberPlateTextIndex(vehicle, props.plateIndex)
+    end
+
+    if props.lockState ~= nil and setLockState then
+        SetVehicleDoorsLocked(vehicle, props.lockState)
     end
 
     if props.bodyHealth then
@@ -348,7 +370,7 @@ function lib.setVehicleProperties(vehicle, props, fixVehicle)
             ClearVehicleCustomPrimaryColour(vehicle)
             SetVehicleColours(vehicle, props.color1 --[[@as number]], colorSecondary --[[@as number]])
         else
-            if props.paintType1 then SetVehicleModColor_1(vehicle, props.paintType1, colorPrimary, pearlescentColor) end
+            if props.paintType1 then SetVehicleModColor_1(vehicle, props.paintType1, 0, props.pearlescentColor or 0) end
 
             SetVehicleCustomPrimaryColour(vehicle, props.color1[1], props.color1[2], props.color1[3])
         end
@@ -359,7 +381,7 @@ function lib.setVehicleProperties(vehicle, props, fixVehicle)
             ClearVehicleCustomSecondaryColour(vehicle)
             SetVehicleColours(vehicle, props.color1 or colorPrimary --[[@as number]], props.color2 --[[@as number]])
         else
-            if props.paintType2 then SetVehicleModColor_2(vehicle, props.paintType2, colorSecondary) end
+            if props.paintType2 then SetVehicleModColor_2(vehicle, props.paintType2, 0) end
 
             SetVehicleCustomSecondaryColour(vehicle, props.color2[1], props.color2[2], props.color2[3])
         end
@@ -413,7 +435,11 @@ function lib.setVehicleProperties(vehicle, props, fixVehicle)
 
     if props.tyres then
         for tyre, state in pairs(props.tyres) do
-            SetVehicleTyreBurst(vehicle, tonumber(tyre) --[[@as number]], state == 2, 1000.0)
+            if state == 3 then
+                BreakOffVehicleWheel(vehicle, tonumber(tyre) --[[@as number]], false, true, true, false)
+            else
+                SetVehicleTyreBurst(vehicle, tonumber(tyre) --[[@as number]], state == 2, 1000.0)
+            end
         end
     end
 
@@ -623,7 +649,6 @@ function lib.setVehicleProperties(vehicle, props, fixVehicle)
 
     if props.modLivery then
         SetVehicleMod(vehicle, 48, props.modLivery, false)
-        SetVehicleLivery(vehicle, props.modLivery)
     end
 
     if props.modRoofLivery then
@@ -634,12 +659,16 @@ function lib.setVehicleProperties(vehicle, props, fixVehicle)
         SetVehicleMod(vehicle, 49, props.modLightbar, false)
     end
 
-    if props.bulletProofTyres ~= nil then
+    if props.livery then
+        SetVehicleLivery(vehicle, props.livery)
+    end
+
+    if props.bulletProofTyres ~= nil then -- inverted; do not change for compatibility
         SetVehicleTyresCanBurst(vehicle, props.bulletProofTyres)
     end
 
-    if gameBuild >= 2372 and props.driftTyres then
-        SetDriftTyresEnabled(vehicle, true)
+    if gameBuild >= 2372 and props.driftTyres ~= nil then
+        SetDriftTyresEnabled(vehicle, props.driftTyres)
     end
 
     if fixVehicle then

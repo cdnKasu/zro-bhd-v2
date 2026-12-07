@@ -1,3 +1,11 @@
+--[[
+    https://github.com/overextended/ox_lib
+
+    This file is licensed under LGPL-3.0 or higher <https://www.gnu.org/licenses/lgpl-3.0.en.html>
+
+    Copyright © 2025 Linden <https://github.com/thelindat>
+]]
+
 local contextMenus = {}
 local openContextMenu = nil
 
@@ -24,6 +32,7 @@ local openContextMenu = nil
 ---@class ContextMenuProps
 ---@field id string
 ---@field title string
+---@field position? 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 ---@field menu? string
 ---@field onExit? fun()
 ---@field onBack? fun()
@@ -57,6 +66,7 @@ function lib.showContext(id)
         action = 'showContext',
         data = {
             title = data.title,
+            position = data.position,
             canClose = data.canClose,
             menu = data.menu,
             options = data.options
@@ -83,8 +93,11 @@ function lib.getOpenContextMenu() return openContextMenu end
 function lib.hideContext(onExit) closeContext(nil, nil, onExit) end
 
 RegisterNUICallback('openContext', function(data, cb)
-    if data.back and contextMenus[openContextMenu].onBack then contextMenus[openContextMenu].onBack() end
     cb(1)
+
+    local menu = openContextMenu and contextMenus[openContextMenu]
+    if data.back and menu and menu.onBack then menu.onBack() end
+
     lib.showContext(data.id)
 end)
 
@@ -97,7 +110,9 @@ RegisterNUICallback('clickContext', function(id, cb)
         id += 1
     end
 
-    local data = contextMenus[openContextMenu].options[id]
+    local menu = openContextMenu and contextMenus[openContextMenu]
+    local data = menu and menu.options[id]
+    if not data then return end
 
     if not data.event and not data.serverEvent and not data.onSelect then return end
 

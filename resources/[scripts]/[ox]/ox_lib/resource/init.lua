@@ -1,16 +1,21 @@
 local debug_getinfo = debug.getinfo
+local loadStatus = 'ox_lib has not yet loaded.'
 
 function noop() end
 
-lib = setmetatable({
-    name = 'ox_lib',
+lib = {
+    name = GetCurrentResourceName(),
     context = IsDuplicityVersion() and 'server' or 'client',
-}, {
+}
+
+lib = setmetatable(lib, {
     __newindex = function(self, key, fn)
         rawset(self, key, fn)
 
         if debug_getinfo(2, 'S').short_src:find('@ox_lib/resource') then
-            exports(key, fn)
+            AddEventHandler(('__cfx_export_ox_lib_%s'):format(key), function(setCB)
+                setCB(fn)
+            end)
         end
     end,
 
@@ -37,19 +42,21 @@ lib = setmetatable({
     end
 })
 
+function lib.hasLoaded() return loadStatus end
+
 cache = {
     resource = lib.name,
     game = GetGameName(),
 }
 
-if not LoadResourceFile(lib.name, 'web/build/index.html') then
+if not LoadResourceFile(lib.name, 'dist/web/index.html') then
     local err =
     '^1Unable to load UI. Build ox_lib or download the latest release.\n	^3https://github.com/overextended/ox_lib/releases/latest/download/ox_lib.zip^0'
-    function lib.hasLoaded() return err end
+    loadStatus = err
 
     error(err)
 end
 
-function lib.hasLoaded() return true end
+load(LoadResourceFile(lib.name, 'require.lua'), '@@ox_lib/require.lua')()
 
-require = lib.require
+loadStatus = true

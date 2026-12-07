@@ -1,12 +1,29 @@
+--[[
+    https://github.com/overextended/ox_lib
+
+    This file is licensed under LGPL-3.0 or higher <https://www.gnu.org/licenses/lgpl-3.0.en.html>
+
+    Copyright © 2025 Linden <https://github.com/thelindat>
+]]
+
 local pendingCallbacks = {}
 local cbEvent = '__ox_cb_%s'
 local callbackTimeout = GetConvarInt('ox:callbackTimeout', 300000)
 
 RegisterNetEvent(cbEvent:format(cache.resource), function(key, ...)
     local cb = pendingCallbacks[key]
+
+    if not cb then return end
+
+    local keyPlayerId = key:match(':(%d+)$')
+
+    if not keyPlayerId or tonumber(keyPlayerId) ~= source then
+        return warn(("Player %d triggered callback event with invalid key '%s'."):format(source, key))
+    end
+
     pendingCallbacks[key] = nil
 
-    return cb and cb(...)
+    cb(...)
 end)
 
 ---@param _ any
@@ -24,12 +41,19 @@ local function triggerClientCallback(_, event, playerId, cb, ...)
         key = ('%s:%s:%s'):format(event, math.random(0, 100000), playerId)
     until not pendingCallbacks[key]
 
+    TriggerClientEvent('ox_lib:validateCallback', playerId, event, cache.resource, key)
     TriggerClientEvent(cbEvent:format(event), playerId, cache.resource, key, ...)
 
     ---@type promise | false
     local promise = not cb and promise.new()
 
     pendingCallbacks[key] = function(response, ...)
+        if response == 'cb_invalid' then
+            response = ("callback '%s' does not exist"):format(event)
+
+            return promise and promise:reject(response) or error(response)
+        end
+
         response = { response, ... }
 
         if promise then
@@ -41,9 +65,16 @@ local function triggerClientCallback(_, event, playerId, cb, ...)
         end
     end
 
-    if promise then
-        SetTimeout(callbackTimeout, function() promise:reject(("callback event '%s' timed out"):format(key)) end)
+    SetTimeout(callbackTimeout, function()
+        if not pendingCallbacks[key] then return end
 
+        local err = ("callback event '%s' timed out"):format(key)
+        pendingCallbacks[key] = nil
+
+        if promise then promise:reject(err) else error(err, 2) end
+    end)
+
+    if promise then
         return table.unpack(Citizen.Await(promise))
     end
 end
@@ -56,6 +87,10 @@ lib.callback = setmetatable({}, {
                 :format(event))
         else
             local cbType = type(cb)
+
+            if cbType == 'table' and getmetatable(cb)?.__call then
+                cbType = 'function'
+            end
 
             assert(cbType == 'function', ("expected argument 3 to have type 'function' (received %s)"):format(cbType))
         end
@@ -92,7 +127,11 @@ local pcall = pcall
 ---Registers an event handler and callback function to respond to client requests.
 ---@diagnostic disable-next-line: duplicate-set-field
 function lib.callback.register(name, cb)
-    RegisterNetEvent(cbEvent:format(name), function(resource, key, ...)
+    local event = cbEvent:format(name)
+
+    lib.setValidCallback(name, true)
+
+    RegisterNetEvent(event, function(resource, key, ...)
         TriggerClientEvent(cbEvent:format(resource), source, key, callbackResponse(pcall(cb, source, ...)))
     end)
 end

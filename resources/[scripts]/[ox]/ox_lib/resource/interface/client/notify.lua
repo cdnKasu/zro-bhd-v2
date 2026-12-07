@@ -1,3 +1,11 @@
+--[[
+    https://github.com/overextended/ox_lib
+
+    This file is licensed under LGPL-3.0 or higher <https://www.gnu.org/licenses/lgpl-3.0.en.html>
+
+    Copyright © 2025 Linden <https://github.com/thelindat>
+]]
+
 ---@alias NotificationPosition 'top' | 'top-right' | 'top-left' | 'bottom' | 'bottom-right' | 'bottom-left' | 'center-right' | 'center-left'
 ---@alias NotificationType 'info' | 'warning' | 'success' | 'error'
 ---@alias IconAnimationType 'spin' | 'spinPulse' | 'spinReverse' | 'pulse' | 'beat' | 'fade' | 'beatFade' | 'bounce' | 'shake'
@@ -24,12 +32,13 @@ local settings = require 'resource.settings'
 ---@diagnostic disable-next-line: duplicate-set-field
 function lib.notify(data)
     local sound = settings.notification_audio and data.sound
-    data.sound = nil
-    data.position = data.position or settings.notification_position
+    local payload = table.clone(data)
+    payload.sound = nil
+    payload.position = payload.position or settings.notification_position
 
     SendNUIMessage({
         action = 'notify',
-        data = data
+        data = payload
     })
 
     if not sound then return end

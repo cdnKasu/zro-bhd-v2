@@ -1,58 +1,63 @@
----@meta
----ox_lib <https://github.com/overextended/ox_lib>
----Copyright (C) 2021 Linden <https://github.com/thelindat>
----LGPL-3.0-or-later <https://www.gnu.org/licenses/lgpl-3.0.en.html>
+--[[
+    https://github.com/overextended/ox_lib
 
-if not _VERSION:find('5.4') then
-    error('Lua 5.4 must be enabled in the resource manifest!', 2)
-end
+    This file is licensed under LGPL-3.0 or higher <https://www.gnu.org/licenses/lgpl-3.0.en.html>
+
+    Copyright © 2025 Linden <https://github.com/thelindat>
+]]
 
 local resourceName = GetCurrentResourceName()
-local ox_lib = 'ox_lib'
+local lib = {
+    name = debug.getinfo(1, 'S').source:match('^@@([^/]+)/.+'),
+    context = IsDuplicityVersion() and 'server' or 'client',
+    isEnhanced = IsGameEnhancedVersion and IsGameEnhancedVersion() or GetConvar('gamename', '') == 'gta5enhanced'
+}
 
--- Some people have decided to load this file as part of ox_lib's fxmanifest?
-if resourceName == ox_lib then return end
+if resourceName == lib.name then return end
 
-if lib and lib.name == ox_lib then
-    error(("Cannot load ox_lib more than once.\n\tRemove any duplicate entries from '@%s/fxmanifest.lua'"):format(resourceName))
+if _ENV.lib?.name then
+    if _ENV.lib.name == lib.name then return end
 end
 
-local export = exports[ox_lib]
-
-if GetResourceState(ox_lib) ~= 'started' then
+if GetResourceState(lib.name) ~= 'started' then
     error('^1ox_lib must be started before this resource.^0', 0)
 end
 
+local export = exports[lib.name]
 local status = export.hasLoaded()
 
-if status ~= true then error(status, 2) end
+if status ~= true then error(status, 1) end
 
--- Ignore invalid types during msgpack.pack (e.g. userdata)
+-- Prevent errors when encoding unknown data types (such as userdata, glm_polygon, etc.)
 msgpack.setoption('ignore_invalid', true)
 
------------------------------------------------------------------------------------------------
--- Module
------------------------------------------------------------------------------------------------
+_ENV.lib = lib
+function noop() end
 
 local LoadResourceFile = LoadResourceFile
-local context = IsDuplicityVersion() and 'server' or 'client'
-
-function noop() end
 
 local function loadModule(self, module)
     local dir = ('imports/%s'):format(module)
-    local chunk = LoadResourceFile(ox_lib, ('%s/%s.lua'):format(dir, context))
-    local shared = LoadResourceFile(ox_lib, ('%s/shared.lua'):format(dir))
+    local chunk = LoadResourceFile(lib.name, ('%s/%s.lua'):format(dir, lib.context))
+    local shared = LoadResourceFile(lib.name, ('%s/shared.lua'):format(dir))
 
     if shared then
         chunk = (chunk and ('%s\n%s'):format(shared, chunk)) or shared
     end
 
     if chunk then
-        local fn, err = load(chunk, ('@@ox_lib/imports/%s/%s.lua'):format(module, context))
+        local fn, err = load(chunk, ('@@ox_lib/imports/%s/%s.lua'):format(module, lib.context))
 
         if not fn or err then
-            return error(('\n^1Error importing module (%s): %s^0'):format(dir, err), 3)
+            if shared then
+                lib.print.warn(("An error occurred when importing '@ox_lib/imports/%s'.\nThis is likely caused by improperly updating ox_lib.\n%s'")
+                    :format(module, err))
+                fn, err = load(shared, ('@@ox_lib/imports/%s/shared.lua'):format(module))
+            end
+
+            if not fn or err then
+                return error(('\n^1Error importing module (%s): %s^0'):format(dir, err), 3)
+            end
         end
 
         local result = fn()
@@ -60,10 +65,6 @@ local function loadModule(self, module)
         return self[module]
     end
 end
-
------------------------------------------------------------------------------------------------
--- API
------------------------------------------------------------------------------------------------
 
 local function call(self, index, ...)
     local module = rawget(self, index)
@@ -88,24 +89,9 @@ local function call(self, index, ...)
     return module
 end
 
-local lib = setmetatable({
-    name = ox_lib,
-    context = context,
-    onCache = function(key, cb)
-        AddEventHandler(('ox_lib:cache:%s'):format(key), cb)
-    end
-}, {
-    __index = call,
-    __call = call,
-})
-
-_ENV.lib = lib
-
--- Override standard Lua require with our own.
-require = lib.require
+setmetatable(lib, { __index = call, __call = call })
 
 local intervals = {}
---- Dream of a world where this PR gets accepted.
 ---@param callback function | number
 ---@param interval? number
 ---@param ... any
@@ -135,8 +121,10 @@ function SetInterval(callback, interval, ...)
         repeat
             interval = intervals[id]
             Wait(interval)
+
+            if interval < 0 then break end
             callback(table.unpack(args))
-        until interval < 0
+        until false
         intervals[id] = nil
     end)
 
@@ -156,31 +144,30 @@ function ClearInterval(id)
     intervals[id] = -1
 end
 
---[[
-    lua language server doesn't support generics when using @overload
-    see https://github.com/LuaLS/lua-language-server/issues/723
-    this function stub allows the following to work
-
-    local key = cache('key', function() return 'abc' end) -- fff: 'abc'
-    local game = cache.game -- game: string
-]]
+local cacheEvents = {}
 
 ---@generic T
----@param key string
----@param func fun(...: any): T
----@param timeout? number
----@return T
+---@overload fun(key: string, fn: fun(...: any): T, timeout: number?): T
 ---Caches the result of a function, optionally clearing it after timeout ms.
-function cache(key, func, timeout) end
+local cache = setmetatable({ game = GetGameName() --[[@as 'fxserver' | 'fivem' | 'redm']], resource = resourceName }, {
+    __index = function(self, key)
+        cacheEvents[key] = {}
 
-local cache = setmetatable({ game = GetGameName(), resource = resourceName }, {
-    __index = context == 'client' and function(self, key)
         AddEventHandler(('ox_lib:cache:%s'):format(key), function(value)
+            local oldValue = self[key]
+            local events = cacheEvents[key]
+
+            for i = 1, #events do
+                Citizen.CreateThreadNow(function()
+                    events[i](value, oldValue)
+                end)
+            end
+
             self[key] = value
         end)
 
         return rawset(self, key, export.cache(nil, key) or false)[key]
-    end or nil,
+    end,
 
     __call = function(self, key, func, timeout)
         local value = rawget(self, key)
@@ -197,11 +184,19 @@ local cache = setmetatable({ game = GetGameName(), resource = resourceName }, {
     end,
 })
 
+function lib.onCache(key, cb)
+    if not cacheEvents[key] then
+        getmetatable(cache).__index(cache, key)
+    end
+
+    table.insert(cacheEvents[key], cb)
+end
+
 _ENV.cache = cache
 
 local notifyEvent = ('__ox_notify_%s'):format(cache.resource)
 
-if context == 'client' then
+if lib.context == 'client' then
     RegisterNetEvent(notifyEvent, function(data)
         if locale then
             if data.title then
@@ -231,20 +226,6 @@ else
         TriggerClientEvent(notifyEvent, playerId, data)
     end
 
-    local poolNatives = {
-        CPed = GetAllPeds,
-        CObject = GetAllObjects,
-        CVehicle = GetAllVehicles,
-    }
-
-    ---@param poolName 'CPed' | 'CObject' | 'CVehicle'
-    ---@return number[]
-    ---Server-side parity for the `GetGamePool` client native.
-    function GetGamePool(poolName)
-        local fn = poolNatives[poolName]
-        return fn and fn() --[[@as number[] ]]
-    end
-
     ---@return number[]
     ---Server-side parity for the `GetPlayers` client native.
     function GetActivePlayers()
@@ -258,6 +239,59 @@ else
         return players
     end
 end
+
+---https://github.com/citizenfx/fivem/pull/3590 (:
+if lib.context == 'client' and cache.game == 'fivem' and (not GetEntitiesInRadius or GetEntitiesInRadius(0.0, 0.0, 0.0, 0.0, 1, false, {}) == nil) then
+    local pools = { 'CPed', 'CVehicle', 'CObject' }
+
+    ---@param x number
+    ---@param y number
+    ---@param z number
+    ---@param radius number
+    ---@param entityType number
+    ---@param sortByDistance boolean
+    ---@param models? number[]
+    ---@return number[]
+    function GetEntitiesInRadius(x, y, z, radius, entityType, sortByDistance, models)
+        local pool = pools[entityType]
+        local handles = {}
+
+        if not pool then return handles end
+
+        local allowedModels
+
+        if models and #models > 0 then
+            allowedModels = {}
+
+            for i = 1, #models do
+                allowedModels[models[i]] = true
+            end
+        end
+
+        local coords = vector3(x, y, z)
+        local distances = sortByDistance and {} or nil
+        local entities = GetGamePool(pool)
+
+        for i = 1, #entities do
+            local handle = entities[i]
+            local distance = #(GetEntityCoords(handle, false) - coords)
+
+            if distance < radius and (not allowedModels or allowedModels[GetEntityModel(handle)]) then
+                handles[#handles + 1] = handle
+
+                if distances then distances[handle] = distance end
+            end
+        end
+
+        if distances then
+            table.sort(handles, function(a, b) return distances[a] < distances[b] end)
+        end
+
+        return handles
+    end
+end
+
+load(LoadResourceFile(lib.name, 'require.lua'), '@@ox_lib/require.lua')()
 
 for i = 1, GetNumResourceMetadata(cache.resource, 'ox_lib') do
     local name = GetResourceMetadata(cache.resource, 'ox_lib', i - 1)
