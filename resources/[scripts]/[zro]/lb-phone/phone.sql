@@ -13,6 +13,8 @@ CREATE TABLE IF NOT EXISTS `phone_phones` (
     `assigned` BOOLEAN DEFAULT FALSE, -- if the phone is assigned to a phone item (metadata)
     `battery` INT NOT NULL DEFAULT 100, -- battery percentage
 
+    `last_seen` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
     PRIMARY KEY (`id`),
     UNIQUE KEY (`phone_number`)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -29,8 +31,18 @@ CREATE TABLE IF NOT EXISTS `phone_photo_albums` (
     `phone_number` VARCHAR(15) NOT NULL,
 
     `title` VARCHAR(100) NOT NULL,
+    `shared` BOOLEAN NOT NULL DEFAULT FALSE,
 
     PRIMARY KEY (`id`),
+    FOREIGN KEY (`phone_number`) REFERENCES `phone_phones`(`phone_number`) ON DELETE CASCADE ON UPDATE CASCADE
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `phone_photo_album_members` (
+    `album_id` INT NOT NULL,
+    `phone_number` VARCHAR(15) NOT NULL,
+
+    PRIMARY KEY (`album_id`, `phone_number`),
+    FOREIGN KEY (`album_id`) REFERENCES `phone_photo_albums`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
     FOREIGN KEY (`phone_number`) REFERENCES `phone_phones`(`phone_number`) ON DELETE CASCADE ON UPDATE CASCADE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -61,7 +73,7 @@ CREATE TABLE IF NOT EXISTS `phone_photo_album_photos` (
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `phone_notes` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `phone_number` VARCHAR(15) NOT NULL,
     `title` VARCHAR(50) NOT NULL,
     `content` LONGTEXT, -- limit maybe?
@@ -77,11 +89,12 @@ CREATE TABLE IF NOT EXISTS `phone_notifications` (
 
     `app` VARCHAR(50) NOT NULL,
 
-    `title` VARCHAR(50) DEFAULT NULL,
+    `title` VARCHAR(100) DEFAULT NULL,
     `content` VARCHAR(500) DEFAULT NULL,
     `thumbnail` VARCHAR(500) DEFAULT NULL,
     `avatar` VARCHAR(500) DEFAULT NULL,
     `show_avatar` BOOLEAN DEFAULT FALSE,
+    `custom_data` TEXT DEFAULT NULL,
 
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -105,13 +118,13 @@ CREATE TABLE IF NOT EXISTS `phone_twitter_accounts` (
     `password` VARCHAR(100) NOT NULL,
 
     `phone_number` VARCHAR(15) NOT NULL,
-    `bio` VARCHAR(100) DEFAULT NULL,
+    `bio` VARCHAR(160) DEFAULT NULL,
     `profile_image` VARCHAR(500) DEFAULT NULL,
     `profile_header` VARCHAR(500) DEFAULT NULL,
 
     `pinned_tweet` VARCHAR(50) DEFAULT NULL,
 
-    `verified` TINYINT(1) DEFAULT 0,
+    `verified` TINYINT DEFAULT 0,
     `follower_count` INT(11) NOT NULL DEFAULT 0,
     `following_count` INT(11) NOT NULL DEFAULT 0,
 
@@ -200,7 +213,7 @@ CREATE TABLE IF NOT EXISTS `phone_twitter_messages` (
     `sender` VARCHAR(20) NOT NULL, -- the person who sent the message, matches to `username` in phone_twitter_accounts
     `recipient` VARCHAR(20) NOT NULL, -- the person who received the message, matches to `username` in phone_twitter_accounts
 
-    `content` VARCHAR(1000),
+    `content` VARCHAR(4000),
     `attachments` TEXT, -- json array of attachments
 
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -231,7 +244,7 @@ CREATE TABLE IF NOT EXISTS `phone_phone_contacts` (
     `firstname` VARCHAR(50) NOT NULL DEFAULT "",
     `lastname` VARCHAR(50) NOT NULL DEFAULT "",
     `profile_image` VARCHAR(500) DEFAULT NULL,
-    `email` VARCHAR(50) DEFAULT NULL,
+    `email` VARCHAR(100) DEFAULT NULL,
     `address` VARCHAR(50) DEFAULT NULL,
     `favourite` BOOLEAN DEFAULT FALSE,
     `phone_number` VARCHAR(15) NOT NULL, -- the phone number of the person who added the contact
@@ -240,7 +253,7 @@ CREATE TABLE IF NOT EXISTS `phone_phone_contacts` (
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `phone_phone_calls` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
 
     `caller` VARCHAR(15) NOT NULL, -- the phone number of the person who called
     `callee` VARCHAR(15) NOT NULL, -- the phone number of the person who was called
@@ -255,6 +268,10 @@ CREATE TABLE IF NOT EXISTS `phone_phone_calls` (
     PRIMARY KEY (`id`)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+CREATE INDEX IF NOT EXISTS idx_calls_missed ON phone_phone_calls (`callee`, `answered`);
+CREATE INDEX IF NOT EXISTS idx_calls_callee_id ON phone_phone_calls (`callee`);
+CREATE INDEX IF NOT EXISTS idx_calls_caller_id ON phone_phone_calls (`caller`);
+
 CREATE TABLE IF NOT EXISTS `phone_phone_blocked_numbers` (
     `phone_number` VARCHAR(15) NOT NULL, -- the phone number of the person who blocked the number
     `blocked_number` VARCHAR(15) NOT NULL, -- the phone number that was blocked
@@ -263,7 +280,7 @@ CREATE TABLE IF NOT EXISTS `phone_phone_blocked_numbers` (
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `phone_phone_voicemail` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
 
     `caller` VARCHAR(15) NOT NULL,
     `callee` VARCHAR(15) NOT NULL,
@@ -359,7 +376,7 @@ CREATE TABLE IF NOT EXISTS `phone_instagram_messages` (
     `sender` VARCHAR(20) NOT NULL, -- the person who sent the message, matches to `username` in phone_instagram_accounts
     `recipient` VARCHAR(20) NOT NULL, -- the person who received the message, matches to `username` in phone_instagram_accounts
 
-    `content` VARCHAR(1000),
+    `content` VARCHAR(4000),
     `attachments` TEXT, -- json array of attachments
 
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -386,8 +403,10 @@ CREATE TABLE IF NOT EXISTS `phone_instagram_notifications` (
 
 CREATE TABLE IF NOT EXISTS `phone_instagram_stories` (
     `id` VARCHAR(10) NOT NULL,
+
     `username` VARCHAR(20) NOT NULL,
     `image` VARCHAR(500) NOT NULL,
+    `metadata` LONGTEXT DEFAULT NULL,
 
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -419,7 +438,7 @@ CREATE TABLE IF NOT EXISTS `phone_instagram_follow_requests` (
 
 -- CLOCK
 CREATE TABLE IF NOT EXISTS `phone_clock_alarms` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `phone_number` VARCHAR(15) NOT NULL,
 
     `hours` INT(2) NOT NULL DEFAULT 0,
@@ -446,6 +465,8 @@ CREATE TABLE IF NOT EXISTS `phone_tinder_accounts` (
     `interested_women` BOOLEAN NOT NULL,
     `active` BOOLEAN NOT NULL DEFAULT TRUE,
 
+    `last_seen` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
     PRIMARY KEY (`phone_number`),
     FOREIGN KEY (`phone_number`) REFERENCES `phone_phones`(`phone_number`) ON DELETE CASCADE ON UPDATE CASCADE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -465,8 +486,12 @@ CREATE TABLE IF NOT EXISTS `phone_tinder_matches` (
     `phone_number_1` VARCHAR(15) NOT NULL,
     `phone_number_2` VARCHAR(15) NOT NULL,
 
-    `latest_message` VARCHAR(1000) DEFAULT NULL, -- the latest message sent between the two people
-    `latest_message_timestamp` TIMESTAMP, -- the timestamp of the latest message sent between the two people
+    `latest_sender` VARCHAR(15) DEFAULT NULL, -- the phone number of the person who sent the latest message between the two people
+    `latest_message` VARCHAR(4000) DEFAULT NULL, -- the latest message sent between the two people
+    `latest_message_timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, -- the timestamp of the latest message sent between the two people
+
+    `phone_number_1_has_unread` BOOLEAN NOT NULL DEFAULT FALSE, -- whether phone_number_1 has unread messages from phone_number_2
+    `phone_number_2_has_unread` BOOLEAN NOT NULL DEFAULT FALSE, -- whether phone_number_2 has unread messages from phone_number_1
 
     PRIMARY KEY (`phone_number_1`, `phone_number_2`),
     FOREIGN KEY (`phone_number_1`) REFERENCES `phone_phones`(`phone_number`) ON DELETE CASCADE ON UPDATE CASCADE,
@@ -479,7 +504,7 @@ CREATE TABLE IF NOT EXISTS `phone_tinder_messages` (
     `sender` VARCHAR(15) NOT NULL, -- the phone number of the person who sent the message
     `recipient` VARCHAR(15) NOT NULL, -- the phone number of the person who received the message
 
-    `content` VARCHAR(1000),
+    `content` VARCHAR(4000),
     `attachments` TEXT, -- json array of attachments
 
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -495,6 +520,7 @@ CREATE TABLE IF NOT EXISTS `phone_message_channels` (
 
     `is_group` BOOLEAN NOT NULL DEFAULT FALSE,
     `name` VARCHAR(50) DEFAULT NULL,
+    `photo` VARCHAR(500) DEFAULT NULL,
     `last_message` VARCHAR(50) NOT NULL DEFAULT "",
     `last_message_timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
@@ -513,18 +539,33 @@ CREATE TABLE IF NOT EXISTS `phone_message_members` (
     FOREIGN KEY (`channel_id`) REFERENCES `phone_message_channels`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+CREATE INDEX IF NOT EXISTS idx_members_phone_number ON phone_message_members (`phone_number`);
+
 CREATE TABLE IF NOT EXISTS `phone_message_messages` (
     `id` INT NOT NULL AUTO_INCREMENT,
 
     `channel_id` INT NOT NULL,
 
     `sender` VARCHAR(15) NOT NULL,
-    `content` VARCHAR(1000),
-    `attachments` TEXT, -- json array of attachments
+    `content` VARCHAR(4000),
+    `attachments` TEXT DEFAULT NULL, -- json array of attachments
+
+    `reply_to` INT DEFAULT NULL,
+
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (`id`),
     FOREIGN KEY (`channel_id`) REFERENCES `phone_message_channels`(`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `phone_message_reactions` (
+    `message_id` INT NOT NULL,
+    `phone_number` VARCHAR(15) NOT NULL,
+    `reaction` VARCHAR(50) NOT NULL,
+
+    PRIMARY KEY (`message_id`, `phone_number`, `reaction`),
+    FOREIGN KEY (`message_id`) REFERENCES `phone_message_messages`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (`phone_number`) REFERENCES `phone_phones`(`phone_number`) ON DELETE CASCADE ON UPDATE CASCADE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- DARKCHAT
@@ -539,6 +580,7 @@ CREATE TABLE IF NOT EXISTS `phone_darkchat_accounts` (
 
 CREATE TABLE IF NOT EXISTS `phone_darkchat_channels` (
     `name` VARCHAR(50) NOT NULL,
+    `password` VARCHAR(100) DEFAULT NULL, -- if set, the channel is private and requires a password to join
 
     PRIMARY KEY (`name`)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -556,7 +598,7 @@ CREATE TABLE IF NOT EXISTS `phone_darkchat_messages` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
     `channel` VARCHAR(50) NOT NULL,
     `sender` VARCHAR(20) NOT NULL,
-    `content` VARCHAR(1000),
+    `content` VARCHAR(4000),
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (`id`),
@@ -571,7 +613,7 @@ CREATE TABLE IF NOT EXISTS `phone_wallet_transactions` (
 
     `amount` INT(11) NOT NULL,
     `company` VARCHAR(50) NOT NULL,
-    `logo` VARCHAR(200) DEFAULT NULL,
+    `logo` VARCHAR(500) DEFAULT NULL,
 
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -581,7 +623,7 @@ CREATE TABLE IF NOT EXISTS `phone_wallet_transactions` (
 
 -- YELLOW PAGES
 CREATE TABLE IF NOT EXISTS `phone_yellow_pages_posts` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `phone_number` VARCHAR(15) NOT NULL,
     `title` VARCHAR(50) NOT NULL,
     `description` VARCHAR(1000) NOT NULL,
@@ -621,7 +663,7 @@ CREATE TABLE IF NOT EXISTS `phone_marketplace_posts` (
 
 -- MUSIC
 CREATE TABLE IF NOT EXISTS `phone_music_playlists` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `phone_number` VARCHAR(15) NOT NULL,
 
     `name` VARCHAR(50) NOT NULL,
@@ -632,7 +674,7 @@ CREATE TABLE IF NOT EXISTS `phone_music_playlists` (
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `phone_music_saved_playlists` (
-    `playlist_id` VARCHAR(50) NOT NULL,
+    `playlist_id` INT UNSIGNED NOT NULL,
     `phone_number` VARCHAR(15) NOT NULL,
 
     PRIMARY KEY (`playlist_id`, `phone_number`),
@@ -642,7 +684,7 @@ CREATE TABLE IF NOT EXISTS `phone_music_saved_playlists` (
 
 CREATE TABLE IF NOT EXISTS `phone_music_songs` (
     `song_id` VARCHAR(100) NOT NULL,
-    `playlist_id` VARCHAR(50) NOT NULL,
+    `playlist_id` INT UNSIGNED NOT NULL,
 
     PRIMARY KEY (`song_id`, `playlist_id`),
     FOREIGN KEY (`playlist_id`) REFERENCES `phone_music_playlists`(`id`) ON DELETE CASCADE
@@ -657,7 +699,7 @@ CREATE TABLE IF NOT EXISTS `phone_mail_accounts` (
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `phone_mail_messages` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
 
     `recipient` VARCHAR(100) NOT NULL,
     `sender` VARCHAR(100) NOT NULL,
@@ -674,8 +716,11 @@ CREATE TABLE IF NOT EXISTS `phone_mail_messages` (
     PRIMARY KEY (`id`)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+CREATE INDEX IF NOT EXISTS idx_recipient ON phone_mail_messages (`recipient`);
+CREATE INDEX IF NOT EXISTS idx_sender ON phone_mail_messages (`sender`);
+
 CREATE TABLE IF NOT EXISTS `phone_mail_deleted` (
-    `message_id` VARCHAR(10) NOT NULL,
+    `message_id` INT UNSIGNED NOT NULL,
     `address` VARCHAR(100) NOT NULL,
 
     PRIMARY KEY (`message_id`, `address`),
@@ -685,7 +730,7 @@ CREATE TABLE IF NOT EXISTS `phone_mail_deleted` (
 
 -- COMPANIES APP
 CREATE TABLE IF NOT EXISTS `phone_services_channels` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `phone_number` VARCHAR(15) NOT NULL,
     `company` VARCHAR(50) NOT NULL,
 
@@ -696,11 +741,11 @@ CREATE TABLE IF NOT EXISTS `phone_services_channels` (
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `phone_services_messages` (
-    `id` VARCHAR(10) NOT NULL,
-    `channel_id` VARCHAR(50) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `channel_id` INT UNSIGNED NOT NULL,
 
     `sender` VARCHAR(15) NOT NULL,
-    `message` VARCHAR(1000) NOT NULL,
+    `message` VARCHAR(4000) NOT NULL,
 
     `x_pos` INT(11) DEFAULT NULL,
     `y_pos` INT(11) DEFAULT NULL,
@@ -713,7 +758,7 @@ CREATE TABLE IF NOT EXISTS `phone_services_messages` (
 
 -- MAPS
 CREATE TABLE IF NOT EXISTS `phone_maps_locations` (
-    `id` VARCHAR(10) NOT NULL,
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
     `phone_number` VARCHAR(15) NOT NULL,
 
     `name` VARCHAR(50) NOT NULL,
@@ -729,10 +774,17 @@ CREATE TABLE IF NOT EXISTS `phone_maps_locations` (
 CREATE TABLE IF NOT EXISTS `phone_crypto` (
     `id` VARCHAR(100) NOT NULL, -- player identifier
     `coin` VARCHAR(15) NOT NULL, -- coin, for example "bitcoin"
-    `amount` DOUBLE NOT NULL DEFAULT 0, -- amount of coins
+    `amount` DOUBLE UNSIGNED NOT NULL DEFAULT 0, -- amount of coins
     `invested` INT(11) NOT NULL DEFAULT 0, -- amount of $$$ invested
 
     PRIMARY KEY (`id`, `coin`)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `phone_crypto_coins` (
+    `coin` VARCHAR(15) NOT NULL,
+    `coin_value` DOUBLE UNSIGNED NOT NULL DEFAULT 0,
+
+    PRIMARY KEY (`coin`)
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- ACCOUNT SWITCHER
@@ -746,10 +798,12 @@ CREATE TABLE IF NOT EXISTS `phone_logged_in_accounts` (
     FOREIGN KEY (`phone_number`) REFERENCES `phone_phones`(`phone_number`) ON DELETE CASCADE ON UPDATE CASCADE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
+CREATE INDEX IF NOT EXISTS idx_logged_in_app_username ON phone_logged_in_accounts (`app`, `username`, `active`);
+
 -- TIKTOK
 CREATE TABLE IF NOT EXISTS `phone_tiktok_accounts` (
     `name` VARCHAR(30) NOT NULL,
-    `bio` VARCHAR(100) DEFAULT NULL,
+    `bio` VARCHAR(150) DEFAULT NULL,
     `avatar` VARCHAR(500) DEFAULT NULL,
 
     `username` VARCHAR(20) NOT NULL,
@@ -882,7 +936,7 @@ CREATE TABLE IF NOT EXISTS `phone_tiktok_messages` (
     `channel_id` VARCHAR(10) NOT NULL,
     `sender` VARCHAR(20) NOT NULL,
 
-    `content` VARCHAR(500) NOT NULL,
+    `content` VARCHAR(4000) NOT NULL,
 
     `timestamp` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -954,7 +1008,7 @@ BEGIN
     UPDATE phone_instagram_accounts
     SET post_count = post_count + 1
     WHERE username = NEW.username;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_instagram_decrement_post_count
 AFTER DELETE ON phone_instagram_posts
@@ -963,7 +1017,7 @@ BEGIN
     UPDATE phone_instagram_accounts
     SET post_count = post_count - 1
     WHERE username = OLD.username;
-END;
+END //
 
 -- Trigger for story counts
 CREATE TRIGGER IF NOT EXISTS phone_instagram_increment_story_count
@@ -973,7 +1027,7 @@ BEGIN
     UPDATE phone_instagram_accounts
     SET story_count = story_count + 1
     WHERE username = NEW.username;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_instagram_decrement_story_count
 AFTER DELETE ON phone_instagram_stories
@@ -982,7 +1036,7 @@ BEGIN
     UPDATE phone_instagram_accounts
     SET story_count = story_count - 1
     WHERE username = OLD.username;
-END;
+END //
 
 -- Trigger for comment counts
 CREATE TRIGGER IF NOT EXISTS phone_instagram_increment_comment_count
@@ -992,7 +1046,7 @@ BEGIN
     UPDATE phone_instagram_posts
     SET comment_count = comment_count + 1
     WHERE id = NEW.post_id;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_instagram_decrement_comment_count
 AFTER DELETE ON phone_instagram_comments
@@ -1001,7 +1055,7 @@ BEGIN
     UPDATE phone_instagram_posts
     SET comment_count = comment_count - 1
     WHERE id = OLD.post_id;
-END;
+END //
 
 -- Trigger for like counts
 CREATE TRIGGER IF NOT EXISTS phone_instagram_increment_like_count
@@ -1017,7 +1071,7 @@ BEGIN
         SET like_count = like_count + 1
         WHERE id = NEW.id;
     END IF;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_instagram_decrement_like_count
 AFTER DELETE ON phone_instagram_likes
@@ -1032,7 +1086,7 @@ BEGIN
         SET like_count = like_count - 1
         WHERE id = OLD.id;
     END IF;
-END;
+END //
 
 -- Triggers for follower counts
 CREATE TRIGGER IF NOT EXISTS phone_instagram_update_counts_after_follow
@@ -1046,7 +1100,7 @@ BEGIN
     UPDATE phone_instagram_accounts
     SET following_count = following_count + 1
     WHERE username = NEW.follower;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_instagram_update_counts_after_unfollow
 AFTER DELETE ON phone_instagram_follows
@@ -1059,7 +1113,7 @@ BEGIN
     UPDATE phone_instagram_accounts
     SET following_count = following_count - 1
     WHERE username = OLD.follower;
-END;
+END //
 
 -- Triggers for phone_twitter_follows
 CREATE TRIGGER IF NOT EXISTS phone_twitter_update_counts_after_follow
@@ -1075,7 +1129,7 @@ BEGIN
     UPDATE phone_twitter_accounts
     SET following_count = following_count + 1
     WHERE username = NEW.follower;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_twitter_update_counts_after_unfollow
 AFTER DELETE ON phone_twitter_follows
@@ -1090,7 +1144,7 @@ BEGIN
     UPDATE phone_twitter_accounts
     SET following_count = following_count - 1
     WHERE username = OLD.follower;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_twitter_update_like_count_after_like
 AFTER INSERT ON phone_twitter_likes
@@ -1099,7 +1153,7 @@ BEGIN
     UPDATE phone_twitter_tweets
     SET like_count = like_count + 1
     WHERE id = NEW.tweet_id;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_twitter_update_like_count_after_unlike
 AFTER DELETE ON phone_twitter_likes
@@ -1108,7 +1162,7 @@ BEGIN
     UPDATE phone_twitter_tweets
     SET like_count = like_count - 1
     WHERE id = OLD.tweet_id;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_twitter_update_retweet_count_after_retweet
 AFTER INSERT ON phone_twitter_retweets
@@ -1117,7 +1171,7 @@ BEGIN
     UPDATE phone_twitter_tweets
     SET retweet_count = retweet_count + 1
     WHERE id = NEW.tweet_id;
-END;
+END //
 
 CREATE TRIGGER IF NOT EXISTS phone_twitter_update_retweet_count_after_unretweet
 AFTER DELETE ON phone_twitter_retweets
@@ -1126,7 +1180,7 @@ BEGIN
     UPDATE phone_twitter_tweets
     SET retweet_count = retweet_count - 1
     WHERE id = OLD.tweet_id;
-END;
+END //
 
 -- Triggers for phone_tiktok_follows
 -- Increment phone_tiktok_accounts.follower_count and phone_tiktok_accounts.following_count after inserting a new row into phone_tiktok_follows
@@ -1143,7 +1197,7 @@ BEGIN
     UPDATE phone_tiktok_accounts
     SET following_count = following_count + 1
     WHERE username = NEW.follower;
-END;
+END //
 
 -- Decrement phone_tiktok_accounts.follower_count and phone_tiktok_accounts.following_count after deleting a row from phone_tiktok_follows
 CREATE TRIGGER IF NOT EXISTS phone_tiktok_update_counts_after_unfollow
@@ -1159,7 +1213,7 @@ BEGIN
     UPDATE phone_tiktok_accounts
     SET following_count = following_count - 1
     WHERE username = OLD.follower;
-END;
+END //
 
 -- Trigger for phone_tiktok_videos
 -- Trigger to increment phone_tiktok_accounts.video_count after inserting a new row into phone_tiktok_videos
@@ -1170,7 +1224,7 @@ BEGIN
     UPDATE phone_tiktok_accounts
     SET video_count = video_count + 1
     WHERE username = NEW.username;
-END;
+END //
 
 -- Trigger for phone_tiktok_likes
 -- Trigger to increment phone_tiktok_videos.likes after inserting a new row into phone_tiktok_likes
@@ -1181,7 +1235,7 @@ BEGIN
     UPDATE phone_tiktok_videos
     SET likes = likes + 1
     WHERE id = NEW.video_id;
-END;
+END //
 
 -- Trigger to decrement phone_tiktok_videos.likes after deleting a row from phone_tiktok_likes
 CREATE TRIGGER IF NOT EXISTS phone_tiktok_decrement_video_likes
@@ -1191,7 +1245,7 @@ BEGIN
     UPDATE phone_tiktok_videos
     SET likes = likes - 1
     WHERE id = OLD.video_id;
-END;
+END //
 
 -- Trigger to increment phone_tiktok_accounts.like_count for the user after a new like is inserted into phone_tiktok_likes
 CREATE TRIGGER IF NOT EXISTS phone_tiktok_increment_account_likes
@@ -1202,7 +1256,7 @@ BEGIN
     JOIN phone_tiktok_videos ON phone_tiktok_videos.username = phone_tiktok_accounts.username
     SET phone_tiktok_accounts.like_count = phone_tiktok_accounts.like_count + 1
     WHERE phone_tiktok_videos.id = NEW.video_id;
-END;
+END //
 
 -- Trigger to decrement phone_tiktok_accounts.like_count for the user after a like is removed from phone_tiktok_likes
 CREATE TRIGGER IF NOT EXISTS phone_tiktok_decrement_account_likes
@@ -1213,7 +1267,7 @@ BEGIN
     JOIN phone_tiktok_videos ON phone_tiktok_videos.username = phone_tiktok_accounts.username
     SET phone_tiktok_accounts.like_count = phone_tiktok_accounts.like_count - 1
     WHERE phone_tiktok_videos.id = OLD.video_id;
-END;
+END //
 
 -- Triggers for phone_tiktok_views
 -- Trigger to increment phone_tiktok_videos.views when a new view is inserted into phone_tiktok_views
@@ -1224,7 +1278,7 @@ BEGIN
     UPDATE phone_tiktok_videos
     SET views = views + 1
     WHERE id = NEW.video_id;
-END;
+END //
 
 -- Triggers for phone_tiktok_saves
 -- Increment saves after inserting a new row into phone_tiktok_saves
@@ -1235,7 +1289,7 @@ BEGIN
     UPDATE phone_tiktok_videos
     SET saves = saves + 1
     WHERE id = NEW.video_id;
-END;
+END //
 
 -- Decrement saves after deleting a row from phone_tiktok_saves
 CREATE TRIGGER IF NOT EXISTS phone_tiktok_decrement_video_saves
@@ -1245,7 +1299,7 @@ BEGIN
     UPDATE phone_tiktok_videos
     SET saves = saves - 1
     WHERE id = OLD.video_id;
-END;
+END //
 
 -- Triggers for phone_tiktok_comments
 -- Increment phone_tiktok_videos.comments after inserting a new row into phone_tiktok_comments
@@ -1256,7 +1310,7 @@ BEGIN
     UPDATE phone_tiktok_videos
     SET comments = comments + 1
     WHERE id = NEW.video_id;
-END;
+END //
 
 -- Decrement phone_tiktok_videos.comments after deleting a row from phone_tiktok_comments
 CREATE TRIGGER IF NOT EXISTS phone_tiktok_decrement_video_comments
@@ -1274,7 +1328,7 @@ BEGIN
     UPDATE phone_tiktok_videos
     SET comments = comments - (1 + v_replies_count)
     WHERE id = OLD.video_id;
-END;
+END //
 
 -- Triggers for phone_tiktok_comments_likes
 -- Increment phone_tiktok_comments.likes after inserting a new row into phone_tiktok_comments_likes
@@ -1285,7 +1339,7 @@ BEGIN
     UPDATE phone_tiktok_comments
     SET likes = likes + 1
     WHERE id = NEW.comment_id;
-END;
+END //
 
 -- Decrement phone_tiktok_comments.likes after deleting a row from phone_tiktok_comments_likes
 CREATE TRIGGER IF NOT EXISTS phone_tiktok_decrement_comment_likes
@@ -1295,7 +1349,7 @@ BEGIN
     UPDATE phone_tiktok_comments
     SET likes = likes - 1
     WHERE id = OLD.comment_id;
-END;
+END //
 
 -- Triggers for phone_tiktok_messages
 -- Trigger to update phone_tiktok_channels.last_message after a new message is inserted into phone_tiktok_messages
@@ -1316,7 +1370,6 @@ BEGIN
     UPDATE phone_tiktok_channels
     SET last_message = modified_content
     WHERE id = NEW.channel_id;
-END;
+END //
 
-//
 DELIMITER ;

@@ -1,50 +1,64 @@
-lib = exports.loaf_lib:GetLib()
+IS_BETA_VERSION = GetResourceMetadata(GetCurrentResourceName(), "beta", 0) == "yes"
 
-local function isResourceStartedOrStarting(resource)
+local phoneVersion = (GetResourceMetadata(GetCurrentResourceName(), "version", 0) or "") .. (IS_BETA_VERSION and "-b" or "")
+
+local function IsResourceStartedOrStarting(resource)
     local state = GetResourceState(resource)
     return state == "started" or state == "starting"
 end
 
 local infoLevels = {
     success = "^2[SUCCESS]",
-	info = "^5[INFO]",
-	warning = "^3[WARNING]",
-	error = "^1[ERROR]"
+    info = "^5[INFO]",
+    warning = "^3[WARNING]",
+    error = "^1[ERROR]"
 }
 
 ---@param level "success" | "info" | "warning" | "error"
 ---@param text string
 function infoprint(level, text, ...)
-	local prefix = infoLevels[level]
+    local prefix = infoLevels[level]
 
-	if not prefix then
-		prefix = "^5[INFO]^7:"
-	end
+    if not prefix then
+        prefix = "^5[INFO]^7:"
+    end
 
-	print("^6[LB Phone] " .. prefix .. "^7: " .. text, ...)
+    print("^6[LB Phone " .. phoneVersion .. "] " .. prefix .. "^7: " .. text, ...)
+end
+
+---@param source number
+---@return string
+function DebugPlayerName(source)
+    return (GetPlayerName(source) or "") .. " (" .. source .. ")"
 end
 
 function debugprint(...)
-    if Config.Debug then
-        local data = {...}
-        local str = ""
+    if not Config.Debug then
+        return
+    end
 
-        for i = 1, #data do
-            if type(data[i]) == "table" then
-                str = str .. json.encode(data[i])
-            elseif type(data[i]) ~= "string" then
-                str = str .. tostring(data[i])
-            else
-                str = str .. data[i]
-            end
+    local data = {...}
+    local str = ""
 
-            if i ~= #data then
-                str = str .. " "
-            end
+    for i = 1, #data do
+        if type(data[i]) == "table" then
+            str = str .. json.encode(data[i], { indent = true })
+        elseif type(data[i]) ~= "string" then
+            str = str .. tostring(data[i])
+        else
+            str = str .. data[i]
         end
 
-        print("^6[LB Phone] ^3[Debug]^7: " .. str)
+        if i ~= #data then
+            str = str .. " "
+        end
     end
+
+    print("^6[LB Phone " .. phoneVersion .. "] ^3[Debug] ^5[" .. GetGameTimer() .. "]^7: " .. str)
+end
+
+if Config.Camera?.Enabled and Config.Camera.Walkable == nil then
+    Config.Camera.Walkable = true
 end
 
 if Config.HouseScript == "auto" then
@@ -55,11 +69,13 @@ if Config.HouseScript == "auto" then
     local houseScripts = {
         "loaf_housing",
         "qb-houses",
-        "qs-housing"
+        "qs-housing",
+        "vms_housing",
+        "rtx_housing"
     }
 
     for i = 1, #houseScripts do
-        if isResourceStartedOrStarting(houseScripts[i]) then
+        if IsResourceStartedOrStarting(houseScripts[i]) then
             Config.HouseScript = houseScripts[i]
             debugprint("Detected house script: " .. houseScripts[i])
             break
@@ -85,7 +101,7 @@ if Config.Item.Unique and Config.Item.Inventory == "auto" then
     }
 
     for i = 1, #inventoryScripts do
-        if isResourceStartedOrStarting(inventoryScripts[i]) then
+        if IsResourceStartedOrStarting(inventoryScripts[i]) then
             Config.Item.Inventory = inventoryScripts[i]
             debugprint("Detected inventory script: " .. inventoryScripts[i])
             break
@@ -100,11 +116,13 @@ end
 if Config.Framework == "auto" then
     debugprint("Detecting framework")
 
-    if isResourceStartedOrStarting("es_extended") then
+    if IsResourceStartedOrStarting("es_extended") then
         Config.Framework = "esx"
-    elseif isResourceStartedOrStarting("zro-core") then
+    elseif IsResourceStartedOrStarting("qbx_core") then
+        Config.Framework = "qbox"
+    elseif IsResourceStartedOrStarting("zro-core") then -- zro: our QBCore fork
         Config.Framework = "qb"
-    elseif isResourceStartedOrStarting("ox_core") then
+    elseif IsResourceStartedOrStarting("ox_core") then
         Config.Framework = "ox"
     else
         Config.Framework = "standalone"
@@ -127,7 +145,7 @@ if Config.Voice.System == "auto" then
         local resource = voiceScripts[i][1]
         local system = voiceScripts[i][2]
 
-        if isResourceStartedOrStarting(resource) then
+        if IsResourceStartedOrStarting(resource) then
             Config.Voice.System = system
             debugprint("Detected voice script: " .. resource)
             break
@@ -147,13 +165,18 @@ function table.deep_clone(og)
         if type(v) == "table" then
             v = table.deep_clone(v)
         end
+
         copy[k] = v
     end
 
     return copy
 end
 
-function contains(t, v)
+---@param t any[]
+---@param v any
+---@return boolean
+---@return number? index
+function table.contains(t, v)
     for i = 1, #t do
         if t[i] == v then
             return true, i
@@ -163,42 +186,60 @@ function contains(t, v)
     return false
 end
 
-function table.compare(t1, t2)
-    if type(t1) ~= "table" or type(t2) ~= "table" then
-        return false
+---@param value number
+---@param min number
+---@param max number
+---@return number
+function math.clamp(value, min, max)
+    if value < min then
+        return min
+    elseif value > max then
+        return max
     end
 
-    for k, v in pairs(t1) do
-        if type(v) == "table" then
-            if not table.compare(v, t2[k]) then
-                return false
-            end
-        elseif t2[k] ~= v then
-            return false
-        end
+    return value
+end
+
+---@param value number
+---@param decimals number
+function math.round(value, decimals)
+    if not value or type(value) ~= "number" then
+        return 0
     end
 
-    return true
+    if not decimals or type(decimals) ~= "number" then
+        return math.floor(value + 0.5)
+    end
+
+    local mult = 10 ^ (decimals or 0)
+
+    return math.floor(value * mult + 0.5) / mult
+end
+
+---@param value any
+---@return boolean
+function IsValidAmount(value)
+    return type(value) == "number" and value > 0 and value < math.huge
 end
 
 local function GenerateLocales(localesFile)
     local tempLocals = {}
 
-    local function formatLocales(localeTable, prefix)
+    local function FormatLocales(localeTable, prefix)
         for k, v in pairs(localeTable) do
             if type(v) == "table" then
-                formatLocales(v, prefix .. k .. ".")
+                FormatLocales(v, prefix .. k .. ".")
             else
                 tempLocals[prefix .. k] = v
             end
         end
     end
 
-    formatLocales(localesFile, "")
+    FormatLocales(localesFile, "")
     return tempLocals
 end
 
-local function loadLocales(locale)
+local function LoadLocales(locale)
     if not locale then
         return {}
     end
@@ -218,10 +259,10 @@ local function loadLocales(locale)
     return GenerateLocales(decoded)
 end
 
-local locales = loadLocales(Config.DefaultLocale or "en")
+local locales = LoadLocales(Config.DefaultLocale or "en")
 local defaultLocales
 if Config.DefaultLocale ~= "en" then
-    defaultLocales = loadLocales("en")
+    defaultLocales = LoadLocales("en")
 else
     defaultLocales = {}
 end
@@ -232,24 +273,14 @@ function L(path, args)
     local translation = locales[path] or defaultLocales[path] or path
 
     if args then
-        for k, v in pairs(args) do
-            local safe_v = tostring(v):gsub("%%", "%%%%")  -- Escape % characters
-            translation = translation:gsub("{" .. k .. "}", safe_v)
+        for key, value in pairs(args) do
+            local safeValue = tostring(value):gsub("%%", "%%%%")  -- Escape % characters
+
+            translation = translation:gsub("{" .. key .. "}", safeValue)
         end
     end
 
     return translation
-end
-
-if not IsDuplicityVersion() then
-    local lastInteraction = 0
-    function CanInteract()
-        if lastInteraction + 500 > GetGameTimer() then
-            return false
-        end
-        lastInteraction = GetGameTimer()
-        return true
-    end
 end
 
 function SeperateNumber(number)
@@ -258,6 +289,8 @@ function SeperateNumber(number)
     return res
 end
 
+---@param number string
+---@return string formattedNumber
 function FormatNumber(number)
     if not number or type(number) ~= "string" then
         return ""
@@ -317,34 +350,145 @@ function ConvertJSTimestamp(timestamp)
     return os.time(date) * 1000
 end
 
-if IsDuplicityVersion() then
-    ---@param event string
-    ---@param callback fun(source: number, phoneNumber: string, ...) : any
-    ---@param defaultReturn any
-    function BaseCallback(event, callback, defaultReturn)
-        event = "phone:" .. event
+---@return table config
+exports("GetConfig", function()
+    return Config
+end)
 
-        lib.RegisterCallback(event, function(source, cb, ...)
-            local phoneNumber = GetEquippedPhoneNumber(source)
+---@param bagName string
+---@return number? source
+---@return number? ped
+---@return number? playerIndex
+function GetPlayerDataFromStateBag(bagName)
+    local source = tonumber(bagName:match("player:(%d+)"))
+    local playerId = PlayerId()
 
-            if not phoneNumber then
-                return cb(defaultReturn)
-            end
-
-            if not Config.Debug then
-                local result = callback(source, phoneNumber, ...)
-
-                return cb(result)
-            end
-
-            local startTime = os.nanotime()
-            local result = callback(source, phoneNumber, ...)
-            local finishTime = os.nanotime()
-            local ms = (finishTime - startTime) / 1e6
-
-            debugprint(("Callback ^5%s^7 took %.4fms"):format(event, ms))
-
-            return cb(result)
-        end)
+    if not source then
+        return
     end
+
+    if source == GetPlayerServerId(playerId) then
+        return source, PlayerPedId(), playerId
+    end
+
+    local playerPed = PlayerPedId()
+    local player = GetPlayerFromServerId(source)
+    local ped = GetPlayerPed(player)
+    local timeout = GetGameTimer() + 1000
+
+    while player == playerId or ped == playerPed or ped == 0 do
+        Wait(0)
+
+        player = GetPlayerFromServerId(source)
+        ped = GetPlayerPed(player)
+
+        if GetGameTimer() > timeout then
+            debugprint("Timed out waiting for ped to be valid")
+            return
+        end
+    end
+
+    return source, ped, player
+end
+
+---@param text unknown
+---@param maxLength integer
+---@param minLength? integer
+---@return boolean
+function IsTextWithinLimit(text, maxLength, minLength)
+    if type(text) ~= "string" then
+        return false
+    end
+
+    local length = utf8.len(text)
+
+    return length ~= nil and length >= (minLength or 0) and length <= maxLength
+end
+
+---@param password unknown
+---@return boolean
+function IsPasswordValid(password)
+    return type(password) == "string" and #password >= 3
+end
+
+---@param urls unknown
+---@param maxCount integer
+---@param minCount? integer
+---@return boolean
+function IsUrlListValid(urls, maxCount, minCount)
+    if type(urls) ~= "table" then
+        return false
+    end
+
+    local tableType = table.type(urls)
+    local count = #urls
+
+    if (tableType ~= "array" and tableType ~= "empty") or count < (minCount or 0) or count > maxCount then
+        return false
+    end
+
+    for i = 1, count do
+        if not IsTextWithinLimit(urls[i], 500, 1) then
+            return false
+        end
+    end
+
+    return true
+end
+
+---@param text string
+---@param length integer
+---@return string
+function LimitStringLength(text, length)
+    if (utf8.len(text) or 0) <= length then
+        return text
+    end
+
+    return text:sub(1, utf8.offset(text, length - 2) - 1) .. "..."
+end
+
+---@class ServiceCompanyCoords
+---@field x number
+---@field y number
+
+---@class ServiceCompanyLocation
+---@field name string
+---@field coords ServiceCompanyCoords
+
+---@class ServiceCompany
+---@field job string
+---@field name string
+---@field icon? string
+---@field customIcon? string
+---@field canCall? boolean
+---@field canMessage? boolean
+---@field bossRanks? string[]
+---@field location? ServiceCompanyLocation
+---@field quickReplies? table<string, string>
+---@field onCustomIconClick? fun()
+---@field open? boolean
+---@field resource? string
+
+---@param job string
+---@return ServiceCompany?
+function GetServiceCompany(job)
+    local services = Config.Companies.Services
+
+    for i = 1, #services do
+        local company = services[i]
+
+        if company.job == job then
+            return company
+        end
+    end
+end
+
+---@param company string
+---@return string? label
+function GetCompanyLabel(company)
+    if not Config.Companies.Enabled then
+        return
+    end
+
+    return GetServiceCompany(company)?.name or Config.Companies.Contacts[company]?.name
 end

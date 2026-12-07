@@ -22,6 +22,7 @@
     },
     "sound": {
         "volume": 0.5,
+        "callVolume": 0.5,
         "ringtone": "default",
         "texttone": "default",
         "silent": false
@@ -44,6 +45,6 @@
     },
     "apps": [
         ["Phone", "Messages", "Camera", "Photos"],
-        ["Settings", "AppStore", "Clock", "Mail", "Weather", "Wallet", "Garage", "Home", "Maps", "Notes", "Calculator", "VoiceMemo", "Music", "Services"]
+        ["Settings", "AppStore", "Clock", "Mail", "Weather", "Browser", "Wallet", "Garage", "Home", "Maps", "Notes", "Calculator", "VoiceMemo", "Music", "Services"]
     ]
 }

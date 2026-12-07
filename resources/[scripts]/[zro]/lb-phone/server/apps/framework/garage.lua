@@ -1,3 +1,7 @@
+---@alias VehicleStatistics { engine?: number, body?: number, fuel?: number }
+---@alias ImpoundReason { reason?: string, retrievable?: number, price?: number, impounder?: string }
+---@alias VehicleData { plate: string, type: string, location: string, model: number, impounded: boolean, statistics: VehicleStatistics, impoundReason?: ImpoundReason }
+
 ---Check if a vehicle is out
 ---@param plate string
 ---@param vehicles any
@@ -18,43 +22,49 @@ local function IsVehicleOut(plate, vehicles)
     return false
 end
 
-lib.RegisterCallback("phone:garage:findCar", function(source, cb, plate)
-    local phoneNumber = GetEquippedPhoneNumber(source)
+---@param plate string
+BaseCallback("garage:findCar", function(source, phoneNumber, plate)
+    if type(plate) ~= "string" or not DoesPlayerOwnVehicle(source, plate) then
+        return false
+    end
 
     local out, vehicle = IsVehicleOut(plate)
+
     if out and vehicle then
-        return cb(GetEntityCoords(vehicle))
+        return GetEntityCoords(vehicle)
     end
 
-    if phoneNumber then
-        SendNotification(phoneNumber, {
-            source = source,
-            app = "Garage",
-            title = L("BACKEND.GARAGE.VALET"),
-            content = L("BACKEND.GARAGE.COULDNT_FIND"),
-        })
-    end
+    SendNotification(phoneNumber, {
+        source = source,
+        app = "Garage",
+        title = L("BACKEND.GARAGE.VALET"),
+        content = L("BACKEND.GARAGE.COULDNT_FIND"),
+    })
 
-    cb(false)
+    return false
 end)
 
-lib.RegisterCallback("phone:garage:getVehicles", function(source, cb)
+BaseCallback("garage:getVehicles", function(source, phoneNumber)
     local vehicles = GetPlayerVehicles(source)
-
     local allVehicles = #vehicles > 0 and GetAllVehicles() or {}
+
     for i = 1, #vehicles do
         if IsVehicleOut(vehicles[i].plate, allVehicles) then
             vehicles[i].location = "out"
         end
     end
 
-    cb(vehicles)
+    return vehicles
 end)
 
-lib.RegisterCallback("phone:garage:valetVehicle", function(source, cb, plate, coords, heading)
-    local phoneNumber = GetEquippedPhoneNumber(source)
-    if not phoneNumber then
-        return cb()
+---@param plate string
+---@param coords vector3
+---@param heading number
+BaseCallback("garage:valetVehicle", function(source, phoneNumber, plate, coords, heading)
+    if not Config.Valet.Enabled then
+        infoprint("warning", "Player " .. source .. " attempted to use valet, but it is disabled in the config.")
+
+        return
     end
 
     if IsVehicleOut(plate) then
@@ -63,7 +73,8 @@ lib.RegisterCallback("phone:garage:valetVehicle", function(source, cb, plate, co
             title = L("BACKEND.GARAGE.VALET"),
             content = L("BACKEND.GARAGE.ALREADY_OUT"),
         })
-        return cb()
+
+        return
     end
 
     if Config.Valet.Price and GetBalance(source) < Config.Valet.Price then
@@ -72,12 +83,15 @@ lib.RegisterCallback("phone:garage:valetVehicle", function(source, cb, plate, co
             title = L("BACKEND.GARAGE.VALET"),
             content = L("BACKEND.GARAGE.NO_MONEY"),
         })
-        return cb()
+
+        return
     end
 
     local vehicleData = GetVehicle(source, plate)
+
     if not vehicleData then
-        return cb()
+        debugprint("valetVehicle: No vehicle data found for plate", plate)
+        return
     end
 
     if Config.Valet.Price and not RemoveMoney(source, Config.Valet.Price) then
@@ -86,7 +100,8 @@ lib.RegisterCallback("phone:garage:valetVehicle", function(source, cb, plate, co
             title = L("BACKEND.GARAGE.VALET"),
             content = L("BACKEND.GARAGE.NO_MONEY"),
         })
-        return cb()
+
+        return
     end
 
     SendNotification(phoneNumber, {
@@ -95,29 +110,42 @@ lib.RegisterCallback("phone:garage:valetVehicle", function(source, cb, plate, co
         content = L("BACKEND.GARAGE.ON_WAY"),
     })
 
-    if Config.ServerSideSpawn then
-        local vehicle = CreateServerVehicle(vehicleData.model, coords, heading)
-        if not vehicle then
-            AddMoney(source, Config.Valet.Price)
-            debugprint("Failed to create vehicle")
-            return cb()
-        end
+    if not Config.ServerSideSpawn then
+        GiveVehicleKey(source, plate)
 
-        vehicleData.vehNetId = NetworkGetNetworkIdFromEntity(vehicle)
-
-        if Config.Valet.Drive then
-            ---@diagnostic disable-next-line: param-type-mismatch
-            local ped = CreateServerPed(Config.Valet.Model, coords + vector3(0.0, 1.0, 1.0), heading)
-            if not ped then
-                AddMoney(source, Config.Valet.Price)
-                DeleteEntity(vehicle)
-                debugprint("Failed to create ped")
-                return cb()
-            end
-
-            vehicleData.pedNetId = NetworkGetNetworkIdFromEntity(ped)
-        end
+        return vehicleData
     end
 
-    cb(vehicleData)
-end)
+    local vehicle = CreateServerVehicle(vehicleData.model, coords, heading)
+
+    if not vehicle then
+        AddMoney(source, Config.Valet.Price)
+        debugprint("Failed to create vehicle")
+
+        return
+    end
+
+    vehicleData.vehNetId = NetworkGetNetworkIdFromEntity(vehicle)
+
+    if Config.Valet.Drive then
+        ---@diagnostic disable-next-line: param-type-mismatch
+        local ped = CreateServerPed(Config.Valet.Model, coords + vector3(0.0, 1.0, 1.0), heading)
+
+        if not ped then
+            AddMoney(source, Config.Valet.Price)
+            DeleteEntity(vehicle)
+            debugprint("Failed to create ped")
+            return
+        end
+
+        vehicleData.pedNetId = NetworkGetNetworkIdFromEntity(ped)
+    end
+
+    Entity(vehicle).state.plate = plate
+
+    GiveVehicleKey(source, plate, vehicle)
+
+    return vehicleData
+end, nil, {
+    preventSpam = true
+})

@@ -1,0 +1,1 @@
+.loading-label{place-items:center;display:inline-grid}.loading-label>*{grid-area:1/1}.loading-label>svg{width:1.15em;height:1.15em}.loading-label[data-loading=true]{cursor:progress}.loading-label[data-loading=true] .loading-label-text{visibility:hidden}

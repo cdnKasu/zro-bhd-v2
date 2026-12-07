@@ -1,23 +1,80 @@
+---@class CompanyData
+---@field job string
+---@field jobLabel string
+---@field isBoss boolean
+---@field duty? boolean
+---@field balance? number
+---@field employees? { id: any, name: string, gradeLabel: string, grade: number, canInteract: boolean }[]
+---@field grades? { label: string, grade: number }[]
+---@field recieveCalls? boolean
+
+---@class ExtendedCompanyData : CompanyData
+---@field receiveCalls boolean
+
 local callsDisabled = Config.Companies.DefaultCallsDisabled == true
 
 if Config.Companies.DefaultCallsDisabled then
     TriggerServerEvent("phone:phone:disableCompanyCalls", true)
 end
 
-local function getCompany(company)
-    for i = 1, #Config.Companies.Services do
-        local jobData = Config.Companies.Services[i]
+---@return ServiceCompany[]
+function FormatServicesForUI()
+    local services = table.deep_clone(Config.Companies.Services)
 
-        if jobData.job == company then
-            return jobData
-        end
+    for i = 1, #services do
+        services[i].onCustomIconClick = nil
     end
+
+    return services
 end
 
-local function formatRecentMessages(messages)
+local function SendCompaniesToUI()
+    local companies = table.clone(Config.Companies)
+
+    companies.Services = FormatServicesForUI()
+
+    SendNUIAction("updateConfigValue", { config = { Companies = companies }, shallow = true })
+end
+
+---@param addedCompanies ServiceCompany[]
+TriggerCallback("services:getAddedCompanies", function(addedCompanies)
+    for i = 1, #addedCompanies do
+        local company = addedCompanies[i]
+
+        if not GetServiceCompany(company.job) then
+            Config.Companies.Services[#Config.Companies.Services + 1] = company
+        end
+    end
+
+    SendCompaniesToUI()
+end)
+
+---@param company ServiceCompany
+RegisterNetEvent("phone:services:companyAdded", function(company)
+    Config.Companies.Services[#Config.Companies.Services + 1] = company
+
+    SendCompaniesToUI()
+end)
+
+---@param job string
+RegisterNetEvent("phone:services:companyRemoved", function(job)
+    local services = Config.Companies.Services
+
+    for i = 1, #services do
+        if services[i].job == job then
+            table.remove(services, i)
+
+            break
+        end
+    end
+
+    SendCompaniesToUI()
+end)
+
+local function FormatRecentMessages(messages)
     for i = 1, #messages do
         local message = messages[i]
-        local jobData = getCompany(message.company)
+        local jobData = GetServiceCompany(message.company)
 
         message.number = message.phone_number
         message.lastMessage = message.last_message
@@ -48,69 +105,126 @@ local antiSpamActions = { "sendMessage", "depositMoney", "withdrawMoney", "hireE
 
 RegisterNUICallback("Services", function(data, cb)
     if not currentPhone then
-        return
+        return cb(false)
     end
 
     local action = data.action
+    debugprint("Services:" .. (action or ""))
 
-    if contains(antiSpamActions, action) then
+    if table.contains(antiSpamActions, action) then
         if not CanInteract() then
             return cb(false)
         end
     end
 
     if action == "getCompanies" then
-        lib.TriggerCallback("phone:services:getOnline", cb)
+        TriggerCallback("services:getOnline", cb)
     elseif action == "getCompany" then
-        GetCompanyData(function(data)
-            data.receiveCalls = not callsDisabled
-            cb(data)
+        local companyData = GetCompanyData(function(companyData)
+            ---@cast companyData ExtendedCompanyData
+            companyData.receiveCalls = not callsDisabled
+
+            cb(companyData)
         end)
-    elseif action == "depositMoney" and Config.Companies.Management.Deposit then
-        DepositMoney(data.amount, cb)
-    elseif action == "withdrawMoney" and Config.Companies.Management.Withdraw then
-        WithdrawMoney(data.amount, cb)
+
+        ---@cast companyData ExtendedCompanyData
+
+        if companyData ~= nil then
+            companyData.receiveCalls = not callsDisabled
+
+            cb(companyData)
+        end
+    elseif action == "depositMoney" then
+        if not Config.Companies.Management.Deposit then
+            return cb(false)
+        end
+
+        local newBalance = DepositMoney(data.amount, cb)
+
+        if newBalance ~= nil then
+            cb(newBalance)
+        end
+    elseif action == "withdrawMoney" then
+        if not Config.Companies.Management.Withdraw then
+            return cb(false)
+        end
+
+        local newBalance = WithdrawMoney(data.amount, cb)
+
+        if newBalance ~= nil then
+            cb(newBalance)
+        end
     elseif action == "hireEmployee" and Config.Companies.Management.Hire then
-        HireEmployee(data.source, cb)
+        local employeeData = HireEmployee(data.source, cb)
+
+        if employeeData ~= nil then
+            cb(employeeData)
+        end
     elseif action == "fireEmployee" and Config.Companies.Management.Fire then
-        FireEmployee(data.employee, cb)
+        local success = FireEmployee(data.employee, cb)
+
+        if success ~= nil then
+            cb(success)
+        end
     elseif action == "setGrade" and Config.Companies.Management.Promote then
-        SetGrade(data.employee, data.grade, cb)
+        local success = SetGrade(data.employee, data.grade, cb)
+
+        if success ~= nil then
+            cb(success)
+        end
     elseif action == "toggleDuty" and ToggleDuty and Config.Companies.Management.Duty then
-        ToggleDuty()
+        ToggleDuty(data.duty)
         cb(true)
     elseif action == "toggleCalls" then
         callsDisabled = not callsDisabled
         TriggerServerEvent("phone:phone:disableCompanyCalls", callsDisabled)
         cb(not callsDisabled)
     elseif action == "customIconClick" then
-        local jobData = getCompany(data.company)
-        if jobData?.onCustomIconClick then
+        local jobData = GetServiceCompany(data.company)
+
+        if not jobData then
+            return cb(false)
+        end
+
+        if jobData.onCustomIconClick then
             jobData.onCustomIconClick()
         end
+
+        TriggerEvent("lb-phone:services:customIconClick", jobData.job)
+
+        cb("ok")
     elseif action == "getEmployees" then
-        lib.TriggerCallback("phone:services:getEmployees", cb, data.company)
+        TriggerCallback("services:getEmployees", cb, data.company)
     end
 
     if action == "sendMessage" then
         -- company, number, content
-        lib.TriggerCallback("phone:services:sendMessage", cb, data.id, data.company, data.content)
+        TriggerCallback("services:sendMessage", cb, data.id, data.company, data.content)
     elseif action == "getRecentMessages" then
-        lib.TriggerCallback("phone:services:getRecentMessages", function(messages)
-            cb(formatRecentMessages(messages))
+        TriggerCallback("services:getRecentMessages", function(messages)
+            cb(FormatRecentMessages(messages))
         end, data.page)
     elseif action == "getChannelId" then
-        lib.TriggerCallback("phone:services:getChannelId", cb, data.company)
+        TriggerCallback("services:getChannelId", cb, data.company)
     elseif action == "getMessages" then
-        lib.TriggerCallback("phone:services:getMessages", function(messages)
+        TriggerCallback("services:getMessages", function(messages)
             cb(FormatMessages(messages))
         end, data.id, data.page)
     elseif action == "deleteChannel" then
-        lib.TriggerCallback("phone:services:deleteChannel", cb, data.id)
+        TriggerCallback("services:deleteChannel", cb, data.id)
     end
 
-    if Config.Framework == "qb" then
+    if action == "getJobs" then
+        return cb(GetMultiJobs and GetMultiJobs() or false)
+    elseif action == "setActiveJob" then
+        return cb(SetActiveJob and SetActiveJob(data.job) or false)
+    elseif action == "leaveJob" then
+        return cb(LeaveJob and LeaveJob(data.job) or false)
+    end
+
+    if Config.Framework == "qb" and GetResourceState("qb-menu") == "started" then
         local timer = GetGameTimer() + 1500
+
         while GetGameTimer() < timer do
             Wait(100)
             exports["qb-menu"]:closeMenu()
@@ -119,24 +233,30 @@ RegisterNUICallback("Services", function(data, cb)
 end)
 
 RegisterNetEvent("phone:services:updateOpen", function(job, open)
-    SendReactMessage("services:updateOpen", {
+    SendNUIAction("services:updateOpen", {
         job = job,
         open = open
     })
 end)
 
 RegisterNetEvent("phone:services:newMessage", function(data)
-    SendReactMessage("services:newMessage", data)
+    SendNUIAction("services:newMessage", data)
 end)
 
+---@param company string
+---@param message string
+---@param anonymous? boolean
 exports("SendCompanyMessage", function(company, message, anonymous)
     assert(type(company) == "string", "Expected string for company")
     assert(type(message) == "string", "Expected string for message")
 
     debugprint("SendCompanyMessage triggered")
-    return lib.TriggerCallbackSync("phone:services:sendMessage", nil, company, message, anonymous == true)
+    return AwaitCallback("services:sendMessage", nil, company, message, anonymous == true)
 end)
 
+---@param company string
+---@param coords? vector
+---@param anonymous? boolean
 exports("SendCompanyCoords", function(company, coords, anonymous)
     assert(type(company) == "string", "Expected string for company")
 
@@ -147,9 +267,25 @@ exports("SendCompanyCoords", function(company, coords, anonymous)
     assert(type(coords) == "vector3", "Coords is not defined")
 
     debugprint("SendCompanyCoords triggered")
-    return lib.TriggerCallbackSync("phone:services:sendMessage", nil, company, ("<!SENT-LOCATION-X=%.2fY=%.2f!>"):format(coords.x, coords.y), anonymous == true)
+    return AwaitCallback("services:sendMessage", nil, company, ("<!SENT-LOCATION-X=%.2fY=%.2f!>"):format(coords.x, coords.y), anonymous == true)
 end)
 
 RegisterNetEvent("phone:services:channelDeleted", function(channelId)
-    SendReactMessage("services:channelDeleted", channelId)
+    SendNUIAction("services:channelDeleted", channelId)
+end)
+
+---@return boolean
+exports("GetCompanyCallsStatus", function()
+    return not callsDisabled
+end)
+
+---@param enable? boolean
+---@return boolean
+exports("ToggleCompanyCalls", function(enable)
+    local shouldEnable = enable == nil and not callsDisabled or enable
+
+    callsDisabled = shouldEnable == false
+    TriggerServerEvent("phone:phone:disableCompanyCalls", callsDisabled)
+
+    return not callsDisabled
 end)

@@ -7,6 +7,9 @@
     "H": "h",
     "M": "m",
     "S": "s",
+    "SECONDS": "seconds",
+    "MINUTES": "minutes",
+    "HOURS": "hours",
 
     "APP_NAMES": {
         "Phone": "Phone",
@@ -21,7 +24,7 @@
         "Clock": "Clock",
         "Maps": "Maps",
         "YellowPages": "Pages",
-        "MarketPlace": "MarketPlace",
+        "MarketPlace": "Marketplace",
         "Wallet": "Wallet",
         "Home": "Home",
         "Garage": "Garage",
@@ -70,6 +73,12 @@
             "TIME_ZONE": "Time Zone",
             "LANGUAGE_REGION": "Language & Region",
             "LANGUAGE": "Language",
+            "LANGUAGE_RESTART_POPUP": {
+                "TITLE": "Change Language",
+                "TEXT": "Changing language will restart the phone. Do you want to continue?",
+                "CANCEL": "Cancel",
+                "CONFIRM": "Change"
+            },
             "TEMPERATURE": "Temperature",
             "CELCIUS": "Celsius",
             "FAHRENHEIT": "Fahrenheit",
@@ -81,13 +90,18 @@
             "RINGTONE": "Ringtone",
             "TEXT_TONE": "Text Tone",
             "RINGTONE_VOLUME": "Ringtone and alert volume",
+            "CALL_VOLUME": "Call volume",
             "DEFAULT": "Default",
             "PHONE_STORAGE": "Phone Storage",
             "STORAGE": "Storage",
+            "MICROPHONE": "Microphone",
+            "MICROPHONE_DESCRIPTION": "Choose which microphone to use for recordings",
             "USED": "Used",
             "OF": "of",
             "DISPLAY_BRIGHTNESS": "Display & Brightness",
             "DISPLAY_BRIGHTNESS_DESCRIPTION": "Adjust display & brightness",
+            "DARK": "Dark",
+            "LIGHT": "Light",
             "APPEARANCE": "Appearance",
             "AUTOMATIC": "Automatic",
             "BRIGHTNESS": "Brightness",
@@ -120,6 +134,11 @@
             "RESET_FACE_ID": "Reset Face Unlock",
             "ENABLE_FACE_ID": "Enable Face Unlock",
             "PIN_CODE": "Pin code",
+            "PIN_CODE_ERROR": {
+                "TITLE": "Error",
+                "WRONG": "Wrong Pin Code",
+                "OK": "OK"
+            },
             "DISABLE_FACE_ID_POPUP": {
                 "TITLE": "Turn Off Face Unlock",
                 "TEXT": "Are you sure you want to turn off Face Unlock?",
@@ -141,21 +160,28 @@
             "TURN_PASSCODE_OFF": "Turn Passcode Off",
             "TURN_PASSCODE_ON": "Turn Passcode On",
             "CHANGE_PASSCODE": "Change Passcode",
-            "CLOUD_BACKUP": "Cloud Backup",
+            "CLOUD_BACKUP": "Import from Phone",
             "YOUR_PROFILE": "Your Profile",
             "CREATE_BACKUP": "Create Backup",
+            "BACKUPS": "Imports",
             "SAVE_BACKUP_POPUP": {
-                "TITLE": "Save Backup",
+                "TITLE": "Import",
                 "TEXT": "Are you sure you want to save a backup of your data? (Will save your contacts, photos and settings)",
                 "CANCEL": "Cancel",
                 "CONFIRM": "Save"
             },
-            "BACKUPS": "Backups",
             "APPLY_BACKUP_POPUP": {
-                "TITLE": "Apply Backup",
-                "TEXT": "Are you sure you want to apply this backup? (Will overwrite your contacts, photos and settings)",
+                "TITLE": "Import",
+                "TEXT": "Are you sure you want to import from this phone? (Will overwrite your contacts, photos and settings)",
                 "CANCEL": "Cancel",
                 "CONFIRM": "Apply"
+            },
+            "BACKUP_ERROR_POPUP": {
+                "WARNING": "Warning",
+                "ERROR": "Error",
+                "ALREADY_HAVE": "You already have an import for this number",
+                "SAME_PHONE": "You cannot import from the same phone",
+                "OK": "OK"
             },
             "SUCCESS": "Success",
             "SUCCESS_TEXT": "Phone will restart in 5 seconds...",
@@ -163,8 +189,8 @@
             "ON": "On",
             "OFF": "Off",
             "REMOVE_BACKUP_POPUP": {
-                "TITLE": "Remove Backup",
-                "TEXT": "Are you sure you want to remove this backup?",
+                "TITLE": "Remove Import",
+                "TEXT": "Are you sure you want to remove this import?",
                 "CANCEL": "Cancel",
                 "CONFIRM": "Remove"
             },
@@ -193,7 +219,9 @@
                 "TITLE": "World Clock",
                 "TODAY": "Today",
                 "TOMORROW": "Tomorrow",
-                "YESTERDAY": "Yesterday"
+                "YESTERDAY": "Yesterday",
+                "LOCAL_TIME": "Local Time",
+                "HRS": "{time} hrs"
             },
             "ALARM": {
                 "TITLE": "Alarm",
@@ -210,7 +238,8 @@
                 "BUTTON_CANCEL": "Cancel",
                 "BUTTON_DELETE": "Delete",
                 "ALARMS": "Alarms",
-                "NEW_ALARM": "New Alarm"
+                "NEW_ALARM": "New Alarm",
+                "EDIT_ALARM": "Edit Alarm"
             },
             "STOPWATCH": {
                 "TITLE": "Stopwatch",
@@ -249,10 +278,31 @@
             "CANCEL": "Cancel",
             "SET": "Set",
             "JOIN": "Join",
+            "CREATE": "Create",
             "LEAVE": "Leave",
-            "NEW_ROOM": "New Room",
-            "NEW_ROOM_TEXT": "Type in a room code to Join or Create a room",
+            "JOIN_ROOM": "Join Room",
+            "JOIN_ROOM_TEXT": "Type in a room code to join a room",
+            "CREATE_ROOM": "Create Room",
+            "CREATE_ROOM_TEXT": "Type in a room code to create a room",
             "ROOM_CODE": "Room Code",
+
+            "INVALID_CHANNEL": "Invalid Channel",
+            "INVALID_CHANNEL_TEXT": "The channel does not exist",
+            "ALREADY_IN_CHANNEL": "Already in Channel",
+            "ALREADY_IN_CHANNEL_TEXT": "You are already in this channel",
+            "PASSWORD_REQUIRED": "Password Required",
+            "PASSWORD_REQUIRED_TEXT": "The channel requires a password",
+            "PASSWORD_PLACEHOLDER": "Password",
+            "PASSWORD_PLACEHOLDER_OPTIONAL": "Password (optional)",
+            "INCORRECT_PASSWORD": "Incorrect Password",
+            "INCORRECT_PASSWORD_TEXT": "The password is incorrect",
+            "CHANNEL_EXISTS": "Channel Exists",
+            "CHANNEL_EXISTS_TEXT": "The channel already exists",
+            "INVALID_NAME": "Invalid Name",
+            "INVALID_NAME_TEXT": "The name is invalid (min 1 length, max 5)",
+            "UNKNOWN_ERROR": "Unknown Error",
+            "UNKNOWN_ERROR_TEXT": "An unknown error occurred",
+
             "LEAVE_ROOM": "Leave Room",
             "LEAVE_ROOM_TEXT": "Are you sure you want to leave this room?",
             "NOW": "Now",
@@ -268,6 +318,7 @@
             "SIGN_UP": "Sign Up",
             "NO_ACCOUNT": "Don't have an account?",
             "ALREADY_HAVE": "Already have an account?",
+            "USERNAME_NOT_ALLOWED": "Username not allowed",
 
             "CHANGE_ACCOUNT": "Change Account",
             "CHANGE_PASSWORD": "Change Password",
@@ -278,7 +329,6 @@
             "USERNAME_TAKEN": "Username is already taken",
             "UNKNOWN": "Unknown error",
             "INVALID_USERNAME": "Username does not exist",
-            "INCORRECT_PASSWORD": "Incorrect password",
             "OK": "OK",
 
             "LEAVE_CHANNEL": {
@@ -323,7 +373,15 @@
             "TITLE": "Photos",
             "SELECT": "Select",
             "CANCEL": "Cancel",
+            "PROCEED": "Proceed",
+            "OK": "OK",
             "EDIT": "Edit",
+            "EDITOR_MARKUP": "Markup",
+            "EDITOR_CROP": "Crop",
+            "EDITOR_SAVE": "Save",
+            "EDITOR_SIZE": "Size",
+            "EDITOR_UNDO": "Undo",
+            "EDITOR_APPLY_CROP": "Apply Crop",
             "DONE": "Done",
             "DELETE": "Delete",
             "SELECT_ITEMS": "Select Items",
@@ -334,7 +392,9 @@
             "LIBRARY": "Library",
             "GALLERY": "Gallery",
             "MY_ALBUMS": "My Albums",
+            "SHARED_ALBUMS": "Shared Albums",
             "MEDIA_TYPES": "Media Types",
+            "MANAGE_MEMBERS": "Manage Members",
             "NEW_ALBUM_POPUP": {
                 "TITLE": "New Album",
                 "DESCRIPTION": "Enter a name for this album",
@@ -344,9 +404,11 @@
             },
             "REMOVE_ALBUM": {
                 "TITLE": "Remove \"{name}\"",
-                "DESCRIPTION": "Are you sure you want to delete the album \"{name}\"? The photos will not be deleted",
-                "CANCEL": "Cancel",
-                "PROCEED": "Remove"
+                "DESCRIPTION": "Are you sure you want to delete the album \"{name}\"? The photos will not be deleted"
+            },
+            "LEAVE_SHARED_ALBUM": {
+                "TITLE": "Leave \"{name}\"",
+                "DESCRIPTION": "Are you sure you want to leave the album \"{name}\"? You will no longer be able to upload photos to it"
             },
             "RENAME_ALBUM_POPUP": {
                 "TITLE": "Rename Album",
@@ -368,18 +430,33 @@
                 "PROCEED": "Import",
                 "PLACEHOLDER": "Image URL"
             },
+            "ERROR": "Error",
+            "SUCCESS": "Success",
+            "CONTACT_ALREADY_IN_ALBUM": "Contact already in album",
+            "CONTACT_ADDED_TO_ALBUM": "Contact added to album",
+            "MEMBERS": "{count} Members",
+            "INVITE": "Invite",
+            "LEAVE_ALBUM": "Leave Album",
+            "CREATE_SHARED_ALBUM": "Create Shared Album",
+            "MANAGE_SHARED_ALBUM": "Manage Shared Album",
+            "REMOVE_MEMBER": {
+                "TITLE": "Remove Member",
+                "DESCRIPTION": "Are you sure you want to remove this member from the album?",
+                "SUCCESS": "Member removed from album"
+            },
 
             "NO_PHOTOS": "No Photos or Videos",
             "NO_PHOTOS_INSTRUCTIONS": "You can take photos and videos using the camera",
             "PHOTO_COUNT": "{amount} Photos",
             "VIDEO_COUNT": "{amount} Videos",
 
-            "DELETE_CONTEXT_TITLE": "Do you want to delete {type} or remove them from this album",
+            "DELETE_CONTEXT_TITLE": "Do you want to delete {type} or remove them from this album?",
             "THESE_PHOTOS": "these photos",
             "THIS_PHOTO": "this photo",
             "REMOVE_FROM_ALBUM": "Remove from Album",
             "ADD_TO_ALBUM": "Add to Album",
             "ADD_TO_FAVOURITES": "Add to Favourites",
+            "REMOVE_FROM_FAVOURITES": "Remove from Favourites",
             "VIDEOS": "Videos",
             "SELFIES": "Selfies",
             "SCREENSHOTS": "Screenshots",
@@ -433,6 +510,8 @@
             "REQUESTED": "Requested",
             "MISSED_CALL": "{number} tried to call you but you didn't answer, press the number to call back",
             "NOT_DELIVERED": "Not delivered",
+            "SENDING": "Sending...",
+            "RETRY": "Retry",
             "PLACEHOLDER": "Text Message",
             "DONE": "Done",
             "EDIT": "Edit",
@@ -449,8 +528,15 @@
             "SENT_LOCATION_SHORT": "Shared their location",
             "TRIED_TO_CALL": "{number} tried to call you",
             "DELETE": "Delete",
+            "REPLY": "Reply",
+            "REACT": "React",
+            "REPLYING_TO": "Replying to",
+            "ATTACHMENT": "Attachment",
+            "YOU": "You",
             "GROUP": "Group",
             "GROUP_NAME": "Group Name",
+            "ADD_PHOTO": "Add Photo",
+            "REMOVE_PHOTO": "Remove Photo",
             "REMOVE_POPUP": {
                 "TITLE": "Remove member",
                 "TEXT": "Are you sure you want to remove {name} from the group?",
@@ -499,15 +585,29 @@
                 "CANCEL": "Cancel",
                 "REMOVE": "Remove"
             },
+            "FAILED_SEND": {
+                "TITLE": "Failed to send message",
+                "DESCRIPTION": "Failed to send message",
+                "OK": "OK"
+            },
             "MARK_AS_READ": "Mark as read",
             "MESSAGE_DELETED": "Message deleted",
             "OPEN_IN_MAPS": "Open in Maps",
+            "USERS_LOCATION": "{user}'s location",
             "START_RECORDING": "Press the button to start recording",
             "LOADING": "Loading...",
             "EMPTY_RECORDING": {
                 "TITLE": "Empty Recording",
                 "DESCRIPTION": "You can't send an empty recording",
                 "OK": "OK"
+            },
+            "GROUP_MEMBER_LIMIT_NOTIFICATION": {
+                "TITLE": "Member limit reached",
+                "CONTENT": "You have reached the maximum amount of members in a group ({limit})."
+            },
+            "REACT_NOTIFICATION": {
+                "TITLE": "New Reaction",
+                "CONTENT": "{name} reacted with {reaction} to your message"
             }
         },
         "PHONE": {
@@ -590,7 +690,11 @@
                 "EMAIL": "Email",
                 "ADDRESS": "Address",
                 "CHANGE_AVATAR": "Change Avatar",
-                "REMOVE_AVATAR": "Remove Avatar"
+                "REMOVE_AVATAR": "Remove Avatar",
+                "RINGTONES": "Ringtones",
+                "RINGTONE": "Ringtone",
+                "DEFAULT": "Default",
+                "BACK": "Back"
             },
             "FAVOURITES": {
                 "TITLE": "Favorites",
@@ -604,7 +708,13 @@
                 "ADD_NUMBER": "Add Number"
             },
             "RECENTS": {
-                "TITLE": "Recents"
+                "TITLE": "Recents",
+                "ALL": "All",
+                "MISSED": "Missed",
+                "OUTGOING_CALL": "Outgoing Call",
+                "INCOMING_CALL": "Incoming Call",
+                "CANCELLED_CALL": "Cancelled Call",
+                "MISSED_CALL": "Missed Call"
             },
             "VOICEMAIL": {
                 "TITLE": "Voicemail",
@@ -653,7 +763,7 @@
             },
             "AIRPLANE_MODE": {
                 "TITLE": "Error",
-                "DESCRIPTION": "You're trying to perform a action that requires internet access, disable airplane mode to continue."
+                "DESCRIPTION": "You're trying to perform an action that requires internet access, disable airplane mode or get service to continue."
             },
             "INVALID_AMOUNT": {
                 "TITLE": "Invalid amount",
@@ -674,6 +784,10 @@
             "FAILED_ADD": {
                 "TITLE": "Failed to add money",
                 "DESCRIPTION": "Failed to add money to the specified account"
+            },
+            "UNKNOWN_ERROR": {
+                "TITLE": "Unknown Error",
+                "DESCRIPTION": "An unknown error occurred"
             },
 
             "OK": "OK"
@@ -780,13 +894,23 @@
             "MESSAGE": "Message",
             "CALL": "Call",
             "REMOVE": "Remove",
+            "TRANSACTION": "Posted to Marketplace",
 
+            "CREATION_COST_POPUP": {
+                "TITLE": "Create Post",
+                "DESCRIPTION": "Creating a post costs {cost}, do you want to proceed?",
+                "CANCEL": "Cancel",
+                "PROCEED": "Proceed"
+            },
             "ERROR_POPUP": {
                 "TITLE": "Error",
                 "NO_TITLE": "You need to enter a title",
                 "NO_DESCRIPTION": "You need to enter a description",
                 "NO_PRICE": "You need to enter a price",
                 "NO_ATTACHMENTS": "You need to attach at least one image",
+                "NO_MONEY": "You do not have enough money to create a post",
+                "RATE_LIMIT": "You have reached the rate limit for creating posts",
+                "POST_LIMIT": "You have reached the post limit for creating posts",
                 "OK": "OK"
             },
             "DELETE_POPUP": {
@@ -807,10 +931,22 @@
             "PRICE": "Price",
             "POST": "Post",
             "CALL": "Call",
+            "HOME": "Home",
+            "YOUR_POSTS": "Your Posts",
+            "TRANSACTION": "Posted to Pages",
+            "CREATION_COST_POPUP": {
+                "TITLE": "Create Post",
+                "DESCRIPTION": "Creating a post costs {cost}, do you want to proceed?",
+                "CANCEL": "Cancel",
+                "PROCEED": "Proceed"
+            },
             "ERROR_POPUP": {
                 "TITLE": "Error",
                 "NO_TITLE": "You need to enter a title",
                 "NO_DESCRIPTION": "You need to enter a description",
+                "NO_MONEY": "You do not have enough money to create a post",
+                "RATE_LIMIT": "You have reached the rate limit for creating posts",
+                "POST_LIMIT": "You have reached the post limit for creating posts",
                 "OK": "OK"
             },
             "DELETE_POPUP": {
@@ -859,6 +995,11 @@
                 "DESCRIPTION": "Are you sure you want to delete this email?",
                 "CANCEL": "Cancel",
                 "DELETE": "Delete"
+            },
+            "FAILED_SEND": {
+                "TITLE": "Failed to send",
+                "DESCRIPTION": "Failed to send mail (does the recipient exist?)",
+                "OK": "OK"
             }
         },
         "MAPS": {
@@ -887,6 +1028,10 @@
         },
         "MUSIC": {
             "TITLE": "Music",
+            "HOME": "Home",
+            "RECENTLY_ADDED": "Recently Added",
+            "CATEGORIES": "Categories",
+            "PLAYLISTS": "Playlists",
             "LIBRARY": "Library",
             "SEARCH": "Search",
             "ADD_QUEUE": "Add to Queue",
@@ -898,6 +1043,7 @@
             "SEARCH_PLACEHOLDER": "Artists, Songs, Albums, Playlists",
             "SONGS": "Songs",
             "ALBUMS": "Albums",
+            "ARTISTS": "Artists",
             "PLAY": "Play",
             "SHUFFLE": "Shuffle",
             "ARTIST": "Artist",
@@ -928,6 +1074,7 @@
             "LIKES_YOU_TOO": "likes you too!",
             "KEEP_SWIPING": "Keep swiping",
             "SAY_SOMETHING_NICE": "Say something nice",
+            "TYPE_A_MESSAGE": "Type a message...",
             "NO_MORE": "We've run out of people for you to swipe on, check back later!",
             "SEND": "Send",
             "AGREE_TERMS": "By pressing 'Create Account' you agree to our Terms of Service and Privacy Policy",
@@ -962,7 +1109,14 @@
             "HIDDEN_WARNING": "Your account is currently hidden. You will not be shown to other users, and not able to swipe.",
             "HIDDEN_PROFILE": "Your profile is not active. You can activate your profile in settings.",
             "SEARCH_MATCHES": "Search Matches",
-            "DELETE_ACCOUNT": "Delete Account"
+            "DELETE_ACCOUNT": "Delete Account",
+            "ERROR": {
+                "TITLE": "Error",
+                "SHORT_NAME": "Issue saving Spark profile, (name needs to be at least 2 characters)",
+                "SHORT_BIO": "Issue saving Spark profile, (bio needs to be at least 5 characters)",
+                "NO_PHOTOS": "Issue saving Spark profile, (no photos)",
+                "OK": "OK"
+            }
         },
         "INSTAGRAM": {
             "TITLE": "InstaPic",
@@ -1077,6 +1231,7 @@
             "SEEN_BY": "Seen by {count}",
             "ADD_ACCOUNT": "Add Account",
             "INVITE": "Invite",
+            "INVITED": "Invited",
             "REMOVE": "Remove",
             "IN_THIS_ROOM": "In This Room",
             "WHOS_WATCHING": "Who's watching",
@@ -1090,8 +1245,26 @@
             "USERNAME_TAKEN": "Username is already taken",
             "UNKNOWN": "Unknown error",
             "UNKNOWN_ACCOUNT": "Account does not exist",
+            "INVALID_USERNAME": "Invalid username",
             "INCORRECT_PASSWORD": "Incorrect password",
-            "OK": "OK"
+            "USERNAME_NOT_ALLOWED": "Username not allowed",
+            "OK": "OK",
+            "LOCATION": "Location",
+            "CHOOSE_LOCATION": {
+                "TITLE": "Choose Location",
+                "DESCRIPTION": "Choose a location for this post",
+                "CANCEL": "Cancel",
+                "PROCEED": "Proceed"
+            },
+            "REPLIED_TO_YOUR_STORY": "Replied to your story",
+            "REPLIED_TO_YOUR_STORY_CONTENT": "Replied to your story: {content}",
+
+            "SHARE_TO_STORY": {
+                "TITLE": "Share to Story",
+                "SUCCESS": "Post Shared",
+                "DESCRIPTION": "Your post has been shared to your story"
+            },
+            "VIEW_POST": "View Post"
         },
         "TWITTER": {
             "TITLE": "Birdy",
@@ -1104,6 +1277,7 @@
             "REPLIES": "Replies",
             "MEDIA": "Media",
             "LIKES": "Likes",
+            "RETWEETS": "Reposts",
             "CANCEL": "Cancel",
             "TWEET": "Post",
             "TWEET_REPLY": "Post your reply",
@@ -1112,7 +1286,7 @@
             "SAVE": "Save",
             "NAME": "Name",
             "JOIN_DATE": "Join Date",
-            "PROTECTED_POSTS": "Protect your posts",
+            "PRIVATE_ACCOUNT": "Private account",
             "BIO": "Bio",
             "SIGN_OUT": "Sign Out",
             "CHANGE_PASSWORD": "Change Password",
@@ -1156,6 +1330,14 @@
                 "CANCEL": "Cancel",
                 "PROCEED": "Proceed"
             },
+            "VERIFIED": {
+                "LABEL": "Verified account",
+                "DESCRIPTION": "This account is verified."
+            },
+            "VERIFIED_GOVERNMENT": {
+                "LABEL": "Government account",
+                "DESCRIPTION": "This account is an official government account."
+            },
             "YOU": "You",
             "FOLLOW": "Follow",
             "PENDING": "Pending",
@@ -1169,6 +1351,7 @@
             "NOTIFICATIONS": "Notifications",
             "FOLLOWS_YOU": "Follows you",
             "JOINED": "Joined {date}",
+            "PINNED_POST": "Pinned Post",
             "LIKED_TWEET": "liked your post",
             "RETWEETED_TWEET": "reposted your post",
             "FOLLOWED": "followed you",
@@ -1185,6 +1368,9 @@
             "SEARCH_DIRECT_MESSAGES": "Search direct messages",
             "SEARCH_TWITTER": "Search Birdy",
             "MESSAGE_PLACEHOLDER": "Message...",
+            "MESSAGES": "Messages",
+            "SEARCH_PEOPLE": "Search people",
+            "CHANGE_PHOTO": "Change photo",
             "NOW": "Now",
             "LOGIN": "Log In",
             "NEXT": "Next",
@@ -1199,12 +1385,18 @@
             "NEW_POSTS": "New Posts",
             "NEW_POST": "New Post",
             "PROTECTED_TWEETS_TITLE": "These posts are protected.",
-            "PROTECTED_TWEETS_DESCRIPTION": "Only confirmed followers have access to @{username}'s posts and complete profile. Tap the 'Follow' button to send a follow request."
+            "PROTECTED_TWEETS_DESCRIPTION": "Only confirmed followers have access to @{username}'s posts and complete profile. Tap the 'Follow' button to send a follow request.",
+            "INVALID_ACCOUNT": "Invalid account",
+            "INVALID_PASSWORD": "Invalid password",
+            "USERNAME_TAKEN": "Username is already taken",
+            "USERNAME_NOT_ALLOWED": "Username not allowed"
         },
         "SERVICES": {
             "ACTIONS": "Actions",
             "COMPANIES": "Companies",
             "MESSAGES": "Messages",
+            "JOBS": "Jobs",
+            "SETTINGS": "Settings",
 
             "CLOSED": "Closed",
             "YOUR_MESSAGES": "Your Messages",
@@ -1269,6 +1461,22 @@
                 "DESCRIPTION": "Are you sure you want to call {name}?",
                 "CANCEL": "Cancel",
                 "PROCEED": "Proceed"
+            },
+            "LEAVE_POPUP": {
+                "TITLE": "Leave Job",
+                "DESCRIPTION": "Are you sure you want to leave {name}?",
+                "CANCEL": "Cancel",
+                "PROCEED": "Leave"
+            },
+            "QUICK_REPLIES": {
+                "REQUEST_LOCATION": {
+                    "TITLE": "Request Location",
+                    "MESSAGE": "Can you please provide your location?"
+                },
+                "OFFICER_EN_ROUTE": {
+                    "TITLE": "Officer En Route",
+                    "MESSAGE": "An officer is en route to your location."
+                }
             }
         },
         "CRYPTO": {
@@ -1283,8 +1491,14 @@
             "NOT_ENOUGH_COINS": "You don't have enough coins",
             "ATLEAST_ONE_COIN": "You must {action} at least one {currency}",
             "INVALID_COIN": "Invalid coin",
+            "TOO_HIGH": "Amount is too high (max {amount})",
             "NO_NUMBER": "No phonenumber provided",
             "INVALID_NUMBER": "Invalid phonenumber (the user may not be online)",
+            "CHECK_FAILED": "Vaildation checks failed",
+            "BUY_DISABLED": "Buying has been disabled for this coin",
+            "SELL_DISABLED": "Selling has been disabled for this coin",
+            "INVALID_COIN_PRICE": "The coin is not worth anything",
+            "TRANSFER_DISABLED": "Transferring has been disabled for this coin",
             "ERROR": "Error",
             "CLOSE": "Close",
             "BUY_POPUP": {
@@ -1313,6 +1527,11 @@
                 "TITLE": "Successfully transfered",
                 "DESCRIPTION": "You successfully transfered ${amount} of {coin} to {number}",
                 "CLOSE": "Close"
+            },
+            "REFUND_TRANSACTION": "Refund due to removed cryptocurrencies.",
+            "CONVERT_NOTIFICATION": {
+                "TITLE": "Cryptocurrencies converted",
+                "DESCRIPTION": "Some cryptocurrencies have been removed and converted to {amount} {coinName}."
             }
         },
         "TIKTOK": {
@@ -1404,7 +1623,7 @@
             "STARTED_FOLLOWING": "started following you.",
             "LIKED_VIDEO": "liked your video.",
             "LIKED_COMMENT": "liked your comment.",
-            "SAVED_VIDEO": "sadded your video to Favorites.",
+            "SAVED_VIDEO": "added your video to Favorites.",
             "COMMENTED": "commented: {comment}",
             "REPLIED": "replied to your comment: {comment}",
 
@@ -1472,6 +1691,24 @@
                 "DESCRIPTION": "You can't store a recording without any audio",
                 "OK": "OK"
             }
+        },
+        "BROWSER": {
+            "TITLE": "Browser",
+            "SEARCH_PLACEHOLDER": "Search or enter a URL",
+            "NEW_TAB": "New Tab",
+            "TABS": "Tabs",
+            "TAB": "Tab",
+            "DONE": "Done",
+            "CLOSE_ALL": "Close All",
+            "HISTORY": "History",
+            "BOOKMARKS": "Bookmarks",
+            "BOOKMARK_REMOVE": "Remove bookmark",
+            "NO_BOOKMARKS": "No bookmarks yet",
+            "NO_HISTORY": "No history yet",
+            "FAILED_LOAD_PAGE": "Website cannot be accessed on this app",
+            "FAILED_LOAD_PAGE_DESCRIPTION": "This website does not allow iframing. This is not a bug.",
+            "GO_BACK": "Go Back",
+            "CLOSE_TAB": "Close Tab"
         }
     },
     "COMPONENTS": {
@@ -1500,6 +1737,7 @@
             "COPY_VIDEO": "Copy Video",
             "USE_WALLPAPER": "Use as Wallpaper",
             "COPY_NUMBER": "Copy Number",
+            "COPY_LINK": "Copy Link",
             "AIRDROP_SENT": "Sent",
             "AIRDROP_ACCEPTED": "Accepted",
             "AIRDROP_DECLINED": "Declined",
@@ -1526,6 +1764,7 @@
             "NOTE": "note",
             "VOICEMEMO": "voicememo",
             "PLAYLIST": "playlist",
+            "ALBUM": "album",
             "DECLINE": "Decline",
             "ACCEPT": "Accept"
         },
@@ -1555,7 +1794,7 @@
             "COLOR": "Color"
         },
         "GIF_SELECTOR": {
-            "SEARCH": "Search Tenor",
+            "SEARCH": "Search KLIPY",
             "BACK": "Back"
         }
     },
@@ -1592,10 +1831,27 @@
         "FONT_AND_COLOR": "Font & Color"
     },
     "MISC": {
+        "ERROR": {
+            "TITLE": "Error",
+            "DESCRIPTION": "An error occurred while performing the action",
+            "OK": "OK"
+        },
+        "ORDINAL": {
+            "ZERO": "th",
+            "ONE": "st",
+            "TWO": "nd",
+            "FEW": "rd",
+            "MANY": "th",
+            "OTHER": "th"
+        },
         "AIRPLANE_MODE_POPUP": {
             "TITLE": "Error",
-            "DESCRIPTION": "You're trying to perform a action that requires internet access, disable airplane mode to continue.",
+            "DESCRIPTION": "You're trying to perform an action that requires internet access, disable airplane mode or get service to continue.",
             "OK": "OK"
+        },
+        "NO_CONNECTION": {
+            "TITLE": "No Connection",
+            "DESCRIPTION": "You need internet access to use this app."
         },
         "TODAY_TIME": "Today, {hours}:{minutes}",
         "YESTERDAY_TIME": "Yesterday, {hours}:{minutes}",
@@ -1621,7 +1877,10 @@
             "CANCEL": "Cancel",
             "PROCEED": "Proceed",
             "OK": "OK"
-        }
+        },
+
+        "COPY": "Copy",
+        "OPEN_IN_BROWSER": "Open in browser"
     },
     "BACKEND": {
         "CALLS": {
@@ -1656,11 +1915,13 @@
             "MATCHED_WITH": "You matched with {name}"
         },
         "CAMERA": {
-            "TAKE_PHOTO": "Press {key} to take a photo",
-            "FLIP_CAMERA": "Press {key} to flip the camera",
-            "TOGGLE_FLASH": "Press {key} to toggle the flash",
-            "TOGGLE_CURSOR": "Press {key} to toggle the cursor and look around",
-            "CHANGE_MODE": "Press {key} {key2} to change the camera mode"
+            "TAKE_PHOTO": "{key} take a photo",
+            "FLIP_CAMERA": "{key} flip camera",
+            "TOGGLE_FLASH": "{key} toggle flash",
+            "TOGGLE_CURSOR": "{key} toggle cursor",
+            "CHANGE_MODE": "{key} {key2} change mode",
+            "ROLL": "{key} {key2} roll the camera",
+            "FREEZE": "{key} freeze/unfreeze the camera"
         },
         "SERVICES": {
             "NEW_MESSAGE": "New Message",
@@ -1687,12 +1948,10 @@
         "MISC": {
             "VERIFIED": "Your account has been verified",
             "X_PHONE": "{name}'s Phone",
-
             "LOGGED_OUT_PASSWORD": {
                 "TITLE": "You were logged out",
-                "DESCRIPTION": "You were logged out from your account sincce your password was changed."
+                "DESCRIPTION": "You were logged out from your account since your password was changed."
             },
-
             "DELETED_NOTIFICATION": {
                 "TITLE": "Account deleted",
                 "DESCRIPTION": "Your account has been deleted."

@@ -3,9 +3,13 @@ INSTAPIC_WEBHOOK = "https://canary.discord.com/api/webhooks/"
 -- Webhook for birdy posts, recommended to be a public channel
 BIRDY_WEBHOOK = "https://canary.discord.com/api/webhooks/"
 
--- Discord webhook for server logs
+-- Discord webhook or API key for server logs
+-- We recommend Fivemanage for logs
+-- Use code "LBPHONE25" at https://refer.fivemanage.com/lb for 25% off forever
+-- Affiliate link - purchases made through this link will give us a commission at no extra cost to you
 LOGS = {
-    Calls = "https://canary.discord.com/api/webhooks/", -- set to false to disable
+    Default = false, -- set to false to disable
+    Calls = "https://canary.discord.com/api/webhooks/",
     Messages = "https://canary.discord.com/api/webhooks/",
     InstaPic = "https://canary.discord.com/api/webhooks/",
     Birdy = "https://canary.discord.com/api/webhooks/",
@@ -20,14 +24,33 @@ LOGS = {
     Uploads = "https://canary.discord.com/api/webhooks/" -- all camera uploads will go here
 }
 
+DISCORD_TOKEN = nil -- you can set a discord bot token here to get the players discord avatar for logs
+
 -- Set your API keys for uploading media here.
 -- Please note that the API key needs to match the correct upload method defined in Config.UploadMethod.
--- The default upload method is Fivemanage
--- We STRONGLY discourage using Discord as an upload method, as uploaded files may become inaccessible after a while.
--- You can get your API keys from https://fivemanage.com/
+-- The default and recommended upload method is Fivemanage
+-- Use code "LBPHONE25" at https://refer.fivemanage.com/lb for 25% off forever
+-- Affiliate link - purchases made through this link will give us a commission at no extra cost to you
 -- A video tutorial for how to set up Fivemanage can be found here: https://www.youtube.com/watch?v=y3bCaHS6Moc
 API_KEYS = {
     Video = "API_KEY_HERE",
     Image = "API_KEY_HERE",
     Audio = "API_KEY_HERE",
+}
+
+-- Here you can set your credentials for Config.DynamicWebRTC
+-- This is needed if video calls or InstaPic live streams are not working
+-- You can get your credentials from https://dash.cloudflare.com/?to=/:account/realtime/turn/overview
+WEBRTC = {
+    TokenID = nil,
+    APIToken = nil,
+}
+
+-- Cloudflare Realtime SFU credentials for Config.VideoStream.RealtimeSFU
+-- Create an application at https://dash.cloudflare.com/?to=/:account/realtime/sfu
+-- Alternatively, you can set these in your server.cfg instead (recommended):
+-- CLOUDFLARE_REALTIME_SFU_APP_ID, CLOUDFLARE_REALTIME_SFU_APP_SECRET
+CLOUDFLARE_REALTIME = {
+    AppID = "APP_ID_HERE",
+    AppSecret = "APP_SECRET_HERE",
 }

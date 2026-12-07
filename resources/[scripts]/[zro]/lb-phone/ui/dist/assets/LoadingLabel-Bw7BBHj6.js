@@ -1,0 +1,1 @@
+import{i as e}from"./number-Yk974Sfq.js";import{N as t}from"./AppProvider-BtpfTua4.js";var n=e();function r({loading:e,children:r}){return(0,n.jsxs)(`span`,{className:`loading-label`,"data-loading":e,children:[(0,n.jsx)(`span`,{className:`loading-label-text`,children:r}),e&&(0,n.jsx)(t,{color:`currentColor`})]})}export{r as t};

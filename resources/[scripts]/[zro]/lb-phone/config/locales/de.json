@@ -7,6 +7,10 @@
     "H": "h",
     "M": "m",
     "S": "s",
+    "SECONDS": "sekunden",
+    "MINUTES": "minuten",
+    "HOURS": "stunden",
+
     "APP_NAMES": {
         "Phone": "Telefon",
         "Messages": "Nachrichten",
@@ -35,6 +39,7 @@
         "Tinder": "Spark",
         "TikTok": "Trendy"
     },
+
     "APPS": {
         "SETTINGS": {
             "TITLE": "Einstellungen",
@@ -44,7 +49,7 @@
             "AIRPLANE_MODE": "Flugmodus",
             "AIRPLANE_MODE_DESCRIPTION": "Deaktivieren von Anrufen, Mobilfunkdaten usw..",
             "STREAMER_MODE": "Streamer-Modus",
-            "BLUETOOTH": "Bluetooth",
+            "STREAMER_MODE_DESCRIPTION": "Verwischt empfindliche Informationen",
             "GENERAL": "Allgemein",
             "GENERAL_DESCRIPTION": "Allgemeine Einstellungen für das Handy",
             "ABOUT": "Über",
@@ -68,6 +73,12 @@
             "TIME_ZONE": "Zeitzone",
             "LANGUAGE_REGION": "Sprache & Region",
             "LANGUAGE": "Sprache",
+            "LANGUAGE_RESTART_POPUP": {
+                "TITLE": "Sprache ändern",
+                "TEXT": "Durch das Ändern der Sprache wird das Telefon neu gestartet. Möchtest du fortfahren?",
+                "CANCEL": "Abbrechen",
+                "CONFIRM": "Ändern"
+            },
             "TEMPERATURE": "Temperatur",
             "CELCIUS": "Celsius",
             "FAHRENHEIT": "Fahrenheit",
@@ -79,13 +90,18 @@
             "RINGTONE": "Klingelton",
             "TEXT_TONE": "Benachrichtigungston",
             "RINGTONE_VOLUME": "Klingelton und Benachrichtigungslautstärke",
+            "CALL_VOLUME": "Anrufvolumen",
             "DEFAULT": "Standard",
             "PHONE_STORAGE": "Telefonspeicher",
             "STORAGE": "Speicher",
+            "MICROPHONE": "Mikrofon",
+            "MICROPHONE_DESCRIPTION": "Wähle aus, welches Mikrofon du für Aufnahmen verwenden möchtest",
             "USED": "Benutzt",
             "OF": "von",
             "DISPLAY_BRIGHTNESS": "Bildschirm & Helligkeit",
             "DISPLAY_BRIGHTNESS_DESCRIPTION": "Display und Helligkeit einstellen",
+            "DARK": "Dunkel",
+            "LIGHT": "Hell",
             "APPEARANCE": "Aussehen",
             "AUTOMATIC": "Automatisch",
             "BRIGHTNESS": "Helligkeit",
@@ -111,13 +127,18 @@
                 "CONFIRM": "Freigeben"
             },
             "FACE_ID_PASSWORD": "Face ID & Passwort",
-            "FACE_ID_PASSWORD_DESCRIPTION": "Ihr Telefon sichern",
+            "FACE_ID_PASSWORD_DESCRIPTION": "Dein Telefon sichern",
             "ENTER_PASSCODE": "Passcode eingeben",
             "PASSCODE": "Passcode",
             "FACE_ID": "Face ID",
             "RESET_FACE_ID": "Face ID zurücksetzen",
             "ENABLE_FACE_ID": "Face ID aktivieren",
             "PIN_CODE": "PIN-Code",
+            "PIN_CODE_ERROR": {
+                "TITLE": "Fehler",
+                "WRONG": "Falscher Pin-Code",
+                "OK": "OK"
+            },
             "DISABLE_FACE_ID_POPUP": {
                 "TITLE": "Face ID deaktivieren",
                 "TEXT": "Möchtest du Face ID wirklich deaktivieren?",
@@ -142,18 +163,25 @@
             "CLOUD_BACKUP": "Cloud-Backup",
             "YOUR_PROFILE": "Dein Profil",
             "CREATE_BACKUP": "Backup erstellen",
+            "BACKUPS": "Backups",
             "SAVE_BACKUP_POPUP": {
                 "TITLE": "Backup speichern",
                 "TEXT": "Willst du wirklich ein Backup deiner Daten hochladen? (Speichert deine Kontakte, Fotos und Einstellungen)",
                 "CANCEL": "Abbrechen",
                 "CONFIRM": "Speichern"
             },
-            "BACKUPS": "Backups",
             "APPLY_BACKUP_POPUP": {
                 "TITLE": "Backup anwenden",
                 "TEXT": "Bist du sicher, dass du dieses Backup anwenden möchtest? (Überschreibt deine Kontakte, Fotos und Einstellungen)",
                 "CANCEL": "Abbrechen",
                 "CONFIRM": "Anwenden"
+            },
+            "BACKUP_ERROR_POPUP": {
+                "WARNING": "Warnung",
+                "ERROR": "Fehler",
+                "ALREADY_HAVE": "Du hast bereits ein Backup für diese Nummer",
+                "SAME_PHONE": "Du kannst kein Backup anwenden, das vom gleichen Telefon erstellt wurde",
+                "OK": "OK"
             },
             "SUCCESS": "Erfolgreich",
             "SUCCESS_TEXT": "Telefon wird in 5 Sekunden neu gestartet",
@@ -172,7 +200,8 @@
                 "CANCEL": "Abbrechen",
                 "CONFIRM": "Zurücksetzen"
             },
-            "UP_TO_DATE": "Dein Handy ist auf dem neuesten Stand"
+            "UP_TO_DATE": "Dein Handy ist auf dem neuesten Stand",
+            "BLUR_HOMESCREEN": "Startbildschirm verwischen"
         },
         "NOTES": {
             "TITLE": "Notizen",
@@ -190,7 +219,9 @@
                 "TITLE": "Weltuhr",
                 "TODAY": "Heute",
                 "TOMORROW": "Morgen",
-                "YESTERDAY": "Gestern"
+                "YESTERDAY": "Gestern",
+                "LOCAL_TIME": "Lokalezeit",
+                "HRS": "{time} std"
             },
             "ALARM": {
                 "TITLE": "Wecker",
@@ -199,30 +230,31 @@
                 "EDIT": "Bearbeiten",
                 "DONE": "Fertig",
                 "SAVE": "Speichern",
-                "LABEL": "Label",
-                "SOUND": "Sound",
+                "LABEL": "Bezeichnung",
+                "SOUND": "Ton",
                 "SNOOZE": "Schlummern",
                 "DELETE_TITLE": "Wecker löschen",
                 "DELETE_TEXT": "Bist du dir sicher, dass du diesen Wecker löschen möchtest?",
                 "BUTTON_CANCEL": "Abbrechen",
                 "BUTTON_DELETE": "Löschen",
                 "ALARMS": "Alarme",
-                "NEW_ALARM": "Neuer Alarm"
+                "NEW_ALARM": "Neuer Alarm",
+                "EDIT_ALARM": "Alarm bearbeiten"
             },
             "STOPWATCH": {
                 "TITLE": "Stoppuhr",
                 "START": "Start",
-                "STOP": "Stop",
+                "STOP": "Stopp",
                 "RESET": "Löschen",
                 "LAP": "Runde",
                 "TIME": "Zeit",
-                "TOTAL": "Total",
+                "TOTAL": "Gesamt",
                 "NO_LAPS": "Keine Runden"
             },
             "TIMER": {
                 "TITLE": "Timer",
                 "START": "Start",
-                "STOP": "Stop",
+                "STOP": "Stopp",
                 "CANCEL": "Abbrechen",
                 "HOURS": "Stunden",
                 "MINUTES": "Min.",
@@ -230,7 +262,7 @@
                 "NO_RECENTS": "Keine Vorfälle"
             },
             "ALERT": {
-                "STOP": "Stop",
+                "STOP": "Stopp",
                 "RESTART": "Neu starten"
             }
         },
@@ -242,14 +274,35 @@
         },
         "DARKCHAT": {
             "TITLE": "DarkChat",
-            "SET_USERNAME": "Benutzername festlegen. INFO: Du kannst ihn später nicht mehr ändern!",
+            "SEARCH": "Kanäle suchen",
             "CANCEL": "Abbrechen",
             "SET": "Festlegen",
             "JOIN": "Beitreten",
+            "CREATE": "Erstellen",
             "LEAVE": "Verlassen",
-            "NEW_ROOM": "Neuer Raum",
-            "NEW_ROOM_TEXT": "Gib einen Raum-Code ein um einen neuen Raum zu erstellen oder einem bestehenden Raum beizutreten",
+            "JOIN_ROOM": "Raum beitreten",
+            "JOIN_ROOM_TEXT": "Gib einen Raum-Code ein, um einem Raum beizutreten",
+            "CREATE_ROOM": "Raum erstellen",
+            "CREATE_ROOM_TEXT": "Gib einen Raum-Code ein, um einen neuen Raum zu erstellen",
             "ROOM_CODE": "Raum-Code",
+
+            "INVALID_CHANNEL": "Ungültiger Kanal",
+            "INVALID_CHANNEL_TEXT": "Der Kanal existiert nicht",
+            "ALREADY_IN_CHANNEL": "Bereits im Kanal",
+            "ALREADY_IN_CHANNEL_TEXT": "Du bist bereits in diesem Kanal",
+            "PASSWORD_REQUIRED": "Passwort erforderlich",
+            "PASSWORD_REQUIRED_TEXT": "Für diesen Kanal wird ein Passwort benötigt",
+            "PASSWORD_PLACEHOLDER": "Passwort",
+            "PASSWORD_PLACEHOLDER_OPTIONAL": "Passwort (optional)",
+            "INCORRECT_PASSWORD": "Falsches Passwort",
+            "INCORRECT_PASSWORD_TEXT": "Das Passwort ist falsch",
+            "CHANNEL_EXISTS": "Kanal existiert",
+            "CHANNEL_EXISTS_TEXT": "Der Kanal existiert bereits",
+            "INVALID_NAME": "Ungültiger Name",
+            "INVALID_NAME_TEXT": "Der Name ist ungültig (mind. 1 Zeichen, max. 5)",
+            "UNKNOWN_ERROR": "Unbekannter Fehler",
+            "UNKNOWN_ERROR_TEXT": "Ein unbekannter Fehler ist aufgetreten",
+
             "LEAVE_ROOM": "Raum verlassen",
             "LEAVE_ROOM_TEXT": "Bist du sicher, dass du den Raum verlassen möchtest?",
             "NOW": "Jetzt",
@@ -258,28 +311,33 @@
             "NO_CHATS_TEXT": "Du hast noch keinem Kanal beigetreten. Tritt einem bei oder erstelle einen, indem du auf das Pluszeichen in der oberen rechten Ecke drückst.",
             "MEMBER": "Mitglied",
             "MEMBERS": "Mitglieder",
+
             "USERNAME": "Benutzername",
             "PASSWORD": "Passwort",
-            "LOGIN": "Log In",
+            "LOGIN": "Anmelden",
             "SIGN_UP": "Anmelden",
             "NO_ACCOUNT": "Haben sie kein Konto?",
-            "ALREADY_HAVE": "Haben Sie schon ein Konto?",
+            "ALREADY_HAVE": "Hast du schon ein Konto?",
+            "USERNAME_NOT_ALLOWED": "Benutzername nicht erlaubt",
+
             "CHANGE_ACCOUNT": "Konto wechseln",
             "CHANGE_PASSWORD": "Passwort verändern",
             "DELETE_ACCOUNT": "Konto löschen",
+
             "ERROR": "Fehler",
             "INVALID_LENGTH": "Passwort muss mindestens 3 Zeichen lang sein",
             "USERNAME_TAKEN": "Benutzername ist bereits vergeben",
             "UNKNOWN": "Unbekannter Fehler",
             "INVALID_USERNAME": "Benutzername existiert nicht",
-            "INCORRECT_PASSWORD": "Falsches Passwort",
             "OK": "OK",
+
             "LEAVE_CHANNEL": {
                 "TITLE": "Kanal verlassen",
                 "DESCRIPTION": "Bist du sicher, dass du diesen Kanal verlassen möchtest?",
                 "CANCEL": "Abbrechen",
                 "PROCEED": "Verlassen"
             },
+
             "SET_PASSWORD_POPUP": {
                 "TITLE": "Passwort festlegen",
                 "DESCRIPTION": "Du musst ein Passwort für dein Konto festlegen",
@@ -315,28 +373,42 @@
             "TITLE": "Fotos",
             "SELECT": "Auswählen",
             "CANCEL": "Abbrechen",
+            "PROCEED": "Speichern",
+            "OK": "OK",
             "EDIT": "Bearbeiten",
+            "EDITOR_MARKUP": "Markierung",
+            "EDITOR_CROP": "Bildausschnitt",
+            "EDITOR_SAVE": "Speichern",
+            "EDITOR_SIZE": "Größe",
+            "EDITOR_UNDO": "Rückgängig",
+            "EDITOR_APPLY_CROP": "Zuschneiden anwenden",
             "DONE": "Fertig",
             "DELETE": "Löschen",
             "SELECT_ITEMS": "Ausgewählte Elemente",
             "SELECTED_COUNT": "{count} Elemente ausgewählt",
+
             "PHOTOS": "Fotos",
             "ALBUMS": "Alben",
             "LIBRARY": "Mediathek",
+            "GALLERY": "Gallerie",
             "MY_ALBUMS": "Meine Alben",
+            "SHARED_ALBUMS": "Gemeinsame Alben",
             "MEDIA_TYPES": "Medien-Typen",
+            "MANAGE_MEMBERS": "Mitglieder verwalten",
             "NEW_ALBUM_POPUP": {
                 "TITLE": "Neues Album",
-                "DESCRIPTION": "Gin einen Namen für das Album ein",
+                "DESCRIPTION": "Gib einen Namen für das Album ein",
                 "PLACEHOLDER": "Titel",
                 "CANCEL": "Abbrechen",
                 "PROCEED": "Speichern"
             },
             "REMOVE_ALBUM": {
                 "TITLE": "\"{name}\" löschen",
-                "DESCRIPTION": "Bist du dir sicher dass du \"{name}\" löschen willst? Die Fotos werden nicht gelöscht.",
-                "CANCEL": "Abbrechen",
-                "PROCEED": "Löschen"
+                "DESCRIPTION": "Bist du dir sicher dass du \"{name}\" löschen willst? Die Fotos werden nicht gelöscht."
+            },
+            "LEAVE_SHARED_ALBUM": {
+                "TITLE": "\"{name}\" verlassed",
+                "DESCRIPTION": "Bist du sicher, dass du das Album \"{name}\" verlassen möchtest? Du kannst dann keine Fotos mehr in das Album hochladen."
             },
             "RENAME_ALBUM_POPUP": {
                 "TITLE": "Album umbenennen",
@@ -355,19 +427,36 @@
                 "TITLE": "Ins Album importieren",
                 "DESCRIPTION": "Ein Bild in dieses Album importieren",
                 "CANCEL": "Abbrechen",
-                "PROCEED": "Löschen",
+                "PROCEED": "Bestätigen",
                 "PLACEHOLDER": "Bild URL"
             },
+            "ERROR": "Fehler",
+            "SUCCESS": "Erfolg",
+            "CONTACT_ALREADY_IN_ALBUM": "Kontakt bereits im Album",
+            "CONTACT_ADDED_TO_ALBUM": "Kontakt zum Album hinzugefügt",
+            "MEMBERS": "{count} Mitglieder",
+            "INVITE": "Einladen",
+            "LEAVE_ALBUM": "Album verlassen",
+            "CREATE_SHARED_ALBUM": "Gemeinsames Album erstellen",
+            "MANAGE_SHARED_ALBUM": "Gemeinsames Album verwalten",
+            "REMOVE_MEMBER": {
+                "TITLE": "Mitglied entfernen",
+                "DESCRIPTION": "Bist du sicher, dass du dieses Mitglied aus dem Album entfernen möchtest?",
+                "SUCCESS": "Mitglied aus dem Album entfernt"
+            },
+
             "NO_PHOTOS": "Keine Bilder oder Videos",
             "NO_PHOTOS_INSTRUCTIONS": "Du kannst Fotos und Videos mit deiner Kamera machen",
             "PHOTO_COUNT": "{amount} Fotos",
             "VIDEO_COUNT": "{amount} Videos",
+
             "DELETE_CONTEXT_TITLE": "Möchtest du {type} löschen oder aus dem Album entfernen?",
             "THESE_PHOTOS": "diese Fotos",
             "THIS_PHOTO": "dieses Foto",
             "REMOVE_FROM_ALBUM": "Aus Album entfernen",
             "ADD_TO_ALBUM": "Zum Album hinzufügen",
             "ADD_TO_FAVOURITES": "Zu Favoriten hinzufügen",
+            "REMOVE_FROM_FAVOURITES": "Aus Favoriten entfernen",
             "VIDEOS": "Videos",
             "SELFIES": "Selfies",
             "SCREENSHOTS": "Screenshots",
@@ -377,6 +466,7 @@
             "MONTHS": "Monate",
             "DAYS": "Tage",
             "ALL_PHOTOS": "Alle Fotos",
+
             "FAVOURITES": "Favoriten",
             "RECENTS": "Neueste"
         },
@@ -436,6 +526,15 @@
             "SENT_LOCATION_SHORT": "Standort wurde geteilt",
             "TRIED_TO_CALL": "{number} hat versucht dich anzurufen",
             "DELETE": "Löschen",
+            "REPLY": "Antworten",
+            "REACT": "Reagieren",
+            "REPLYING_TO": "Antwort auf",
+            "ATTACHMENT": "Anhang",
+            "YOU": "Sie",
+            "GROUP": "Gruppe",
+            "GROUP_NAME": "Gruppenname",
+            "ADD_PHOTO": "Foto hinzufügen",
+            "REMOVE_PHOTO": "Foto entfernen",
             "REMOVE_POPUP": {
                 "TITLE": "Mitglied entfernen",
                 "TEXT": "Willst du {name} wirklich aus der Gruppe entfernen?",
@@ -484,15 +583,29 @@
                 "CANCEL": "Abbrechen",
                 "REMOVE": "Entfernen"
             },
+            "FAILED_SEND": {
+                "TITLE": "Sendefehler",
+                "DESCRIPTION": "Nachricht konnte nicht gesendet werden",
+                "OK": "OK"
+            },
             "MARK_AS_READ": "Als gelesen markieren",
             "MESSAGE_DELETED": "Nachricht gelöscht",
             "OPEN_IN_MAPS": "In Karten öffnen",
+            "USERS_LOCATION": "{user}'s Standort",
             "START_RECORDING": "Drücke die Taste, um die Aufnahme zu starten",
             "LOADING": "Wird geladen...",
             "EMPTY_RECORDING": {
                 "TITLE": "Leere Aufnahme",
                 "DESCRIPTION": "Du kannst keine leere Aufnahme senden",
                 "OK": "OK"
+            },
+            "GROUP_MEMBER_LIMIT_NOTIFICATION": {
+                "TITLE": "Mitgliederlimit erreicht",
+                "CONTENT": "Du hast die maximale Anzahl an Mitgliedern in einer Gruppe erreicht ({limit})."
+            },
+            "REACT_NOTIFICATION": {
+                "TITLE": "Neue Reaktion",
+                "CONTENT": "{name} hat mit {reaction} auf deine Nachricht reagiert"
             }
         },
         "PHONE": {
@@ -575,7 +688,11 @@
                 "EMAIL": "Email",
                 "ADDRESS": "Adresse",
                 "CHANGE_AVATAR": "Avatar ändern",
-                "REMOVE_AVATAR": "Avatar entfernen"
+                "REMOVE_AVATAR": "Avatar entfernen",
+                "RINGTONES": "Klingeltöne",
+                "RINGTONE": "Klingelton",
+                "DEFAULT": "Standard",
+                "BACK": "Zurück"
             },
             "FAVOURITES": {
                 "TITLE": "Favoriten",
@@ -589,14 +706,20 @@
                 "ADD_NUMBER": "Nummer hinzufügen"
             },
             "RECENTS": {
-                "TITLE": "Kürzlich"
+                "TITLE": "Kürzlich",
+                "ALL": "ALLE",
+                "MISSED": "Verpasst",
+                "OUTGOING_CALL": "Ausgehender Anruf",
+                "INCOMING_CALL": "Eingehender Anruf",
+                "CANCELLED_CALL": "Abgebrochener Anruf",
+                "MISSED_CALL": "Verpasster Anruf"
             },
             "VOICEMAIL": {
-                "TITLE": "Voicemail",
+                "TITLE": "Sprachnachricht",
                 "AT": "um",
                 "DELETE_POPUP": {
-                    "TITLE": "Voicemail löschen",
-                    "DESCRIPTION": "Bist du sicher, dass du diese Voicemail löschen möchtest?",
+                    "TITLE": "Sprachnachricht löschen",
+                    "DESCRIPTION": "Bist du sicher, dass du diese Sprachnachricht löschen möchtest?",
                     "CANCEL": "Abbrechen",
                     "PROCEED": "Löschen"
                 },
@@ -617,9 +740,9 @@
             "DONE_SUBTITLE": "Du hast {amount} an {number} gesendet",
             "NO_REFUNDS": "Zahlungen können nicht erstattet werden. Überprüfe die Nummer.",
             "NEW_BALANCE": "Neuer Saldo",
-            "HOME": "Home",
-            "LATEST_TRANSACTIONS": "Letzte Tranksaktionen",
-            "TRANSACTIONS": "Tranksaktionen",
+            "HOME": "Start",
+            "LATEST_TRANSACTIONS": "Letzte Transaktionen",
+            "TRANSACTIONS": "Transaktionen",
             "ALL_TRANSACTIONS": "Alle Transaktionen",
             "LATEST_BILLS": "Letzte Rechnungen",
             "NOW": "Jetzt",
@@ -627,6 +750,7 @@
             "SELECT_CONTACT": "Kontakt auswählen",
             "TODAY": "Heute",
             "YESTERDAY": "Gestern",
+
             "INSUFFICIENT_FUNDS": {
                 "TITLE": "Nicht genügend Geld",
                 "DESCRIPTION": "Du hast nicht genug Geld, um diesen Betrag zu senden"
@@ -659,6 +783,11 @@
                 "TITLE": "Geld hinzufügen fehlgeschlagen",
                 "DESCRIPTION": "Geld konnte nicht auf das angegebene Konto hinzugefügt werden"
             },
+            "UNKNOWN_ERROR": {
+                "TITLE": "Unbekannter Fehler",
+                "DESCRIPTION": "Ein unbekannter Fehler ist aufgetreten"
+            },
+
             "OK": "OK"
         },
         "GARAGE": {
@@ -682,6 +811,7 @@
             "LOCK": "Schließen",
             "UNLOCKED": "Aufgeschlossen",
             "UNLOCK": "Aufschließen",
+
             "WAYPOINT_POPUP": {
                 "TITLE": "Wegpunkt setzen",
                 "TEXT": "Willst du wirklich einen Wegpunkt zu deinem {model} setzen?",
@@ -742,7 +872,7 @@
                 "PROCEED": "Weiter"
             },
             "REMOVE_KEY_POPUP": {
-                "TITLE": "Remove Keyholder",
+                "TITLE": "Schlüsselinhaber entfernen",
                 "TEXT": "Bist du sicher, dass du den Zugang von {name} entfernen möchtest?",
                 "CANCEL": "Abbrechen",
                 "PROCEED": "Weiter"
@@ -752,22 +882,33 @@
             "MARKETPLACE": "Marktplatz",
             "TITLE": "Titel",
             "SEARCH": "Suche nach Inseraten oder Nummern",
-            "HOME": "Home",
+            "HOME": "Start",
             "YOUR_POSTS": "Deine Posts",
             "PRICE": "Preis",
             "DESCRIPTION": "Beschreibung",
-            "IMAGES": "Images",
+            "IMAGES": "Bilder",
             "POST": "Inserieren",
             "AMOUNT_OF_TOTAL": "{amount} vom {total}",
             "MESSAGE": "Nachricht",
             "CALL": "Anrufen",
             "REMOVE": "Entfernen",
+            "TRANSACTION": "Im Marktplatz veröffentlicht",
+
+            "CREATION_COST_POPUP": {
+                "TITLE": "Anzeige erstellen",
+                "DESCRIPTION": "Das Erstellen einer Anzeige kostet {cost}. Möchtest du fortfahren?",
+                "CANCEL": "Abbrechen",
+                "PROCEED": "Fortfahren"
+            },
             "ERROR_POPUP": {
                 "TITLE": "Fehler",
                 "NO_TITLE": "Du musst einen Titel eingeben",
                 "NO_DESCRIPTION": "Du musst eine Beschreibung eingeben",
                 "NO_PRICE": "Du musst einen Preis eingeben",
                 "NO_ATTACHMENTS": "Du musst mindestens ein Bild anhängen",
+                "NO_MONEY": "Du hast nicht genug Geld, um eine Anzeige zu erstellen",
+                "RATE_LIMIT": "Du hast das Limit für das Erstellen von Anzeigen erreicht",
+                "POST_LIMIT": "Du hast das maximale Anzeigenlimit erreicht",
                 "OK": "OK"
             },
             "DELETE_POPUP": {
@@ -788,10 +929,22 @@
             "PRICE": "Preis",
             "POST": "Inserieren",
             "CALL": "Anrufen",
+            "HOME": "Startseite",
+            "YOUR_POSTS": "Deine Anzeigen",
+            "TRANSACTION": "In den Gelben Seiten veröffentlicht",
+            "CREATION_COST_POPUP": {
+                "TITLE": "Anzeige erstellen",
+                "DESCRIPTION": "Das Erstellen einer Anzeige kostet {cost}. Möchtest du fortfahren?",
+                "CANCEL": "Abbrechen",
+                "PROCEED": "Fortfahren"
+            },
             "ERROR_POPUP": {
                 "TITLE": "Fehler",
                 "NO_TITLE": "Du musst einen Titel eingeben",
                 "NO_DESCRIPTION": "Du musst eine Beschreibung eingeben",
+                "NO_MONEY": "Du hast nicht genug Geld, um eine Anzeige zu erstellen",
+                "RATE_LIMIT": "Du hast das Limit für das Erstellen von Anzeigen erreicht",
+                "POST_LIMIT": "Du hast das maximale Anzeigenlimit erreicht",
                 "OK": "OK"
             },
             "DELETE_POPUP": {
@@ -837,9 +990,14 @@
             },
             "DELETE_MAIL_POPUP": {
                 "TITLE": "Email löschen",
-                "DESCRIPTION": "Sind Sie sicher, dass Sie diese E-Mail löschen möchten?",
+                "DESCRIPTION": "Bist du sicher, dass du diese E-Mail löschen möchtest?",
                 "CANCEL": "Abbrechen",
                 "DELETE": "Löschen"
+            },
+            "FAILED_SEND": {
+                "TITLE": "Senden fehlgeschlagen",
+                "DESCRIPTION": "Mailversand fehlgeschlagen (existiert der Empfänger?)",
+                "OK": "OK"
             }
         },
         "MAPS": {
@@ -850,6 +1008,7 @@
             "DELETE": "Löschen",
             "SET_WAYPOINT": "Wegpunkt setzen",
             "SHARE": "Teilen",
+
             "ADD_LOCATION_POPUP": {
                 "TITLE": "Standort hinzufügen",
                 "DESCRIPTION": "Gib den Namen des Standorts ein, den du hinzufügen möchtest",
@@ -867,6 +1026,10 @@
         },
         "MUSIC": {
             "TITLE": "Musik",
+            "HOME": "Heim",
+            "RECENTLY_ADDED": "Zuletzt hinzugefügt",
+            "CATEGORIES": "Kategorien",
+            "PLAYLISTS": "Laufliste",
             "LIBRARY": "Mediathek",
             "SEARCH": "Suchen",
             "ADD_QUEUE": "Zur Warteschlange",
@@ -878,8 +1041,9 @@
             "SEARCH_PLACEHOLDER": "Künstler, Lieder, Alben, Playlisten",
             "SONGS": "Lieder",
             "ALBUMS": "Alben",
+            "ARTISTS": "Künstler",
             "PLAY": "Abspielen",
-            "SHUFFLE": "Shuffle",
+            "SHUFFLE": "Zufällig",
             "ARTIST": "Künstler",
             "ALBUM": "Album",
             "PLAYLIST": "Playlist",
@@ -904,10 +1068,11 @@
             }
         },
         "TINDER": {
-            "TITLE": "Tinder",
+            "TITLE": "Spark",
             "LIKES_YOU_TOO": "mag dich auch!",
             "KEEP_SWIPING": "Weiter swipen",
             "SAY_SOMETHING_NICE": "Sag etwas nettes",
+            "TYPE_A_MESSAGE": "Nachricht eingeben...",
             "NO_MORE": "Keine weiteren Leute gefunden. Komm später wieder!",
             "SEND": "Senden",
             "AGREE_TERMS": "Durch das drücken von 'Account erstellen' akzeptierst du unsere Nutzungsbedingungen und Datenschutzbestimmungen",
@@ -939,13 +1104,20 @@
             "VISIBILITY": "Profil-Sichtbarkeit",
             "VISIBLE": "Sichtbar",
             "HIDDEN": "Versteckt",
-            "HIDDEN_WARNING": "Ihr Konto ist derzeit verborgen. Sie werden anderen Nutzern nicht angezeigt und können nicht wischen.",
-            "HIDDEN_PROFILE": "Ihr Profil ist nicht aktiv. Sie können Ihr Profil in den Einstellungen aktivieren.",
+            "HIDDEN_WARNING": "Dein Konto ist derzeit verborgen. Du wirst anderen Nutzern nicht angezeigt und kannst nicht wischen.",
+            "HIDDEN_PROFILE": "Dein Profil ist nicht aktiv. Du kannst dein Profil in den Einstellungen aktivieren.",
             "SEARCH_MATCHES": "Matches durchsuchen",
-            "DELETE_ACCOUNT": "Konto löschen"
+            "DELETE_ACCOUNT": "Konto löschen",
+            "ERROR": {
+                "TITLE": "Fehler",
+                "SHORT_NAME": "Fehler beim Speichern des Spark-Profils (Name muss mindestens 2 Zeichen lang sein)",
+                "SHORT_BIO": "Fehler beim Speichern des Spark-Profils (Biografie muss mindestens 5 Zeichen lang sein)",
+                "NO_PHOTOS": "Fehler beim Speichern des Spark-Profils (keine Fotos vorhanden)",
+                "OK": "OK"
+            }
         },
         "INSTAGRAM": {
-            "TITLE": "Instagram",
+            "TITLE": "InstaPic",
             "SEND": "Senden",
             "POST": "Posten",
             "MESSAGE_PLACEHOLDER": "Nachricht...",
@@ -1057,21 +1229,40 @@
             "SEEN_BY": "Gesehen von {count}",
             "ADD_ACCOUNT": "Account hinzufügen",
             "INVITE": "Einladen",
+            "INVITED": "Eingeladen",
             "REMOVE": "Entfernen",
             "IN_THIS_ROOM": "In diesem Raum",
             "WHOS_WATCHING": "Wer schaut zu",
-            "FOLLOW_REQUESTS": "Follow-Anfragen",
+            "FOLLOW_REQUESTS": "Folge-Anfragen",
             "CONFIRM": "Bestätigen",
             "DELETE": "Löschen",
             "ANDOTHERS": "{username} + {amount} andere",
             "PRIVATE_ACCOUNT": "Dieses Konto ist privat",
-            "PRIVATE_ACCOUNT_DESCRIPTION": "Folgen Sie diesem Konto, um ihre Fotos und Videos zu sehen.",
+            "PRIVATE_ACCOUNT_DESCRIPTION": "Folge diesem Konto, um Fotos und Videos zu sehen.",
             "ERROR": "Fehler",
             "USERNAME_TAKEN": "Benutzername ist schon vergeben",
             "UNKNOWN": "Unbekannter Fehler",
             "UNKNOWN_ACCOUNT": "Das Konto existiert nicht",
+            "INVALID_USERNAME": "Ungültiger Username",
             "INCORRECT_PASSWORD": "Falsches Passwort",
-            "OK": "OK"
+            "USERNAME_NOT_ALLOWED": "Benutzername nicht erlaubt",
+            "OK": "OK",
+            "LOCATION": "Standort",
+            "CHOOSE_LOCATION": {
+                "TITLE": "Standort auswählen",
+                "DESCRIPTION": "Wähle einen Standort für diesen Beitrag aus",
+                "CANCEL": "Abbrechen",
+                "PROCEED": "Fortfahren"
+            },
+            "REPLIED_TO_YOUR_STORY": "Auf deine Story geantwortet",
+            "REPLIED_TO_YOUR_STORY_CONTENT": "Hat geantwortet: {content}",
+
+            "SHARE_TO_STORY": {
+                "TITLE": "Zur Story teilen",
+                "SUCCESS": "Post geteilt",
+                "DESCRIPTION": "Dein Post wurde für deine Story freigegeben"
+            },
+            "VIEW_POST": "Post ansehen"
         },
         "TWITTER": {
             "TITLE": "Birdy",
@@ -1084,6 +1275,7 @@
             "REPLIES": "Antworten",
             "MEDIA": "Medien",
             "LIKES": "Likes",
+            "RETWEETS": "Reposts",
             "CANCEL": "Abbrechen",
             "TWEET": "Tweet",
             "TWEET_REPLY": "Tweete deine Antwort",
@@ -1092,9 +1284,11 @@
             "SAVE": "Speichern",
             "NAME": "Name",
             "JOIN_DATE": "Beigetreten am",
-            "PROTECTED_POSTS": "Schütze deine Tweets",
+            "PRIVATE_ACCOUNT": "Privates Konto",
             "BIO": "Beschreibung",
             "SIGN_OUT": "Abmelden",
+            "CHANGE_PASSWORD": "Passwort ändern",
+            "DELETE_ACCOUNT": "Account löschen",
             "SIGN_OUT_POPUP": {
                 "TITLE": "Abmelden",
                 "DESCRIPTION": "Bist du dir sicher, dass du dich abmelden willst?",
@@ -1134,11 +1328,19 @@
                 "CANCEL": "Abbrechen",
                 "PROCEED": "Weiter"
             },
+            "VERIFIED": {
+                "LABEL": "Verifiziertes Konto",
+                "DESCRIPTION": "Dieses Konto ist verifiziert."
+            },
+            "VERIFIED_GOVERNMENT": {
+                "LABEL": "Staatskonto",
+                "DESCRIPTION": "Dieser Account ist ein offizieller Regierungsaccount."
+            },
             "YOU": "Du",
             "FOLLOW": "Folgen",
             "PENDING": "Ausstehend",
             "FOLLOWING": "Folge ich",
-            "FOLLOWERS": "Followers",
+            "FOLLOWERS": "Follower",
             "RETWEETED": "Retweeted",
             "REPLYING_TO": "Antwort an {name}",
             "RETWEETED_BY": "Retweeted von",
@@ -1147,11 +1349,12 @@
             "NOTIFICATIONS": "Benachrichtigungen",
             "FOLLOWS_YOU": "Folgt dir",
             "JOINED": "{date} beigetreten",
+            "PINNED_POST": "Angepinnter Beitrag",
             "LIKED_TWEET": "gefällt dein Tweet",
             "RETWEETED_TWEET": "hat deinen Tweet retweeted",
             "FOLLOWED": "folgt dir",
             "SIGN_UP_TEXT": "Schau was gerade in der Welt passiert",
-            "TERMS_OF_SERVICE": "Mit der Anmeldung stimmen Sie unseren Nutzungsbedingungen und Datenschutzbestimmungen zu.",
+            "TERMS_OF_SERVICE": "Mit der Anmeldung stimmst du unseren Nutzungsbedingungen und Datenschutzbestimmungen zu.",
             "HAS_ACCOUNT": "Du hast schon einen Account?",
             "CREATE_YOUR_ACCOUNT": "Account erstellen",
             "NAME_PLACEHOLDER": "Name",
@@ -1163,37 +1366,50 @@
             "SEARCH_DIRECT_MESSAGES": "Nachrichten durchsuchen",
             "SEARCH_TWITTER": "Birdy durchsuchen",
             "MESSAGE_PLACEHOLDER": "Nachricht...",
+            "MESSAGES": "Nachrichten",
+            "SEARCH_PEOPLE": "Personen suchen",
+            "CHANGE_PHOTO": "Foto ändern",
             "NOW": "Jetzt",
             "LOGIN": "Anmelden",
             "NEXT": "Weiter",
             "CREATE_ACCOUNT": "Account erstellen",
-            "PROMOTE": "Promote",
+            "PROMOTE": "Bewerben",
             "PIN": "Tweet anpinnen",
             "UNPIN": "Tweet nicht mehr anpinnen",
             "NEW_MESSAGE": "Neue Nachricht",
-            "PROMOTED": "Promoted",
+            "PROMOTED": "Beworben",
             "ADD_ACCOUNT": "Account hinzufügen",
             "FOLLOWER_REQUESTS": "Follower anfragen",
             "NEW_POSTS": "Neue Posts",
             "NEW_POST": "Neuer Post",
             "PROTECTED_TWEETS_TITLE": "Diese Stellen sind geschützt.",
-            "PROTECTED_TWEETS_DESCRIPTION": "Nur bestätigte Follower haben Zugang zu den Beiträgen und dem vollständigen Profil von @{Benutzername}. Tippen Sie auf die Schaltfläche \"Folgen\", um eine Folgeanfrage zu senden."
+            "PROTECTED_TWEETS_DESCRIPTION": "Nur bestätigte Follower haben Zugang zu den Beiträgen und dem vollständigen Profil von @{username}. Tippe auf „Folgen“, um eine Folgeanfrage zu senden.",
+            "INVALID_ACCOUNT": "Ungültiger Account",
+            "INVALID_PASSWORD": "Ungültiges Passwort",
+            "USERNAME_NOT_ALLOWED": "Benutzername nicht erlaubt",
+            "USERNAME_TAKEN": "Der Benutzername ist bereits vergeben"
         },
         "SERVICES": {
             "ACTIONS": "Verwaltung",
             "COMPANIES": "Unternehmen",
             "MESSAGES": "Nachrichten",
+            "JOBS": "Berufe",
+            "SETTINGS": "Einstellungen",
+
             "CLOSED": "Geschlossen",
             "YOUR_MESSAGES": "Deine Nachrichten",
-            "JOB_MESSAGES": "Job Nachrichten",
+            "JOB_MESSAGES": "Dienstnachrichten",
+
             "DUTY": "Dienst",
-            "DUTY_DESCRIPTION": "Ihren Dienststatus umschalten",
+            "DUTY_DESCRIPTION": "Deinen Dienststatus umschalten",
             "GO_ON_DUTY": "Melde dich zum Dienst",
             "GO_OFF_DUTY": "Melde dich vom Dienst ab",
-            "JOB_CALLS": "Job Anrufe",
+            "JOB_CALLS": "Dienstanrufe",
             "JOB_CALLS_DESCRIPTION": "{toggle} Anrufe von Kunden entgegennehmen.",
+
             "ENABLE": "Einschalten",
             "DISABLE": "Ausschalten",
+
             "DISABLE_CALLS": "Anrufe deaktivieren",
             "ENABLE_CALLS": "Anrufe aktivieren",
             "BALANCE": "Kontostand",
@@ -1201,11 +1417,14 @@
             "HIRE": "Einstellen",
             "SET_GRADE": "Stufe wählen",
             "UNEMPLOYED": "Du bist arbeitslos",
+
             "ALL": "Alles",
             "AVAILABLE": "Verfügbar",
             "SEARCH_EMPLOYEES": "Mitarbeiter suchen",
+
             "PERSONAL": "Persönlich",
             "JOB": "Job",
+
             "DEPOSIT_POPUP": {
                 "TITLE": "Einzahlen",
                 "DESCRIPTION": "Zahle Geld auf dein Firmenkonto",
@@ -1240,6 +1459,22 @@
                 "DESCRIPTION": "Bist du sicher, dass du {name} anrufen möchtest?",
                 "CANCEL": "Abbrechen",
                 "PROCEED": "Anrufen"
+            },
+            "LEAVE_POPUP": {
+                "TITLE": "Job kündigen",
+                "DESCRIPTION": "Bist du sicher, dass du {name} verlassen möchtest?",
+                "CANCEL": "Abbrechen",
+                "PROCEED": "Verlassen"
+            },
+            "QUICK_REPLIES": {
+                "REQUEST_LOCATION": {
+                    "TITLE": "Standort anfragen",
+                    "MESSAGE": "Kannst du bitte deinen Standort teilen?"
+                },
+                "OFFICER_EN_ROUTE": {
+                    "TITLE": "Beamter unterwegs",
+                    "MESSAGE": "Ein Beamter ist auf dem Weg zu dir."
+                }
             }
         },
         "CRYPTO": {
@@ -1254,8 +1489,14 @@
             "NOT_ENOUGH_COINS": "Du hast nicht genug Coins",
             "ATLEAST_ONE_COIN": "Du must mindestens einen {currency} {action}",
             "INVALID_COIN": "Ungültige Coin",
+            "TOO_HIGH": "Betrag ist zu hoch (max {amount})",
             "NO_NUMBER": "Keine Telefonnummer angegeben",
             "INVALID_NUMBER": "Falsche Telefonnummer (der Nutzer darf nicht online sein)",
+            "CHECK_FAILED": "Prüfungen fehlgeschlagen",
+            "BUY_DISABLED": "Der Kauf dieser Kryptowährung wurde deaktiviert",
+            "SELL_DISABLED": "Der Verkauf dieser Kryptowährung wurde deaktiviert.",
+            "INVALID_COIN_PRICE": "Die Kryptowährung hat kein wert",
+            "TRANSFER_DISABLED": "Die Übertragung wurde für diese Kryptowährung deaktiviert.",
             "ERROR": "Fehler",
             "CLOSE": "Schließen",
             "BUY_POPUP": {
@@ -1284,19 +1525,26 @@
                 "TITLE": "Erfolgreich überwiesen",
                 "DESCRIPTION": "Du hast erfolgreich ${amount} {coin} an {number} überwiesen",
                 "CLOSE": "Schließen"
+            },
+            "REFUND_TRANSACTION": "Rückerstattung aufgrund entferfter Kryptowährungen.",
+            "CONVERT_NOTIFICATION": {
+                "TITLE": "Kryptowährungen umgewandelt",
+                "DESCRIPTION": "Einige Kryptowährungen wurden entfernt und in {amount} {coinName} umgewandelt.."
             }
         },
         "TIKTOK": {
             "TITLE": "Trendy",
-            "HOME": "Home",
+
+            "HOME": "Start",
             "DISCOVER": "Erkunden",
             "INBOX": "Posteingang",
             "PROFILE": "Profil",
+
             "COMMENTS_TITLE": "{count} Kommentare",
             "REPLY": "Antworten",
             "VIEW_REPLIES": "Antworten anzeigen",
             "ADD_COMMENT": "Füge einen Kommentar hinzu...",
-            "REPLY_TO": "Antwort an {Name}",
+            "REPLY_TO": "Antwort an {name}",
             "PIN_COMMENT": "Kommentar anpinnen",
             "UNPIN_COMMENT": "Kommentar nicht mehr anpinnen",
             "DELETE_COMMENT": "Kommentar löschen",
@@ -1309,8 +1557,9 @@
             "MAX_PINNED_TITLE": "Maximale Anzahl angepinnt",
             "MAX_PINNED_DESCRIPTION": "Du kannst nur bis zu 3 Videos anpinnen",
             "OK": "OK",
-            "CREATOR": "Creator",
-            "LIKED_BY_CREATOR": "Gefällt dem Creator",
+            "CREATOR": "Ersteller",
+            "LIKED_BY_CREATOR": "Gefällt dem Ersteller",
+
             "PIN_VIDEO_POPUP": {
                 "TITLE": "Video anpinnen",
                 "DESCRIPTION": "Bist du sicher dass du das Video {action} möchtest?",
@@ -1329,6 +1578,7 @@
                 "CANCEL": "Abbrechen",
                 "PROCEED": "Ignorieren"
             },
+
             "SHARE_TITLE": "Teilen mit",
             "SHARE": "Teilen",
             "REPORT": "Melden",
@@ -1336,49 +1586,58 @@
             "ADD_FAVOURITE": "Zu Favoriten hinzufügen",
             "CANCEL": "Abbrechen",
             "GO_BACK": "Zurück",
-            "FOLLOWING": "Following",
-            "FOLLOWERS": "Followers",
-            "UNFOLLOW": "Unfollow",
-            "FOLLOW": "Follow",
+
+            "FOLLOWING": "Folge ich",
+            "FOLLOWERS": "Follower",
+            "UNFOLLOW": "Entfolgen",
+            "FOLLOW": "Folgen",
             "FOR_YOU": "Für dich",
             "VIDEOS": "Videos",
             "LIKES": "Likes",
+
             "UNFOLLOW_POPUP": {
-                "TITLE": "Unfollow",
+                "TITLE": "Entfolgen",
                 "DESCRIPTION": "Bist du dir sicher dass du {name} nicht mehr folgen möchtest?",
                 "CANCEL": "Abbrechen",
-                "PROCEED": "Unfollow"
+                "PROCEED": "Entfolgen"
             },
+
             "LOGIN_TITLE": "Bei Trendy anmelden",
-            "LOGIN_SUBTITLE": "Verwalten Sie Ihr Konto, prüfen Sie Benachrichtigungen, kommentieren Sie Videos und vieles mehr.",
+            "LOGIN_SUBTITLE": "Verwalte dein Konto, prüfe Benachrichtigungen, kommentiere Videos und vieles mehr.",
             "SIGNUP_TITLE": "Bei Trendy registrieren",
-            "SIGNUP_SUBTITLE": "Erstellen Sie ein Profil, folgen Sie anderen Konten, machen Sie Ihre eigenen Videos und vieles mehr.",
+            "SIGNUP_SUBTITLE": "Erstelle ein Profil, folge anderen Konten, erstelle deine eigenen Videos und vieles mehr.",
             "NAME": "Name",
-            "USERNAME": "Username",
+            "USERNAME": "Benutzername",
             "PASSWORD": "Passwort",
             "BIO": "Bio",
             "SHOW_LIKES": "Likes anzeigen",
+
             "LOGIN": "Anmelden",
             "SIGNUP": "Registrieren",
             "NO_ACCOUNT": "Noch keinen Account?",
             "ALREADY_ACCOUNT": "Hasst du bereits einen Account?",
             "SEARCH_PLACEHOLDER": "Suche nach Usern",
+
             "STARTED_FOLLOWING": "folgt dir jetzt.",
             "LIKED_VIDEO": "hat dein Video geliked.",
             "LIKED_COMMENT": "hat deinen Kommentar geliked.",
             "SAVED_VIDEO": "hat dein Video zu Favoriten hinzugefügt.",
             "COMMENTED": "kommentierte: {comment}",
             "REPLIED": "hat auf deinen Kommentar geantwortet: {comment}",
+
             "EDIT_PROFILE": "Profil bearbeiten",
             "MESSAGE": "Nachricht",
             "CHANGE_PHOTO": "Foto ändern",
             "LOGOUT": "Abmelden",
+            "CHANGE_PASSWORD": "Passwort ändern",
+            "DELETE_ACCOUNT": "Account löschen",
             "ADD_TO_YOUR_PROFILE": "Zu deinem Profil hinzufügen",
             "LIKED_HIDDEN_TITLE": "Die von diesem User geliketen Videos sind privat.",
             "LIKED_HIDDEN_SUBTITLE": "Videos, die {name} geliket hat, sind derzeit privat.",
+
             "INVALID_ACCOUNT_POPUP": {
                 "TITLE": "Ungültig {name}",
-                "DESCRIPTION": "Du bist nicht bei dem von dir eingegebenen Konto {Name} angemeldet, bitte korrigiere es.",
+                "DESCRIPTION": "Du bist nicht bei dem von dir eingegebenen Konto {name} angemeldet, bitte korrigiere es.",
                 "OK": "OK"
             },
             "REMOVE_ACCOUNT_POPUP": {
@@ -1387,17 +1646,20 @@
                 "CANCEL": "Abbrechen",
                 "PROCEED": "Entfernen"
             },
+
             "ADD_ACCOUNT_TITLE": "Account hinzufügen",
             "ADD_ACCOUNT": "Füge {name} zu deinem Profil hinzu",
             "UPLOAD_VIDEO": "Video hochladen",
+            "UPLOAD": "Hochladen",
             "PREVIEW": "Vorschau",
             "CAPTION": "Titel",
             "CAPTION_PLACEHOLDER": "Füge einen Titel hinzu...",
-            "TTS": "Text to Speech (TTS)",
+            "TTS": "Text-zu-Sprache (TTS)",
             "TTS_PLACEHOLDER": "Füge text to speech hinzu...",
             "MUSIC": "Musik",
             "SELECT_MUSIC": "Wähle Musik aus",
             "OPTIONAL": "Optional",
+
             "DIRECT_MESSAGES": "Direktnachrichten",
             "ALL_ACTIVITY": "Alle Aktivitäten",
             "NO_NOTIFICATIONS": "Benachrichtigungen sind nicht verfügbar",
@@ -1408,7 +1670,8 @@
         },
         "VOICEMEMO": {
             "TITLE": "Sprachnotiz",
-            "ALL_RECORDINGS": "Alle Aufnahmen",
+            "VOICE_RECORDINGS": "Sprachaufnahmen",
+            "SEARCH_RECORDINGS": "Aufnahmen suchen",
             "DEFAULT_NAME": "Neue Aufnahme",
             "DELETE_POPUP": {
                 "TITLE": "Sprachnotiz löschen",
@@ -1426,6 +1689,22 @@
                 "DESCRIPTION": "Du kannst keine Aufnahme ohne Ton speichern",
                 "OK": "OK"
             }
+        },
+        "BROWSER": {
+            "TITLE": "Browser",
+            "SEARCH_PLACEHOLDER": "Suchen oder URL eingeben",
+            "NEW_TAB": "Neuer Tab",
+            "TABS": "Tabs",
+            "TAB": "Tab",
+            "DONE": "Fertig",
+            "CLOSE_ALL": "Alle schließen",
+            "HISTORY": "Verlauf",
+            "BOOKMARKS": "Lesezeichen",
+            "BOOKMARK_REMOVE": "Lesezeichen löschen",
+            "NO_BOOKMARKS": "Noch keine Lesezeichen",
+            "NO_HISTORY": "Noch kein Verlauf",
+            "FAILED_LOAD_PAGE": "Website nicht erreichbar",
+            "FAILED_LOAD_PAGE_DESCRIPTION": "Diese Website erlaubt kein Iframing. Dies ist kein Fehler."
         }
     },
     "COMPONENTS": {
@@ -1451,9 +1730,11 @@
         },
         "SHARE": {
             "COPY_PHOTO": "Foto kopieren",
+            "COPY_VIDEO": "Video kopieren",
             "USE_WALLPAPER": "Als Hintergrundbild verwenden",
             "COPY_NUMBER": "Nummer kopieren",
-            "AIRDROP_SENT": "Airdrop gesendet",
+            "COPY_LINK": "Link kopieren",
+            "AIRDROP_SENT": "AirShare gesendet",
             "AIRDROP_ACCEPTED": "Angenommen",
             "AIRDROP_DECLINED": "Abgelehnt",
             "AIRDROP_NO_USERS": "Keine Handys in der Nähe",
@@ -1470,7 +1751,7 @@
             }
         },
         "AIRDROP": {
-            "TITLE": "Airdrop",
+            "TITLE": "AirShare",
             "TEXT": "{sender} will ein {type} mit dir teilen",
             "VIDEO": "Video",
             "PHOTO": "Foto",
@@ -1479,6 +1760,7 @@
             "NOTE": "Notiz",
             "VOICEMEMO": "Sprachnotiz",
             "PLAYLIST": "Playlist",
+            "ALBUM": "Album",
             "DECLINE": "Ablehnen",
             "ACCEPT": "Akzeptieren"
         },
@@ -1508,20 +1790,20 @@
             "COLOR": "Farbe"
         },
         "GIF_SELECTOR": {
-            "SEARCH": "Tenor suchen",
+            "SEARCH": "KLIPY suchen",
             "BACK": "Zurück"
         }
     },
     "SETUP": {
         "HELLO": "Hallo",
-        "SELECT_LANGUAGE": "Wählen Sie Ihre Sprache",
+        "SELECT_LANGUAGE": "Wähle deine Sprache",
         "NEXT": "Klicke zum öffnen",
         "CREATE_PASSCODE": "Passcode erstellen",
         "CREATE_PASSCODE_TEXT": "Erstelle einen Passcode, dieser wird genutzt um dein Handy zu entsperren",
         "SKIP": "Überspringen",
         "FACE_ID_SETUP": "Face ID einrichten",
         "FACE_ID_TEXT": "Richte Face ID ein, um dein Telefon automatisch zu entsperren, wenn dein Gesicht im Bild ist.",
-        "FACE_ID_TEXT_ALT": "Die Gesichtsentsperrung funktioniert nur, wenn Ihr Gesicht nicht verdeckt ist.",
+        "FACE_ID_TEXT_ALT": "Die Gesichtsentsperrung funktioniert nur, wenn dein Gesicht nicht verdeckt ist.",
         "ENABLE_FACE_ID": "Face ID aktivieren",
         "APPEARANCE": "Aussehen",
         "APPEARANCE_TEXT": "Wähle ein helles oder dunkles Aussehen",
@@ -1531,6 +1813,7 @@
     },
     "HOMESCREEN": {
         "DONE": "Fertig",
+        "CLOSE_ALL": "Alles schließen",
         "REMOVE_APP_POPUP": {
             "TITLE": "'{app}' entfernen?",
             "DESCRIPTION": "Beim Löschen dieser App werden die Daten NICHT gelöscht. Die App kann später im App Store neu installiert werden.",
@@ -1544,10 +1827,27 @@
         "FONT_AND_COLOR": "Schrift und Farbe"
     },
     "MISC": {
+        "ERROR": {
+            "TITLE": "Fehler",
+            "DESCRIPTION": "Beim Ausführen der Aktion ist ein Fehler aufgetreten",
+            "OK": "OK"
+        },
+        "ORDINAL": {
+            "ZERO": ".",
+            "ONE": ".",
+            "TWO": ".",
+            "FEW": ".",
+            "MANY": ".",
+            "OTHER": "."
+        },
         "AIRPLANE_MODE_POPUP": {
             "TITLE": "Fehler",
             "DESCRIPTION": "Du versuchst eine Aktion auszuführen, die Internetzugang erfordert. Deaktiviere den Flugmodus, um fortzufahren.",
             "OK": "OK"
+        },
+        "NO_CONNECTION": {
+            "TITLE": "Keine Verbindung",
+            "DESCRIPTION": "Um diese App nutzen zu können, benötigen Sie einen Internetzugang."
         },
         "TODAY_TIME": "Heute, {hours}:{minutes}",
         "YESTERDAY_TIME": "Gestern, {hours}:{minutes}",
@@ -1573,13 +1873,16 @@
             "CANCEL": "Abbrechen",
             "PROCEED": "Fortfahren",
             "OK": "OK"
-        }
+        },
+
+        "COPY": "Kopieren",
+        "OPEN_IN_BROWSER": "Im Browser öffnen"
     },
     "BACKEND": {
         "CALLS": {
             "NO_CALLER_ID": "Keine Anrufer ID",
             "MISSED_CALL": "Verpasster Anruf",
-            "NEW_VOICEMAIL": "Voicemail"
+            "NEW_VOICEMAIL": "Sprachnachricht"
         },
         "GARAGE": {
             "VALET": "Parkservice",
@@ -1596,11 +1899,11 @@
             "JOINED_LIVE": "{invitee} ist jetzt live mit {inviter}.",
             "LIKED_PHOTO": "{username} hat gefällt dein Foto",
             "LIKED_COMMENT": "{username} gefällt dein Kommentar",
-            "COMMENTED": "{username} commented on your post",
+            "COMMENTED": "{username} hat deinen Beitrag kommentiert",
             "NEW_FOLLOWER": "{username} folgt dir jetzt",
-            "FOLLOW_REQUEST_ACCEPTED_TITLE": "Follow-Anfrage akzeptiert",
-            "FOLLOW_REQUEST_ACCEPTED_DESCRIPTION": "{displayName} ({username}) hat deine Follow-Anfrage akzeptiert.",
-            "NEW_FOLLOW_REQUEST_TITLE": "Neue Follow-Anfrage",
+            "FOLLOW_REQUEST_ACCEPTED_TITLE": "Folge-Anfrage akzeptiert",
+            "FOLLOW_REQUEST_ACCEPTED_DESCRIPTION": "{displayName} ({username}) hat deine Folge-Anfrage akzeptiert.",
+            "NEW_FOLLOW_REQUEST_TITLE": "Neue Folge-Anfrage",
             "NEW_FOLLOW_REQUEST_DESCRIPTION": "{displayName} ({username}) möchte dir folgen."
         },
         "TINDER": {
@@ -1612,7 +1915,9 @@
             "FLIP_CAMERA": "Drücke {key} um die Kamera zu drehen",
             "TOGGLE_FLASH": "Drücke {key} um den Blitz umzuschalten",
             "TOGGLE_CURSOR": "Drücke {key} um den Cursor umzuschalten und dich umzusehen",
-            "CHANGE_MODE": "Drücke {key} {key2} um den Kameramodus zu wechseln"
+            "CHANGE_MODE": "Drücke {key} {key2} um den Kameramodus zu wechseln",
+            "ROLL": "Drücke {key} {key2}, um die Kamera zu drehen",
+            "FREEZE": "Drücke {key}, um die Kamera einzufrieren/aufzutauen"
         },
         "SERVICES": {
             "NEW_MESSAGE": "Neue Nachricht",
@@ -1624,8 +1929,8 @@
             "REPLY": "{displayName} antwortet:",
             "FOLLOW": "{username} folgt dir jetzt",
             "TWEET": "{username} hat gepostet",
-            "FOLLOW_REQUEST_ACCEPTED_DESCRIPTION": "@{username} hat deine Follow-Anfrage akzeptiert.",
-            "NEW_FOLLOW_REQUEST": "@{username} hat dir eine Follow-Anfrage gesendet."
+            "FOLLOW_REQUEST_ACCEPTED_DESCRIPTION": "@{username} hat deine Folge-Anfrage akzeptiert.",
+            "NEW_FOLLOW_REQUEST": "@{username} hat dir eine Folge-Anfrage gesendet."
         },
         "TIKTOK": {
             "LIKE": "{displayName} gefällt dein Video",
@@ -1638,7 +1943,7 @@
         },
         "MISC": {
             "VERIFIED": "Dein Account wurde verifiziert",
-            "X_PHONE": "{name}'s Phone",
+            "X_PHONE": "Telefon von {name}",
             "LOGGED_OUT_PASSWORD": {
                 "TITLE": "Du wurdest abgemeldet",
                 "DESCRIPTION": "Du wurdest von deinem Konto abgemeldet, da dein Passwort geändert wurde."
@@ -1660,48 +1965,61 @@
             }
         },
         "LOGS": {
-            "MAIL_TITLE": "Email",
+            "MAIL_TITLE": "E-Mail",
             "NEW_MAIL": "{sender} hat eine Email an {recipient} gesendet",
+
             "MESSAGE_TITLE": "Textnachricht",
             "NEW_MESSAGE": "{sender} hat eine Textnachricht an {recipient} gesendet: {message}",
+
             "CALL_ENDED": "Anruf beendet",
             "CALL_DESCRIPTION": "Ein Anruf zwischen`{caller}` und `{callee}` welcher {duration}s dauerte wurde beendet. Antwortet: `{answered}`",
+
             "NEW_SERVICE_TITLE": "Neue Nachricht",
             "NEW_SERVICE_CONTENT": "{sender} hat eine Nachricht an {channel} gesendet: {message}",
+
             "RECEIVED_TITLE": "${amount} erhalten",
             "PAID_TITLE": "${amount} bezahlt",
             "TRANSACTION": "{number} hat eine Transaktion von ${amount} an {company} vorgenommen",
+
             "BOUGHT_CRYPTO": "Crypto gekauft",
             "SOLD_CRYPTO": "Crypto verkauft",
             "CRYPTO_DETAILS": "**Währung**: {coin}\n**Menge**: {amount}\n**Wert**: ${price}",
             "TRANSFERRED_CRYPTO": "Krypto übertragen",
             "TRANSFERRED_CRYPTO_DETAILS": "**Währung**: {coin}\n**Menge**: {amount}\n**An**: {to}\n**Von**: {from}",
+
             "DARKCHAT_CREATED_TITLE": "Kanal erstellt",
             "DARKCHAT_CREATED_DESCRIPTION": "{creator} hat einen Kanal namens {channel} erstellt",
             "DARKCHAT_MESSAGE_TITLE": "Neue Nachricht",
             "DARKCHAT_MESSAGE_DESCRIPTION": "{sender} hat eine Nachricht in {channel} gesendet: {message}",
+
             "MARKETPLACE_NEW_TITLE": "Neues Angebot",
             "MARKETPLACE_NEW_DESCRIPTION": "**Verkäufer**: {seller}\n**Titel**: {title}\n**Preis**: ${price}\n**Beschreibung**: {description}\n**Anhänge**: {attachments}\n**ID**: {id}",
             "MARKETPLACE_DELETED": "Beitrag gelöscht",
+
             "YELLOWPAGES_NEW_TITLE": "Neuer Beitrag",
             "YELLOWPAGES_NEW_DESCRIPTION": "**Titel**: {title}\n**Beschreibung**: {description}\n**Anhang**: {attachment}\n**ID**: {id}",
             "YELLOWPAGES_DELETED": "Beitrag gelöscht",
+
             "LIVE_TITLE": "Live",
             "STARTED_LIVE": "{username} hat ein Live-Video gestartet",
             "ENDED_LIVE": "{username} hat ein Live-Video beendet",
             "ADDED_STORY": "{username} hat ein Foto zu ihrer Story hinzugefügt",
+
             "TRENDY_UPLOAD_TITLE": "Neues Video",
             "TRENDY_UPLOAD_DESCRIPTION": "{username} hat ein neues Video mit dem Untertitel {caption} und der ID {id} hochgeladen",
             "TRENDY_DELETE_TITLE": "Ein Video gelöscht",
             "TRENDY_DELETE_DESCRIPTION": "{username} hat ein Video mit der ID {id} gelöscht",
+
             "UPLOADED_MEDIA": "Medien hochgeladen",
             "UPLOADED_MEDIA_DESCRIPTION": "Hat ein {type} mit der ID {id} aufgenommen\n{link}",
             "VIDEO": "Video",
             "PHOTO": "Foto",
+
             "CHANGED_PASSWORD": {
                 "TITLE": "Passwort geändert",
                 "DESCRIPTION": "{number} hat das Passwort für das Konto {username} auf {app} geändert."
             },
+
             "DELETED_ACCOUNT": {
                 "TITLE": "Konto gelöscht",
                 "DESCRIPTION": "{number} hat das Konto {username} auf {app} gelöscht."

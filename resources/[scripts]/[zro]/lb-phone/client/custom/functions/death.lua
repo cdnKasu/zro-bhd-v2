@@ -1,11 +1,11 @@
 local alreadyDead = false
 
-local function justDied()
+local function JustDied()
     alreadyDead = true
 
     OnDeath()
 
-    while IsPedDeadOrDying(PlayerPedId(), false) do
+    while IsPedDeadOrDying(PlayerPedId(), false) or ESX?.PlayerData?.dead do
         Wait(500)
     end
 
@@ -14,12 +14,12 @@ end
 
 AddEventHandler("CEventDeath", function(entities, entity, data)
     if entities[1] == PlayerPedId() and not alreadyDead then
-        justDied()
+        JustDied()
     end
 end)
 
 AddEventHandler("CEventEntityDamaged", function()
     if IsPedDeadOrDying(PlayerPedId(), false) and not alreadyDead then
-        justDied()
+        JustDied()
     end
 end)

@@ -1,19 +1,24 @@
 ---Adds a transaction to the wallet app and sends a notification
 ---@param phoneNumber string
 ---@param amount number
----@param company string
+---@param title string
 ---@param logo? string
----@return nil
-function AddTransaction(phoneNumber, amount, company, logo)
-    if not phoneNumber or not amount or not company then
+function AddTransaction(phoneNumber, amount, title, logo)
+    if not phoneNumber or not amount or not title then
         return
     end
 
+    title = LimitStringLength(title, 50)
+
+    if logo and not IsTextWithinLimit(logo, 500) then
+        logo = nil
+    end
+
     MySQL.insert.await("INSERT INTO phone_wallet_transactions (phone_number, amount, company, logo) VALUES (@phoneNumber, @amount, @company, @logo)", {
-        ["@phoneNumber"] = phoneNumber,
-        ["@amount"] = amount,
-        ["@company"] = company,
-        ["@logo"] = logo
+        phoneNumber = phoneNumber,
+        amount = amount,
+        company = title,
+        logo = logo
     })
 
     local source = GetSourceFromNumber(phoneNumber)
@@ -21,10 +26,18 @@ function AddTransaction(phoneNumber, amount, company, logo)
 
     SendNotification(phoneNumber, {
         app = "Wallet",
-        title = company,
+        title = title,
         content = content,
         thumbnail = logo
     })
+
+    TriggerEvent("lb-phone:onAddTransaction", amount > 0 and "received" or "paid", phoneNumber, amount, title, logo)
+
+    Log("Wallet", source or nil, amount > 0 and "success" or "error", L("BACKEND.LOGS." .. (amount > 0 and "RECEIVED" or "PAID") .. "_TITLE", { amount = math.abs(amount) }), L("BACKEND.LOGS.TRANSACTION", {
+        number = FormatNumber(phoneNumber),
+        amount = amount,
+        company = title
+    }), logo)
 
     if not source then
         return
@@ -32,24 +45,18 @@ function AddTransaction(phoneNumber, amount, company, logo)
 
     TriggerClientEvent("phone:wallet:addTransaction", source, {
         amount = amount,
-        company = company,
+        company = title,
         logo = logo,
         timestamp = os.time()
     })
-
-    Log("Wallet", source, amount > 0 and "success" or "error", L("BACKEND.LOGS." .. (amount > 0 and "RECEIVED" or "PAID") .. "_TITLE", { amount = math.abs(amount) }), L("BACKEND.LOGS.TRANSACTION", {
-        number = FormatNumber(phoneNumber),
-        amount = amount,
-        company = company
-    }), logo)
-
-    TriggerEvent("lb-phone:onAddTransaction", amount > 0 and "received" or "paid", phoneNumber, amount, company, logo)
 end
+
+exports("AddTransaction", AddTransaction)
 
 ---@param phoneNumber string
 ---@param page? number
 ---@param perPage? number
-local function getTransactions(phoneNumber, page, perPage)
+local function GetTransactions(phoneNumber, page, perPage)
     page = math.max(page or 0, 0)
     perPage = math.max(perPage or 5, 1)
 
@@ -71,18 +78,26 @@ end)
 ---@param page number
 ---@param recent? true
 BaseCallback("wallet:getTransactions", function(source, phoneNumber, page, recent)
-    return getTransactions(phoneNumber, page, recent and 5 or 25)
+    return GetTransactions(phoneNumber, page, recent and 5 or 25)
 end)
 
 BaseCallback("wallet:doesNumberExist", function(source, phoneNumber, number)
-    return GetSourceFromNumber(number) ~= false
+    local sourceFromNumber = GetSourceFromNumber(number)
+
+    if sourceFromNumber then
+        return true
+    end
+
+    if Config.TransferOffline then
+        return MySQL.scalar.await("SELECT 1 FROM phone_phones WHERE phone_number = ?", { number }) == 1
+    end
 end, false)
 
 ---@param data { amount: number, phoneNumber: string }
 BaseCallback("wallet:sendPayment", function(source, phoneNumber, data)
-    amount = tonumber(data.amount)
+    local amount = math.floor(tonumber(data.amount) or 0)
 
-    if not amount or amount <= 0 then
+    if not IsValidAmount(amount) then
         return { success = false, reason = "INVALID_AMOUNT" }
     end
 
@@ -111,34 +126,71 @@ BaseCallback("wallet:sendPayment", function(source, phoneNumber, data)
     end
 
     local sendToSource = GetSourceFromNumber(data.phoneNumber)
-    local added = AddMoney(sendToSource, amount)
+    ---@type string?
+    local sendToIdentifier
 
-    if not added then
+    if not sendToSource and Config.TransferOffline and AddMoneyOffline then
+        local identifier = GetIdentifier(source)
+
+        sendToIdentifier = MySQL.scalar.await("SELECT owner_id FROM phone_phones WHERE phone_number = ?", { data.phoneNumber })
+
+        if sendToIdentifier == identifier then
+            debugprint("Can't send money to yourself (identifier).", identifier, sendToIdentifier)
+
+            return { success = false, reason = "FAILED_ADD" }
+        end
+
+        sendToSource = sendToIdentifier and GetSourceFromIdentifier and GetSourceFromIdentifier(sendToIdentifier) or false
+    end
+
+    if sendToSource == source then
+        debugprint("Can't send money to yourself (source).", source, sendToSource)
+
         return { success = false, reason = "FAILED_ADD" }
     end
 
-    RemoveMoney(source, amount)
+    if not sendToSource and not sendToIdentifier then
+        return { success = false, reason = "FAILED_ADD" }
+    end
+
+    if not RemoveMoney(source, amount) then
+        return { success = false, reason = "INSUFFICIENT_FUNDS" }
+    end
+
+    local added = false
+
+    if sendToSource then
+        added = AddMoney(sendToSource, amount)
+    elseif sendToIdentifier then
+        added = AddMoneyOffline(sendToIdentifier, amount)
+    end
+
+    if not added then
+        AddMoney(source, amount)
+
+        return { success = false, reason = "FAILED_ADD" }
+    end
+
     SendMessage(phoneNumber, data.phoneNumber, "<!SENT-PAYMENT-" .. amount .. "!>")
 
     GetContact(data.phoneNumber, phoneNumber, function(contact)
-        contact = contact?[1]
-
         if contact then
-            AddTransaction(phoneNumber, -amount, contact.name, contact.profile_image)
+            AddTransaction(phoneNumber, -amount, contact.name, contact.avatar)
         else
             AddTransaction(phoneNumber, -amount, data.phoneNumber)
         end
     end)
 
     GetContact(phoneNumber, data.phoneNumber, function(contact)
-        contact = contact?[1]
-
         if contact then
-            AddTransaction(data.phoneNumber, amount, contact.name, contact.profile_image)
+            AddTransaction(data.phoneNumber, amount, contact.name, contact.avatar)
         else
             AddTransaction(data.phoneNumber, amount, phoneNumber)
         end
     end)
 
     return { success = true }
-end)
+end, nil, {
+    defaultReturn = { success = false, reason = "UNKNOWN_ERROR" },
+    preventSpam = true,
+})

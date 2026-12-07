@@ -3,6 +3,21 @@
 --                                         WE WILL NOT HELP YOU, OR ANSWER ANY QUESTIONS                                         --
 -----------------------------------------------------------------------------------------------------------------------------------
 
+---@class UploadMethod
+---@field url string # Upload URL. Supports PRESIGNED_URL, which will automatically get replaced with the URL returned by GetPresignedUrl (server/custom/functions/functions.lua)
+---@field httpMethod? "POST" | "PUT" # Defaults to "POST" if not defined
+---@field headers? table<string, any> # These placeholders are supported: API_KEY, PLAYER_IDENTIFIER, PLAYER_NAME, RESOURCE_NAME, PLAYER_DATA (json encoded)
+---@field uploadType? "formdata" | "binary" | "base64" # Defaults to "formdata" if not defined
+---@field success? { path: string } # The path to the file. Supports nested paths, e.g. "data.0.url" (translates to data[0].url)
+---@field error? { path: string, value: any } # The path to the error value and the value to check for
+---@field field? string # The field name (only needed if using "formdata")
+---@field suffix? string # Add a suffix to the url? Only needed if your upload server doesn't return the correct file extension
+---@field bodyTemplate? table<string, any> # JSON body template for base64 uploads. These placeholders are supported: BASE64_DATA, FILE_EXTENSION, PLAYER_DATA, RESOURCE_NAME
+---@field sendPlayer? string # The formdata field to send player's metadata (json encoded)
+---@field sendResource? boolean # The formdata field to send the resource name
+---@field formData? table<string, any>
+
+---@type table<string, { Default: UploadMethod?, Video?: UploadMethod, Image?: UploadMethod, Audio?: UploadMethod }>
 UploadMethods = {
     Custom = {
         Video = {
@@ -18,7 +33,6 @@ UploadMethods = {
             success = {
                 path = "url" -- The path to the video file (res.url)
             },
-            suffix = "webm", -- Add a suffix to the url (not needed if you return the correct name)
         },
         Image = {
             url = "https://your-custom-url.com/upload?api=API_KEY",
@@ -33,7 +47,6 @@ UploadMethods = {
             success = {
                 path = "url" -- The path to the image file (res.url)
             },
-            suffix = "png", -- Add a suffix to the url (not needed if you return the correct name)
         },
         Audio = {
             url = "https://your-custom-url.com/upload?api=API_KEY",
@@ -48,149 +61,34 @@ UploadMethods = {
             success = {
                 path = "url" -- The path to the audio file (res.url)
             },
-            suffix = "mp3", -- Add a suffix to the url (not needed if you return the correct name)
-        },
-    },
-    Discord = {
-        Video = {
-            url = "API_KEY",
-            field = "files[]",
-            error = {
-                path = "code",
-                value = 0
-            },
-            success = {
-                path = "attachments.0.url"
-            },
-        },
-        Image = {
-            url = "API_KEY",
-            field = "files[]",
-            error = {
-                path = "code",
-                value = 0
-            },
-            success = {
-                path = "attachments.0.url"
-            }
-        },
-        Audio = {
-            url = "API_KEY",
-            field = "files[]",
-            error = {
-                path = "code",
-                value = 0
-            },
-            success = {
-                path = "attachments.0.url"
-            }
-        },
-    },
-    Imgur = {
-        Video = {
-            url = "https://api.imgur.com/3/upload",
-            field = "image",
-            headers = {
-                ["Authorization"] = "Client-ID API_KEY"
-            },
-            error = {
-                path = "success",
-                value = false
-            },
-            success = {
-                path = "data.link"
-            },
-            suffix = "mp4",
-        },
-        Image = {
-            url = "https://api.imgur.com/3/upload",
-            field = "image",
-            headers = {
-                ["Authorization"] = "Client-ID API_KEY"
-            },
-            error = {
-                path = "success",
-                value = false
-            },
-            success = {
-                path = "data.link"
-            },
         },
     },
     Fivemanage = {
-        Video = {
-            url = "https://api.fivemanage.com/api/video",
-            field = "video",
-            headers = {
-                ["Authorization"] = "API_KEY"
-            },
+        Default = {
+            url = "PRESIGNED_URL",
+            field = "file",
             success = {
-                path = "url"
+                path = "data.url"
             },
-        },
-        Image = {
-            url = "https://api.fivemanage.com/api/image",
-            field = "image",
-            headers = {
-                ["Authorization"] = "API_KEY"
-            },
-            success = {
-                path = "url"
-            }
-        },
-        Audio = {
-            url = "https://api.fivemanage.com/api/audio",
-            field = "recording",
-            headers = {
-                ["Authorization"] = "API_KEY"
-            },
-            success = {
-                path = "url"
-            }
+            sendPlayer = "metadata"
         },
     },
-    LBUpload = {
-        Video = {
-            url = "https://BASE_URL/lb-upload/",
-            field = "file",
-            headers = {
-                ["Authorization"] = "API_KEY"
-            },
-            error = {
-                path = "success",
-                value = false
-            },
-            success = {
-                path = "link"
-            },
-        },
-        Image = {
-            url = "https://BASE_URL/lb-upload/",
-            field = "file",
-            headers = {
-                ["Authorization"] = "API_KEY"
-            },
-            error = {
-                path = "success",
-                value = false
-            },
-            success = {
-                path = "link"
-            },
-        },
-        Audio = {
-            url = "https://BASE_URL/lb-upload/",
-            field = "file",
-            headers = {
-                ["Authorization"] = "API_KEY"
-            },
-            error = {
-                path = "success",
-                value = false
-            },
-            success = {
-                path = "link"
-            },
-        },
+    LBPresigned = { -- https://github.com/lbphone/lb-presigned
+        Default = {
+            url = "PRESIGNED_URL",
+            httpMethod = "PUT",
+            uploadType = "binary",
+        }
     },
+    Qbox = {
+        Default = {
+            url = "PRESIGNED_URL",
+            httpMethod = "POST",
+            uploadType = "formdata",
+            field = "file",
+            success = {
+                path = "data.url"
+            }
+        }
+    }
 }

@@ -2,123 +2,401 @@ if Config.Framework ~= "ox" then
     return
 end
 
-CreateThread(function()
-    debugprint("Loading OX")
-    while GetResourceState("ox_core") ~= "started" do
-        debugprint("Waiting for ox_core to start")
-        Wait(500)
+-- We have to use our own wrapper for ox_core as it uses ox_lib, breaking the phone.
+
+local oxCore = exports.ox_core
+
+local function GetPlayerData(source, ...)
+    return oxCore:CallPlayer(source, "get", ...)
+end
+
+---@param source number
+---@return number | nil
+local function GetAccountId(source)
+    local identifier = GetIdentifier(source)
+
+    if not identifier then
+        return
     end
 
-    local file = "imports/server.lua"
-    local import = LoadResourceFile("ox_core", file)
-    local func, err = load(import, ("@@ox_core/%s"):format(file))
-    if not func then
-        return Citizen.Trace(("^1Error loading %s: %s^7"):format(file, err))
-    end
-    func()
-    debugprint("OX loaded")
+    return oxCore:GetCharacterAccount(identifier)?.accountId
+end
 
-    ---@param source number
-    ---@return string | nil
-    function GetIdentifier(source)
-        local player = Ox.GetPlayer(source)
-        return tostring(player.charid)
-    end
+---@param source number
+---@return string | nil
+function GetIdentifier(source)
+    return oxCore:GetPlayer(source)?.charId
+end
 
-    ---Check if a player has a phone with a specific number
-    ---@param source any
-    ---@param number string
-    ---@return boolean
-    function HasPhoneItem(source, number)
-        if not Config.Item.Require then
-            return true
+---@param identifier string | number
+---@return number?
+function GetSourceFromIdentifier(identifier)
+    local players = GetPlayers()
+
+    for i = 1, #players do
+        local player = tonumber(players[i])
+
+        if player and tostring(GetIdentifier(player)) == tostring(identifier) then
+            return player
         end
-
-        if Config.Item.Unique then
-            return HasPhoneNumber(source, number)
-        end
-
-        if GetResourceState("ox_inventory") == "started" then
-            return (exports.ox_inventory:Search(source, "count", Config.Item.Name) or 0) > 0
-        end
-
-        return true
     end
+end
 
-    ---Get a player's character name
-    ---@param source any
-    ---@return string # Firstname
-    ---@return string # Lastname
-    function GetCharacterName(source)
-        local player = Ox.GetPlayer(source)
-        return player.firstname, player.lastname
-    end
+---@param source number
+---@param itemName string
+function HasItem(source, itemName)
+    return (exports.ox_inventory:Search(source, "count", itemName) or 0) > 0
+end
 
-    ---Get an array of player sources with a specific job
-    ---@param job string
-    ---@return table # Player sources
-    function GetEmployees(job)
-        local employees = {}
-        local players = Ox.GetPlayers(false, {
-            groups = {job}
-        })
-        for i = 1, #players do
-            employees[#employees+1] = players[i].source
-        end
-        return players
-    end
+---@param source number
+---@return string firstname
+---@return string lastname
+function GetCharacterName(source)
+    return GetPlayerData(source, "firstName"), GetPlayerData(source, "lastName")
+end
 
-    ---Get the bank balance of a player
-    ---@param source any
-    ---@return number
-    function GetBalance(source)
-        if GetResourceState("pefcl") == "started" then
-            return exports.pefcl:getDefaultAccountBalance(source)?.data or 0
-        end
+---@param source any
+---@return integer
+function GetBalance(source)
+    local accountId = GetAccountId(source)
 
-        return 0
-    end
+    return accountId and oxCore:CallAccount(accountId, "get", "balance") or 0
+end
 
-    ---Add money to a player's bank account
-    ---@param source any
-    ---@param amount integer
-    ---@return boolean # Success
-    function AddMoney(source, amount)
-        if GetResourceState("pefcl") == "started" then
-            return exports.pefcl:addBankBalance(source, { amount = amount, message = "LB Phone" })
-        end
+---@param source any
+---@param amount number
+---@return boolean success
+function AddMoney(source, amount)
+    local accountId = GetAccountId(source)
 
+    if not accountId then
         return false
     end
 
-    ---Remove money from a player's bank account
-    ---@param source any
-    ---@param amount integer
-    ---@return boolean # Success
-    function RemoveMoney(source, amount)
-        if GetResourceState("pefcl") == "started" then
-            return exports.pefcl:removeBankBalance(source, { amount = amount, message = "LB Phone" })
-        end
+    return oxCore:CallAccount(accountId, "addBalance", {
+        amount = math.floor(amount),
+        message = "Phone"
+    })?.success == true
+end
 
+---@param source any
+---@param amount number
+---@return boolean success
+function RemoveMoney(source, amount)
+    local accountId = GetAccountId(source)
+
+    if not accountId then
         return false
     end
 
-    -- GARAGE APP
+    return oxCore:CallAccount(accountId, "removeBalance", {
+        amount = math.floor(amount),
+        message = "Phone"
+    })?.success == true
+end
 
-    ---@param source number
-    ---@return VehicleData[] vehicles An array of vehicles that the player owns
-    function GetPlayerVehicles(source)
+---@param source number
+function IsAdmin(source)
+    ---@diagnostic disable-next-line: param-type-mismatch
+    return IsPlayerAceAllowed(source, "command.lbphone_admin") == 1
+end
+
+-- TODO: Player vehicles do not exist in ox_core?
+
+---@param source number
+---@return VehicleData[] vehicles An array of vehicles that the player owns
+function GetPlayerVehicles(source)
+    return {}
+end
+
+---@param _source number
+---@param _plate string
+---@return boolean
+function DoesPlayerOwnVehicle(_source, _plate)
+    return false
+end
+
+---@param source number
+---@param plate string
+function GetVehicle(source, plate)
+    return false
+end
+
+-- TODO: Jobs do not exist in ox_core?
+
+function GetJob(source)
+    local jobData = oxCore:CallPlayer(source, "getGroupByType", "job")
+
+    if not jobData then
+        return ""
+    end
+
+    return jobData[1]
+end
+
+BaseCallback("services:getManagementEmployees", function(source, phoneNumber, ...)
+    local job = GetJob(source)
+    local grades = GlobalState["group." .. job]?.grades or {}
+
+    if not grades then
         return {}
     end
 
-    ---Get a specific vehicle
-    ---@param source number
-    ---@param plate string
-    ---@return table? vehicleData
-    function GetVehicle(source, plate)
+    local employees = MySQL.query.await([[
+        SELECT
+            c.userId,
+            c.charId AS `id`,
+            c.fullName AS `name`,
+            cg.grade
+        FROM character_groups cg
+        LEFT JOIN characters c ON cg.charId = c.charId
+        WHERE cg.name = ?
+    ]], { job })
+
+    for i = 1, #employees do
+        local employee = employees[i]
+
+        employee.gradeLabel = grades[employee.grade] or "Unknown"
+        employee.online = oxCore:GetPlayerFromUserId(employee.userId)?.charId == employee.id
     end
 
-    function IsAdmin(source)
-        return IsPlayerAceAllowed(source, "command.lbphone_admin") == 1
+    return employees
+end)
+
+BaseCallback("services:getBalance", function(source, phoneNumber)
+    local jobData = oxCore:CallPlayer(source, "getGroupByType", "job")
+
+    if not jobData then
+        return 0
+    end
+
+    local job, _ = table.unpack(jobData)
+    local accountId = oxCore:GetGroupAccount(job)?.accountId
+
+    if not accountId then
+        return 0
+    end
+
+    return oxCore:CallAccount(accountId, "get", "balance") or 0
+end, 0)
+
+BaseCallback("services:depositMoney", function(source, phoneNumber, amount)
+    amount = math.floor(tonumber(amount) or 0)
+
+    local jobData = oxCore:CallPlayer(source, "getGroupByType", "job")
+
+    if not Config.Companies.Management.Deposit or not jobData then
+        return 0
+    end
+
+    local job, _ = table.unpack(jobData)
+    local accountId = oxCore:GetGroupAccount(job)?.accountId
+
+    if not accountId or not IsValidAmount(amount) or not RemoveMoney(source, amount) then
+        return 0
+    end
+
+    if not oxCore:CallAccount(accountId, "addBalance", {
+        amount = amount,
+        message = "Phone"
+    })?.success then
+        debugprint("Failed to deposit money")
+
+        AddMoney(source, amount)
+    end
+
+    return oxCore:CallAccount(accountId, "get", "balance") or 0
+end, 0, {
+    defaultReturn = 0,
+    preventSpam = true
+})
+
+BaseCallback("services:withdrawMoney", function(source, phoneNumber, amount)
+    amount = math.floor(tonumber(amount) or 0)
+
+    local jobData = oxCore:CallPlayer(source, "getGroupByType", "job")
+
+    if not Config.Companies.Management.Withdraw or not jobData then
+        return 0
+    end
+
+    local job, grade = table.unpack(jobData)
+    local accountId = oxCore:GetGroupAccount(job)?.accountId
+    local amountGrades = #(GlobalState["group." .. job]?.grades or {})
+
+    if not accountId or grade ~= amountGrades or not IsValidAmount(amount) then
+        return 0
+    end
+
+    if not oxCore:CallAccount(accountId, "removeBalance", {
+        amount = amount,
+        message = "Phone"
+    })?.success then
+        debugprint("Failed to withdraw money")
+
+        return oxCore:CallAccount(accountId, "get", "balance") or 0
+    end
+
+    if not AddMoney(source, amount) then
+        oxCore:CallAccount(accountId, "addBalance", {
+            amount = amount,
+            message = "Phone"
+        })
+    end
+
+    return oxCore:CallAccount(accountId, "get", "balance") or 0
+end, 0, {
+    defaultReturn = 0,
+    preventSpam = true
+})
+
+BaseCallback("services:hireEmployee", function(source, phoneNumber, targetSource)
+    local targetIdentifier = GetIdentifier(targetSource)
+    local jobData = oxCore:CallPlayer(source, "getGroupByType", "job")
+
+    if not targetIdentifier or not jobData then
+        return false
+    end
+
+    local job, grade = table.unpack(jobData)
+    local amountGrades = #(GlobalState["group." .. job]?.grades or {})
+
+    if grade ~= amountGrades or GetJob(targetSource) == job then
+        return false
+    end
+
+    oxCore:CallPlayer(targetSource, "setGroup", job, 1)
+
+    return {
+        name = GetPlayerData(targetSource, "firstName") .. " " .. GetPlayerData(targetSource, "lastName"),
+        id = targetIdentifier
+    }
+end)
+
+BaseCallback("services:fireEmployee", function(source, phoneNumber, identifier)
+    local jobData = oxCore:CallPlayer(source, "getGroupByType", "job")
+
+    if not jobData then
+        return false
+    end
+
+    local job, grade = table.unpack(jobData)
+    local amountGrades = #(GlobalState["group." .. job]?.grades or {})
+
+    if grade ~= amountGrades then
+        return false
+    end
+
+    local targetSource = GetSourceFromIdentifier(identifier)
+
+    if targetSource then
+        oxCore:CallPlayer(targetSource, "setGroup", job, 0)
+    else
+        MySQL.update.await("DELETE FROM character_groups WHERE name = ? AND charId = ?", { job, identifier })
+    end
+
+    return true
+end)
+
+BaseCallback("services:setGrade", function (source, phoneNumber, identifier, newGrade)
+    local jobData = oxCore:CallPlayer(source, "getGroupByType", "job")
+
+    if not jobData then
+        return false
+    end
+
+    local job, grade = table.unpack(jobData)
+    local amountGrades = #(GlobalState["group." .. job]?.grades or {})
+
+    if grade ~= amountGrades then
+        return false
+    end
+
+    local targetSource = GetSourceFromIdentifier(identifier)
+
+    if targetSource then
+        oxCore:CallPlayer(targetSource, "setGroup", job, newGrade)
+    else
+        MySQL.update.await("UPDATE character_groups SET grade = ? WHERE name = ? AND charId = ?", { newGrade, job, identifier })
+    end
+
+    return true
+end)
+
+---@param job string
+---@return number[] employees
+function GetEmployees(job)
+    local employees = {}
+    local players = GetPlayers()
+
+    for i = 1, #players do
+        local player = players[i]
+
+        if GetJob(player) == job then
+            employees[#employees+1] = tonumber(player)
+        end
+    end
+
+    return employees
+end
+
+---@param job string
+---@return { firstname: string, lastname: string, grade: string, number: string }[] employees
+function GetAllEmployees(job)
+    local numberTable = Config.Item.Unique and "phone_last_phone" or "phone_phones"
+    local grades = GlobalState["group." .. job]?.grades or {}
+
+    if not grades then
+        return {}
+    end
+
+    local employees = MySQL.query.await([[
+        SELECT
+            c.firstName as firstname,
+            c.lastName as lastname,
+            cg.grade,
+            p.phone_number AS `number`
+        FROM character_groups cg
+        LEFT JOIN characters c ON cg.charId = c.charId
+        LEFT JOIN ]] .. numberTable .. [[ p ON c.charId = p.id
+        WHERE cg.name = ?
+    ]], { job })
+
+    for i = 1, #employees do
+        employees[i].grade = grades[employees[i].grade] or "Unknown"
+    end
+
+    return employees
+end
+
+function RefreshCompanies()
+    for i = 1, #Config.Companies.Services do
+        local jobData = Config.Companies.Services[i]
+
+        jobData.open = (GlobalState[jobData.job .. ":count"] or 0) > 0
+    end
+end
+
+RefreshCompanies()
+
+---@diagnostic disable-next-line: param-type-mismatch
+AddStateBagChangeHandler(nil, "global", function(bagName, key, value)
+    if key:sub(-6) ~= ":count" then
+        return
+    end
+
+    local jobData = GetServiceCompany(key:sub(1, -7))
+
+    if not jobData then
+        return
+    end
+
+    local wasOpen = jobData.open
+    local open = value > 0
+
+    jobData.open = open
+
+    if open ~= wasOpen then
+        TriggerClientEvent("phone:services:updateOpen", -1, jobData.job, open)
     end
 end)
