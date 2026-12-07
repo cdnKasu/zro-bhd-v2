@@ -1,4 +1,4 @@
-local QBCore = exports['qb-core']:GetCoreObject()
+local QBCore = exports['zro-core']:GetCoreObject() -- zro: our QBCore fork
 
 local success, result = pcall(function()
     return QBCore.Functions.GetPlayerData()

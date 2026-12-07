@@ -195,7 +195,7 @@ SetTimeout(0, function()
         require 'client.framework.ox'
     elseif utils.hasExport('es_extended.getSharedObject') then
         require 'client.framework.esx'
-    elseif utils.hasExport('qb-core.GetCoreObject') then
+    elseif utils.hasExport('zro-core.GetCoreObject') then -- zro: zro-core is our QBCore fork
         require 'client.framework.qb'
     elseif utils.hasExport('ND_Core.getPlayer') then
         require 'client.framework.nd'
