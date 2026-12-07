@@ -5,6 +5,8 @@ version '1.0.0'
 
 ui_page 'html/index.html'
 
+lua54 'yes'
+
 client_scripts {
     'client.lua',
 }

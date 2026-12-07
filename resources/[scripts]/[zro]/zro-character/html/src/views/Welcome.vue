@@ -130,15 +130,15 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(0deg,#49d5ff24,#49d5ff21,#49d5ff1a,#49d5ff1a,#49d5ff14,#49d5ff0f,#49d5ff08,transparent);  
+    background: var(--gradient-down-top);  
 }
 
 .welcome-page .key { 
     padding: .75rem;
     padding-bottom: .25rem;
     padding-top: .25rem;
-    background-color: #49d5ff57;
-    border: 2px solid #49d5ff9f;
+    background: var(--bg-gradient);
+    border: 2px solid var(--box-bg);
     margin-right: 1rem;
     margin-left: 1rem;
     border-radius: 0.6rem;

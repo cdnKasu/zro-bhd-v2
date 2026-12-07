@@ -14,6 +14,7 @@
     "@fortawesome/vue-fontawesome": "^3.0.8",
     "@mdi/font": "6.2.95",
     "axios": "^1.7.2",
+    "flatpickr": "^4.6.13",
     "pinia": "^2.1.7",
     "roboto-fontface": "*",
     "vue": "^3.4.21",

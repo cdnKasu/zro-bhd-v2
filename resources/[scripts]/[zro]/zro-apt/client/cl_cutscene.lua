@@ -36,9 +36,9 @@ local ComponentsTypes = {
 }
 
 -- Registering the triggering command.
-RegisterCommand("startCutscene", function()
-	TriggerEvent('introCinematic:start')
-end)
+-- RegisterCommand("startCutscene", function()
+-- 	TriggerEvent('introCinematic:start')
+-- end)
 
 function StartIntroCutscene(PlayerData)
 	TriggerEvent('introCinematic:start', PlayerData)

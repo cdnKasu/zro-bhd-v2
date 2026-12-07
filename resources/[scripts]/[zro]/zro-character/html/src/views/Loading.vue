@@ -66,7 +66,9 @@ body {
     gap: 1rem;
     align-items: center;
     transition: background .5s ease-out;
-    background: black;
+	background: linear-gradient(159deg, rgba(23,28,24,1) 0%, rgba(8,45,64,1) 35%, rgba(6,56,56,1) 79%, rgba(17,51,31,1) 100%);
+	background-size: 300% 300%;
+	animation: gradient 5s ease infinite;
 }
 
 @keyframes spin {
@@ -77,7 +79,7 @@ body {
 .loading-spinner { 
     border: 12px solid #00000031;
     border-radius: 50%;
-    border-top: 12px solid var(--box-shadow-color);
+    border-top: 12px solid var(--box-bg);
     width: 120px;
     height: 120px;
     animation: spin 0.9s linear infinite;
@@ -85,4 +87,17 @@ body {
     opacity: 1;
     z-index: 9999;
 }
+
+@keyframes gradient {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
 </style>

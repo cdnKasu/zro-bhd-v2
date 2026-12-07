@@ -21,7 +21,8 @@ RegisterNetEvent('playerDropped', function(disconnectReason)
     local src = source
     local plyPed = GetPlayerPed(src)
     local plyCoords = GetEntityCoords(plyPed)
-    local cid = QBCore.Functions.GetPlayer(src).PlayerData.citizenid
+    local player = QBCore.Functions.GetPlayer(src)
+    local cid = player?.PlayerData?.citizenid
 
     if not cid then
         return
