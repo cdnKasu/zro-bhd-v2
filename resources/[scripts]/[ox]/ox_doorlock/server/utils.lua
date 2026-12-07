@@ -24,14 +24,16 @@ function utils.getFilesInDirectory(path, pattern)
 	return files, fileCount
 end
 
-local frameworks = { 'es_extended', 'ND_Core', 'ox_core', 'qb-core' }
+-- zro: zro-core is our QBCore fork, so it loads the qb-core framework file
+local frameworks = { 'es_extended', 'ND_Core', 'ox_core', 'zro-core' }
+local frameworkFiles = { ['zro-core'] = 'qb-core' }
 local sucess = false
 
 for i = 1, #frameworks do
 	local framework = frameworks[i]
-	
+
 	if GetResourceState(framework):find('start') then
-		require(('server.framework.%s'):format(framework:lower()))
+		require(('server.framework.%s'):format((frameworkFiles[framework] or framework):lower()))
 		sucess = true
 		break
 	end
