@@ -599,7 +599,7 @@ end)
 
 CreateThread(function()
     Wait(1000)
-    exports['zro-target']:AddBoxZone("GaragetoMain1", vector3(-84.0, -828.87, -13.57), 0.3, 0.3, {
+    exports['zro-target']:AddBoxZone("GaragetoMain1", vector3(-84.0, -828.87, -13.52), 0.3, 0.3, {
         name="bottomfloor1",
         heading=321,
         debugpoly=false,
@@ -617,7 +617,7 @@ CreateThread(function()
         distance = 2.5
     })
 
-    exports['zro-target']:AddBoxZone("GaragetoMain2", vector3(-84.0, -828.87, -13.57), 0.3, 0.3, {
+    exports['zro-target']:AddBoxZone("GaragetoMain2", vector3(-84.0, -828.87, -9.1), 0.3, 0.3, {
         name="bottomfloor2",
         heading=321,
         debugpoly=true,
@@ -635,7 +635,7 @@ CreateThread(function()
         distance = 2.5
     })
 
-    exports['zro-target']:AddBoxZone("GaragetoMain3", vector3(-84.0, -828.87, -13.57), 0.3, 0.3, {
+    exports['zro-target']:AddBoxZone("GaragetoMain3", vector3(-84.0, -828.87, -4.7), 0.3, 0.3, {
         name="bottomfloor3",
         heading=321,
         debugpoly=false,
@@ -653,7 +653,7 @@ CreateThread(function()
         distance = 2.5
     })
 
-    exports['zro-target']:AddBoxZone("GarageToExit1", vector3(-75.57, -804.32, -13.57), 0.1, 0.3, {
+    exports['zro-target']:AddBoxZone("GarageToExit1", vector3(-75.57, -804.32, -13.52), 0.1, 0.3, {
         name="exit1",
         heading=321,
         --debugPoly=true,
@@ -671,7 +671,7 @@ CreateThread(function()
         distance = 2.5
     })
 
-    exports['zro-target']:AddBoxZone("GarageToExit2", vector3(-75.57, -804.32, -13.57), 0.1, 0.3, {
+    exports['zro-target']:AddBoxZone("GarageToExit2", vector3(-75.57, -804.32, -9.1), 0.1, 0.3, {
         name="exit2",
         heading=321,
         --debugPoly=true,
@@ -689,7 +689,7 @@ CreateThread(function()
         distance = 2.5
     })
 
-    exports['zro-target']:AddBoxZone("GarageToExit3", vector3(-75.57, -804.32, -13.57), 0.1, 0.3, {
+    exports['zro-target']:AddBoxZone("GarageToExit3", vector3(-75.57, -804.32, -4.7), 0.1, 0.3, {
         name="exit3",
         heading=321,
         --debugPoly=true,

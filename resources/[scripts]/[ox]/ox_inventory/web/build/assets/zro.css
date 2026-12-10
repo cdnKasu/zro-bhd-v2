@@ -1,0 +1,935 @@
+/* ZIRØ inventory skin: loaded after ox_inventory's built CSS (see index.html).
+   Look: the radial menu's. No boxes: the grids float on the dimmed screen like the radial does, every slot is a
+   rounded diamond (faint when empty, a glowing plate holding the item when filled) with the name under it and a
+   light-blue count; Use / Give / Close are a small radial wheel around the amount; each grid has a title and a weight
+   line that ends in a diamond.
+   Keep this file when updating ox_inventory and re-add its <link> to web/build/index.html. */
+/* Mohave, bundled (the same file zro-hud ships) instead of Google Fonts.
+   Mohave's own metrics (ascent .99em, descent .403em, cap height .75em) put capitals ~0.08em above the middle
+   of their line box, so every centred label/key looked high. These overrides keep the line height the same
+   and put the middle of the capitals exactly in the middle of the line. */
+@font-face {
+    font-family: 'Mohave';
+    src: url('./Mohave-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    ascent-override: 107.15%;
+    descent-override: 32.15%;
+    line-gap-override: 0%;
+}
+
+:root {
+    --zro-blue: #62e0ff;
+    --zro-blue-deep: #5cb0c5;
+    --zro-blue-soft: rgba(98, 224, 255, 0.18);
+    --zro-blue-line: rgba(98, 224, 255, 0.30);
+    --zro-text: #eaf6f9;
+    --zro-muted: #8fa2a8;
+    --zro-glass: rgba(16, 21, 24, 0.82);
+
+    --zro-cell: 11.6vh;    /* one slot; its diamond, image and text scale with it */
+    --zro-pad: 1.8vh;      /* panel side padding */
+    --zro-wheel: 26vh;     /* the Use / Give / Close wheel */
+
+    /* artwork. Slot diamonds are drawn in a 100-unit box (the diamond's size once turned 45 degrees),
+       the wheel in a 260-unit box centred on 130/130 (wedges 64-118 from the centre, 5 apart) */
+    --zro-svg-marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15.5' y='15.5' width='69' height='69' rx='13' transform='rotate(45 50 50)' fill='rgba(98,224,255,0.025)' stroke='rgba(98,224,255,0.16)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3Ccircle cx='50' cy='50' r='1.8' fill='rgba(98,224,255,0.28)'/%3E%3C/svg%3E");
+    --zro-svg-marker-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15.5' y='15.5' width='69' height='69' rx='13' transform='rotate(45 50 50)' fill='rgba(98,224,255,0.08)' stroke='rgba(98,224,255,0.6)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3Ccircle cx='50' cy='50' r='2' fill='rgba(98,224,255,0.7)'/%3E%3C/svg%3E");
+    --zro-svg-badge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15.5' y='15.5' width='69' height='69' rx='13' transform='rotate(45 50 50)' fill='rgba(98,224,255,0.14)' stroke='rgba(98,224,255,0.7)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    --zro-svg-badge-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15.5' y='15.5' width='69' height='69' rx='13' transform='rotate(45 50 50)' fill='rgba(98,224,255,0.3)' stroke='rgba(98,224,255,1)' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    --zro-svg-wheel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E %3Cdefs%3E%3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='130' cy='130' r='118'%3E %3Cstop offset='0.5' stop-color='%230c1013' stop-opacity='0.66'/%3E%3Cstop offset='1' stop-color='%23151b1f' stop-opacity='0.88'/%3E %3C/radialGradient%3E%3C/defs%3E %3Ccircle cx='130' cy='130' r='127' fill='none' stroke='rgba(98,224,255,0.13)' stroke-width='1'/%3E %3Cg fill='url(%23g)' stroke='rgba(98,224,255,0.17)' stroke-width='1'%3E %3Cpath d='M29.08 68.85A118 118 0 0 1 230.92 68.85L184.13 95.86A64 64 0 0 0 75.87 95.86Z'/%3E%3Cpath d='M233.42 73.18A118 118 0 0 1 132.50 247.97L132.50 193.95A64 64 0 0 0 186.63 100.19Z'/%3E%3Cpath d='M127.50 247.97A118 118 0 0 1 26.58 73.18L73.37 100.19A64 64 0 0 0 127.50 193.95Z'/%3E %3C/g%3E %3Cg fill='%230d1417' stroke='rgba(98,224,255,0.75)' stroke-width='1'%3E%3Crect x='237.99' y='64.50' width='4' height='4' rx='0.8' transform='rotate(45 239.99 66.50)'/%3E%3Crect x='128.00' y='255.00' width='4' height='4' rx='0.8' transform='rotate(45 130.00 257.00)'/%3E%3Crect x='18.01' y='64.50' width='4' height='4' rx='0.8' transform='rotate(45 20.01 66.50)'/%3E%3C/g%3E%3C/svg%3E");
+    --zro-svg-ticks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E %3Ccircle cx='130' cy='130' r='122.5' fill='none' stroke='rgba(98,224,255,0.22)' stroke-width='2.5' stroke-dasharray='0.9 9.790'/%3E %3Cg fill='none' stroke='rgba(98,224,255,0.6)' stroke-width='1.2' stroke-linecap='round'%3E %3Cpath d='M84.11 16.42A122.5 122.5 0 0 1 175.89 16.42'/%3E%3Cpath d='M155.47 249.82A122.5 122.5 0 0 1 104.53 249.82'/%3E %3C/g%3E%3C/svg%3E");
+    --zro-svg-wedge-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260'%3E %3Cdefs%3E %3CradialGradient id='g' gradientUnits='userSpaceOnUse' cx='130' cy='130' r='118'%3E %3Cstop offset='0.54' stop-color='%235cb0c5' stop-opacity='0.12'/%3E%3Cstop offset='0.8' stop-color='%2362e0ff' stop-opacity='0.34'/%3E %3Cstop offset='1' stop-color='%2362e0ff' stop-opacity='0.66'/%3E %3C/radialGradient%3E %3Cfilter id='f' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='3.5'/%3E%3C/filter%3E %3C/defs%3E %3Cpath d='M29.08 68.85A118 118 0 0 1 230.92 68.85L184.13 95.86A64 64 0 0 0 75.87 95.86Z' fill='none' stroke='%2362e0ff' stroke-width='3' opacity='0.75' filter='url(%23f)'/%3E %3Cpath d='M29.08 68.85A118 118 0 0 1 230.92 68.85L184.13 95.86A64 64 0 0 0 75.87 95.86Z' fill='url(%23g)' stroke='%2362e0ff' stroke-width='1.2'/%3E%3C/svg%3E");
+    --zro-svg-icon-use: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 2 4.5 13.5H11L10 22l9.5-11.5H13L13 2z' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --zro-svg-icon-give: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --zro-svg-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6 6 18' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* narrower screens: shrink so both panels and the wheel still fit side by side */
+@media (max-aspect-ratio: 16/10) { :root { --zro-cell: 10.4vh; --zro-pad: 1.5vh; --zro-wheel: 23vh; } }
+@media (max-aspect-ratio: 4/3)   { :root { --zro-cell: 9vh;    --zro-pad: 1.3vh; --zro-wheel: 20vh; } }
+
+/* ox sets Roboto on several elements directly, so force Mohave everywhere (tooltips/menus are portaled to body) */
+body, body * { font-family: 'Mohave', sans-serif !important; }
+
+.app-wrapper { color: var(--zro-text); }
+
+@keyframes zro-in-left  { from { opacity: 0; translate: -2.4vh 0; } }
+@keyframes zro-in-right { from { opacity: 0; translate: 2.4vh 0; } }
+@keyframes zro-wheel-in { from { opacity: 0; scale: 0.72; rotate: -14deg; } }   /* the radial's open animation */
+@keyframes zro-spin     { to { rotate: 360deg; } }
+
+/* ---------- screen ---------- */
+
+/* dims the game (more towards the edges) so the floating grids read on bright scenes. The bottom padding centres
+   everything at 45vh, so the grids stop at ~78vh, above the HUD */
+.inventory-wrapper {
+    gap: 3.2vh;
+    padding-bottom: 10vh;
+    box-sizing: border-box;
+    background: radial-gradient(ellipse 75% 70% at 50% 42%, rgba(4, 8, 10, 0.42), rgba(2, 5, 7, 0.75));
+}
+
+/* ---------- panels: no box, just a soft dark pool behind each grid that fades out before its edges ---------- */
+
+.inventory-grid-wrapper {
+    position: relative;
+    isolation: isolate;
+    gap: 0;
+    padding: 2.1vh var(--zro-pad) 1.2vh;
+    background: radial-gradient(closest-side, rgba(6, 10, 12, 0.5), rgba(6, 10, 12, 0.3) 70%, rgba(6, 10, 12, 0));
+    border: none;
+    animation: zro-in-left 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+
+.inventory-grid-wrapper:not(:first-child) { animation-name: zro-in-right; }
+
+/* ---------- title + weight ---------- */
+
+.inventory-grid-header-wrapper {
+    align-items: center;
+    gap: 1.2vh;
+    padding: 0 0.3vh;
+}
+
+.inventory-grid-header-wrapper p:first-child {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 2vh;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+/* glowing diamond in front of the title (the radial caption's key) */
+.inventory-grid-header-wrapper p:first-child::before {
+    content: '';
+    display: inline-block;
+    width: 1vh;
+    height: 1vh;
+    margin: 0 1.4vh 0 0.35vh;
+    vertical-align: calc(0.375em - 0.5vh);   /* centre on the capitals */
+    rotate: 45deg;
+    border-radius: 0.22vh;
+    background: rgba(98, 224, 255, 0.18);
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 0.8vh rgba(98, 224, 255, 0.55);
+}
+
+/* ox's default drop inventory has no label */
+.inventory-grid-header-wrapper p:first-child:empty::after { content: 'Ground'; }
+
+.inventory-grid-header-wrapper p:nth-child(2) {
+    flex: none;
+    font-size: 1.6vh;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--zro-blue);
+    text-shadow: 0 0 0.8vh rgba(98, 224, 255, 0.35);
+}
+
+/* weight: a thin glowing line that ends in a diamond (ox sets a green->red colour inline) */
+.inventory-grid-wrapper .weight-bar {
+    height: 2px;
+    margin: 1vh 0.3vh 1.2vh;
+    border: none;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: visible;
+}
+
+.inventory-grid-wrapper .weight-bar > div {
+    position: relative;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(98, 224, 255, 0.2), var(--zro-blue)) !important;
+    box-shadow: 0 0 0.8vh rgba(98, 224, 255, 0.55);
+}
+
+.inventory-grid-wrapper .weight-bar > div::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 0.9vh;
+    height: 0.9vh;
+    translate: 50% -50%;
+    rotate: 45deg;
+    border-radius: 0.2vh;
+    background: #0d1417;
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 0.8vh rgba(98, 224, 255, 0.8);
+}
+
+/* ---------- grid ---------- */
+
+.inventory-grid-container {
+    grid-template-columns: repeat(5, var(--zro-cell));
+    grid-auto-rows: var(--zro-cell);
+    gap: 0;
+    height: calc(var(--zro-cell) * 5);
+}
+
+/* ---------- slots (inventory grid + TAB hotbar) ----------
+   Empty: a faint rounded diamond. Filled: a glowing diamond plate with the item standing on it, the name under it
+   and the count (light blue) over the weight in the top-right corner.
+   ox puts the item image on the slot's own background; it is hidden there and drawn by the slot's ::after instead,
+   so it sits above the plate and can grow on hover. Back to front:
+   slot::before (empty diamond, hotbar number)  <  plate (item wrapper ::before)  <  image (slot::after)  <  texts */
+
+.inventory-grid-container .inventory-slot { --cell: var(--zro-cell); }
+.hotbar-item-slot { --cell: 10.4vh; width: var(--cell); height: var(--cell); }
+
+:is(.inventory-grid-container .inventory-slot, .hotbar-item-slot) {
+    --plate: calc(var(--cell) * 0.38);          /* side of the diamond */
+    --plate-box: calc(var(--plate) * 1.4142);   /* its width / height once turned 45 degrees */
+    --plate-y: calc(var(--cell) * 0.385);       /* its centre, from the top of the slot */
+    --img: calc(var(--cell) * 0.43);
+    --marker: var(--zro-svg-marker);
+    --badge: var(--zro-svg-badge);
+    background-color: transparent;
+    background-size: 0 0;          /* the image is drawn by ::after */
+    border: none !important;       /* ox's dashed "drop here" border; the diamond lights up instead */
+    border-radius: 0;
+    overflow: visible;
+    color: var(--zro-text);
+}
+
+.inventory-grid-container .inventory-slot:is(:hover, [style*="dashed"]) {   /* ox's inline dashed border = an item is dragged over it */
+    --marker: var(--zro-svg-marker-hot);
+    --badge: var(--zro-svg-badge-hot);
+}
+
+/* empty diamond */
+:is(.inventory-grid-container .inventory-slot, .hotbar-item-slot)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--marker);
+    background-repeat: no-repeat;
+    background-position: 50% calc(var(--plate-y) - var(--plate-box) / 2);
+    background-size: var(--plate-box) var(--plate-box);
+}
+
+/* the item, standing on the plate */
+:is(.inventory-grid-container .inventory-slot, .hotbar-item-slot)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: var(--plate-y);
+    width: var(--img);
+    height: var(--img);
+    translate: -50% -50%;
+    pointer-events: none;
+    background-image: inherit;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    image-rendering: -webkit-optimize-contrast;
+    filter: drop-shadow(0 0.35vh 0.5vh rgba(0, 0, 0, 0.5));
+    transition: scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.35), filter 0.2s;
+}
+
+.inventory-grid-container .inventory-slot:is(:hover, [style*="dashed"])::after {
+    scale: 1.1;
+    filter: drop-shadow(0 0.35vh 0.5vh rgba(0, 0, 0, 0.5)) drop-shadow(0 0 0.8vh rgba(98, 224, 255, 0.5));
+}
+
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-wrapper {
+    position: relative;
+    z-index: auto;
+    height: 100%;
+}
+
+/* the plate (dark centre, light-blue rim: the radial's centre diamond) and, on hover, an outline around it */
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-wrapper::before,
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-wrapper::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: var(--plate-y);
+    translate: -50% -50%;
+    rotate: 45deg;
+    pointer-events: none;
+}
+
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-wrapper::before {
+    width: var(--plate);
+    height: var(--plate);
+    border-radius: calc(var(--plate) * 0.2);
+    background: radial-gradient(closest-side, rgba(13, 19, 22, 0.92) 50%, rgba(52, 130, 152, 0.85));
+    border: 1px solid rgba(98, 224, 255, 0.5);
+    box-shadow: 0 0 1.1vh rgba(98, 224, 255, 0.18), inset 0 0 0.9vh rgba(98, 224, 255, 0.18);
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-wrapper::after {
+    width: calc(var(--plate) + 1.2vh);
+    height: calc(var(--plate) + 1.2vh);
+    border-radius: calc(var(--plate) * 0.26);
+    border: 1px solid rgba(98, 224, 255, 0.6);
+    opacity: 0;
+    scale: 0.86;
+    transition: opacity 0.18s, scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+/* hover: the plate lights up like a selected wedge of the radial */
+.inventory-grid-container .inventory-slot:is(:hover, [style*="dashed"]) .item-slot-wrapper::before {
+    border-color: var(--zro-blue);
+    background: radial-gradient(closest-side, rgba(15, 26, 30, 0.88) 36%, rgba(72, 172, 198, 0.95));
+    box-shadow: 0 0 1.8vh rgba(98, 224, 255, 0.5), inset 0 0 1.1vh rgba(98, 224, 255, 0.35);
+}
+
+.inventory-grid-container .inventory-slot:is(:hover, [style*="dashed"]) .item-slot-wrapper::after { opacity: 1; scale: 1; }
+
+/* count (light blue) over the weight, top right */
+:is(.inventory-grid-container, .hotbar-item-slot) :is(.item-slot-header-wrapper, .item-hotslot-header-wrapper, .hotbar-slot-header-wrapper) {
+    position: relative;
+    z-index: 1;
+    justify-content: flex-end !important;   /* ox forces space-between on hotbar slots */
+    padding: 0.6vh 0.75vh 0;
+}
+
+/* the number is drawn by the slot's ::before instead, so empty hotbar slots get one too */
+:is(.inventory-grid-container, .hotbar-item-slot) .inventory-slot-number { display: none; }
+
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-info-wrapper {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25vh;
+    padding: 0;
+}
+
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-info-wrapper p {
+    line-height: 1;
+    text-transform: uppercase;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-info-wrapper p:last-child {   /* count */
+    order: -1;
+    font-size: 1.35vh;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--zro-blue);
+}
+
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-info-wrapper p:first-child {  /* weight */
+    font-size: 1.05vh;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: #7f949b;
+}
+
+/* name, with the quality line (or shop price) pinned under it, so names line up whether or not an item has one */
+:is(.inventory-grid-container, .hotbar-item-slot) .item-slot-wrapper > div:last-child {
+    position: relative;
+    z-index: 1;
+    padding: 0 0.6vh 1.5vh;
+}
+
+:is(.inventory-grid-container, .hotbar-item-slot) .inventory-slot-label-box {
+    width: 100%;
+    background: none;
+    border: none;
+}
+
+:is(.inventory-grid-container, .hotbar-item-slot) .inventory-slot-label-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;     /* long names wrap onto a second line */
+    overflow: hidden;
+    white-space: normal;
+    padding: 0;
+    font-size: 1.3vh;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    text-align: center;
+    color: #cbd9dd;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    transition: color 0.15s;
+}
+
+.inventory-grid-container .inventory-slot:hover .inventory-slot-label-text { color: #ffffff; }
+
+/* quality (ox keeps its green -> red colour) */
+:is(.inventory-grid-container, .hotbar-item-slot) .durability-bar {
+    position: absolute;
+    left: 28%;
+    right: 28%;
+    bottom: 0.75vh;
+    height: 0.3vh;
+    border-radius: 1vh;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+/* shop price, under the name */
+.inventory-grid-container :is(.item-slot-price-wrapper, .item-slot-currency-wrapper) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.2vh;
+    justify-content: center;
+    gap: 0.4vh;
+    padding: 0;
+}
+
+.inventory-grid-container :is(.item-slot-price-wrapper, .item-slot-currency-wrapper) p {
+    font-size: 1.4vh;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* hotbar slots 1-5: the number in a small diamond badge, top left (the radial's number badges) */
+:is(.inventory-wrapper > .inventory-grid-wrapper:first-child .inventory-slot:nth-child(-n+5), .hotbar-item-slot)::before {
+    --b: 1.9vh;
+    box-sizing: border-box;
+    padding: 0.55vh 0 0 calc(0.55vh + (var(--b) - 1ch) / 2);
+    background-image: var(--badge), var(--marker);
+    background-position: 0.55vh 0.55vh, 50% calc(var(--plate-y) - var(--plate-box) / 2);
+    background-size: var(--b) var(--b), var(--plate-box) var(--plate-box);
+    font-size: 1.15vh;
+    font-weight: 700;
+    line-height: var(--b);
+    color: var(--zro-blue);
+    text-shadow: 0 0 0.6vh rgba(98, 224, 255, 0.45);
+}
+
+.inventory-wrapper > .inventory-grid-wrapper:first-child .inventory-slot:nth-child(1)::before, .hotbar-item-slot:nth-child(1)::before { content: '1'; }
+.inventory-wrapper > .inventory-grid-wrapper:first-child .inventory-slot:nth-child(2)::before, .hotbar-item-slot:nth-child(2)::before { content: '2'; }
+.inventory-wrapper > .inventory-grid-wrapper:first-child .inventory-slot:nth-child(3)::before, .hotbar-item-slot:nth-child(3)::before { content: '3'; }
+.inventory-wrapper > .inventory-grid-wrapper:first-child .inventory-slot:nth-child(4)::before, .hotbar-item-slot:nth-child(4)::before { content: '4'; }
+.inventory-wrapper > .inventory-grid-wrapper:first-child .inventory-slot:nth-child(5)::before, .hotbar-item-slot:nth-child(5)::before { content: '5'; }
+
+/* ---------- dragged item: the lit plate following the cursor ---------- */
+
+.item-drag-preview {
+    --plate: 4.6vh;
+    width: 9vh;
+    height: 9vh;
+    z-index: 10;
+    background-size: 0 0;
+}
+
+.item-drag-preview::before,
+.item-drag-preview::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+}
+
+.item-drag-preview::before {
+    width: var(--plate);
+    height: var(--plate);
+    rotate: 45deg;
+    border-radius: calc(var(--plate) * 0.2);
+    background: radial-gradient(closest-side, rgba(15, 26, 30, 0.88) 36%, rgba(72, 172, 198, 0.95));
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 2vh rgba(98, 224, 255, 0.55), inset 0 0 1.1vh rgba(98, 224, 255, 0.35);
+}
+
+.item-drag-preview::after {
+    width: 5.6vh;
+    height: 5.6vh;
+    background-image: inherit;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    filter: drop-shadow(0 0.6vh 0.8vh rgba(0, 0, 0, 0.55));
+}
+
+/* ---------- Use / Give / Close: a small radial wheel around the amount ----------
+   ox renders .inventory-control > .inventory-control-wrapper > [amount input, Use, Give, Close].
+   Each button covers the whole wheel and is clipped to its wedge (clip-path also decides where it can be clicked or
+   have an item dropped on it); the lit wedge is .inventory-control::after, turned to the hovered one. */
+
+.inventory-control {
+    position: relative;
+    flex: none;
+    width: var(--zro-wheel);
+    height: var(--zro-wheel);
+    isolation: isolate;
+    animation: zro-wheel-in 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) backwards;
+}
+
+/* slowly turning tick ring */
+.inventory-control::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--zro-svg-ticks) center / 100% 100% no-repeat;
+    animation: zro-spin 80s linear infinite;
+}
+
+/* the lit wedge: Use at the top, Give bottom right, Close bottom left */
+.inventory-control::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--zro-svg-wedge-hot) center / 100% 100% no-repeat;
+    opacity: 0;
+    transition: opacity 0.15s, rotate 0s linear 0.15s;   /* only turn once it has faded out */
+}
+
+.inventory-control:has(.inventory-control-button:hover)::after { opacity: 1; transition: opacity 0.15s, rotate 0s; }
+.inventory-control:has(.inventory-control-button:nth-of-type(2):hover)::after { rotate: 120deg; }
+.inventory-control:has(.inventory-control-button:nth-of-type(3):hover)::after { rotate: 240deg; }
+
+.inventory-control .inventory-control-wrapper {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: var(--zro-svg-wheel) center / 100% 100% no-repeat;
+}
+
+/* the amount sits in the centre diamond */
+.inventory-control .inventory-control-wrapper::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--zro-wheel) * 0.235);
+    height: calc(var(--zro-wheel) * 0.235);
+    translate: -50% -50%;
+    rotate: 45deg;
+    border-radius: calc(var(--zro-wheel) * 0.05);
+    background: radial-gradient(closest-side, rgba(20, 31, 35, 0.96) 55%, rgba(30, 72, 85, 0.96));
+    border: 1px solid rgba(98, 224, 255, 0.55);
+    outline: 1px solid rgba(98, 224, 255, 0.2);
+    outline-offset: calc(var(--zro-wheel) * 0.022);
+    box-shadow: 0 0 1.4vh rgba(98, 224, 255, 0.18), inset 0 0 1vh rgba(98, 224, 255, 0.14);
+    pointer-events: none;
+    transition: border-color 0.18s, outline-color 0.18s, box-shadow 0.18s;
+}
+
+.inventory-control .inventory-control-wrapper:focus-within::before {
+    border-color: var(--zro-blue);
+    outline-color: rgba(98, 224, 255, 0.55);
+    box-shadow: 0 0 2.2vh rgba(98, 224, 255, 0.45), inset 0 0 1.2vh rgba(98, 224, 255, 0.3);
+}
+
+.inventory-control .inventory-control-wrapper::after {
+    content: 'Amount';
+    position: absolute;
+    left: 50%;
+    top: calc(50% + var(--zro-wheel) * 0.066);
+    translate: -50% -50%;
+    pointer-events: none;
+    font-size: calc(var(--zro-wheel) * 0.037);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(98, 224, 255, 0.7);
+}
+
+.inventory-control .inventory-control-input {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - var(--zro-wheel) * 0.016);
+    z-index: 1;
+    width: calc(var(--zro-wheel) * 0.19);
+    height: calc(var(--zro-wheel) * 0.12);
+    translate: -50% -50%;
+    box-sizing: border-box;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    font-size: calc(var(--zro-wheel) * 0.09);
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    caret-color: var(--zro-blue);
+}
+
+.inventory-control .inventory-control-input:focus-within { background: none; }
+
+.inventory-control .inventory-control-button {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--zro-wheel) * 0.02);
+    background: none;
+    border: none;
+    border-radius: 0;
+    font-size: calc(var(--zro-wheel) * 0.052);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--zro-muted);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.inventory-control .inventory-control-button:hover { background: none; color: #ffffff; }
+.inventory-control .inventory-control-button:active { transform: none; }   /* ox nudges pressed buttons down */
+
+/* icon above the label */
+.inventory-control .inventory-control-button::after {
+    content: '';
+    order: -1;
+    width: calc(var(--zro-wheel) * 0.068);
+    height: calc(var(--zro-wheel) * 0.068);
+    background: var(--zro-blue);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+    opacity: 0.7;
+    transition: opacity 0.15s;
+}
+
+.inventory-control .inventory-control-button:hover::after { opacity: 1; }
+
+.inventory-control .inventory-control-button:nth-of-type(1) {
+    --icon: var(--zro-svg-icon-use);
+    padding: 0 0 calc(var(--zro-wheel) * 0.6962);
+    clip-path: polygon(11.19% 26.48%, 13.34% 23.25%, 15.75% 20.22%, 18.42% 17.40%, 21.32% 14.82%, 24.43% 12.50%, 27.73% 10.46%, 31.18% 8.70%, 34.78% 7.24%, 38.49% 6.10%, 42.28% 5.28%, 46.12% 4.78%, 50.00% 4.62%, 53.88% 4.78%, 57.72% 5.28%, 61.51% 6.10%, 65.22% 7.24%, 68.82% 8.70%, 72.27% 10.46%, 75.57% 12.50%, 78.68% 14.82%, 81.58% 17.40%, 84.25% 20.22%, 86.66% 23.25%, 88.81% 26.48%, 70.82% 36.87%, 68.33% 33.57%, 65.33% 30.74%, 61.89% 28.45%, 58.12% 26.76%, 54.12% 25.73%, 50.00% 25.38%, 45.88% 25.73%, 41.88% 26.76%, 38.11% 28.45%, 34.67% 30.74%, 31.67% 33.57%, 29.18% 36.87%);
+}
+
+.inventory-control .inventory-control-button:nth-of-type(2) {
+    --icon: var(--zro-svg-icon-give);
+    padding: calc(var(--zro-wheel) * 0.2923) 0 0 calc(var(--zro-wheel) * 0.5846);
+    clip-path: polygon(89.78% 28.15%, 91.50% 31.62%, 92.92% 35.23%, 94.02% 38.95%, 94.80% 42.75%, 95.26% 46.60%, 95.38% 50.48%, 95.18% 54.35%, 94.64% 58.20%, 93.78% 61.98%, 92.59% 65.67%, 91.10% 69.25%, 89.30% 72.69%, 87.22% 75.97%, 84.87% 79.05%, 82.26% 81.92%, 79.42% 84.56%, 76.36% 86.95%, 73.11% 89.06%, 69.69% 90.89%, 66.12% 92.42%, 62.44% 93.65%, 58.67% 94.55%, 54.83% 95.13%, 50.96% 95.37%, 50.96% 74.60%, 55.06% 74.09%, 59.02% 72.90%, 62.72% 71.07%, 66.07% 68.65%, 68.96% 65.70%, 71.32% 62.31%, 73.08% 58.57%, 74.18% 54.59%, 74.61% 50.48%, 74.34% 46.36%, 73.39% 42.34%, 71.78% 38.53%);
+}
+
+.inventory-control .inventory-control-button:nth-of-type(3) {
+    --icon: var(--zro-svg-icon-close);
+    padding: calc(var(--zro-wheel) * 0.2923) calc(var(--zro-wheel) * 0.5846) 0 0;
+    clip-path: polygon(49.04% 95.37%, 45.17% 95.13%, 41.33% 94.55%, 37.56% 93.65%, 33.88% 92.42%, 30.31% 90.89%, 26.89% 89.06%, 23.64% 86.95%, 20.58% 84.56%, 17.74% 81.92%, 15.13% 79.05%, 12.78% 75.97%, 10.70% 72.69%, 8.90% 69.25%, 7.41% 65.67%, 6.22% 61.98%, 5.36% 58.20%, 4.82% 54.35%, 4.62% 50.48%, 4.74% 46.60%, 5.20% 42.75%, 5.98% 38.95%, 7.08% 35.23%, 8.50% 31.62%, 10.22% 28.15%, 28.22% 38.53%, 26.61% 42.34%, 25.66% 46.36%, 25.39% 50.48%, 25.82% 54.59%, 26.92% 58.57%, 28.68% 62.31%, 31.04% 65.70%, 33.93% 68.65%, 37.28% 71.07%, 40.98% 72.90%, 44.94% 74.09%, 49.04% 74.60%);
+}
+
+/* ---------- tooltip + right-click menu ---------- */
+
+.tooltip-wrapper {
+    width: 26vh;
+    min-width: 26vh;
+    box-sizing: border-box;
+    padding: 1.3vh 1.5vh 1.4vh;
+    gap: 0.3vh;
+    background:
+        linear-gradient(90deg, rgba(98, 224, 255, 0.18), rgba(98, 224, 255, 0) 70%) top / 100% 5.2vh no-repeat,
+        rgba(11, 16, 19, 0.95);
+    border: 1px solid rgba(98, 224, 255, 0.22);
+    border-radius: 1vh;
+    box-shadow: 0 1.4vh 3.2vh rgba(0, 0, 0, 0.5);
+    color: var(--zro-text);
+}
+
+.tooltip-header-wrapper { gap: 1vh; }
+
+.tooltip-header-wrapper p:first-child {
+    font-size: 1.85vh;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+}
+
+.tooltip-header-wrapper p:nth-child(2) {
+    font-size: 1.2vh;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--zro-blue);
+}
+
+.tooltip-wrapper .divider {
+    height: 1px;
+    margin: 0.7vh 0 0.5vh;
+    background: linear-gradient(90deg, rgba(98, 224, 255, 0.55), rgba(98, 224, 255, 0));
+}
+
+.tooltip-wrapper p {
+    font-size: 1.42vh;
+    line-height: 1.3;
+    color: #b4c4c9;
+}
+
+.tooltip-crafting-duration p { color: var(--zro-blue); }
+
+.context-menu-list {
+    min-width: 21vh;
+    padding: 0.6vh;
+    gap: 0.25vh;
+    background:
+        radial-gradient(120% 60% at 0% 0%, rgba(98, 224, 255, 0.1), rgba(98, 224, 255, 0) 70%),
+        rgba(11, 16, 19, 0.95);
+    border: 1px solid rgba(98, 224, 255, 0.2);
+    border-radius: 1vh;
+    box-shadow: 0 1.4vh 3.2vh rgba(0, 0, 0, 0.5);
+    color: var(--zro-text);
+}
+
+.context-menu-item {
+    padding: 1vh 1.2vh;
+    border-radius: 0.6vh;
+    font-size: 1.6vh;
+    letter-spacing: 0.05em;
+    color: #c9d6da;
+    transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+}
+
+/* the item popups' light-blue bar, with a lit edge */
+.context-menu-item:hover,
+.context-menu-item:focus-visible,
+.context-menu-item[data-open] {
+    background: linear-gradient(90deg, rgba(98, 224, 255, 0.42), rgba(92, 176, 197, 0.16) 60%, rgba(92, 176, 197, 0.05));
+    box-shadow: inset 2px 0 0 var(--zro-blue);
+    color: #ffffff;
+}
+
+.context-menu-item:disabled { opacity: 0.45; }
+
+/* ---------- TAB hotbar: the same diamonds on a glass strip ---------- */
+
+.hotbar-container {
+    left: 50%;
+    width: max-content;
+    translate: -50% 0;
+    bottom: 2.2vh;
+    gap: 0;
+    padding: 0.3vh 0.9vh;
+    border-radius: 1.6vh;
+    background:
+        radial-gradient(80% 60% at 50% 0%, rgba(98, 224, 255, 0.08), rgba(98, 224, 255, 0) 70%),
+        rgba(10, 14, 17, 0.62);
+    border: 1px solid rgba(98, 224, 255, 0.1);
+    box-shadow: 0 1.6vh 3.6vh rgba(0, 0, 0, 0.35);
+}
+
+.hotbar-container::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--zro-blue), transparent);
+    opacity: 0.7;
+}
+
+/* ---------- item popups (added / removed, e.g. when reloading) ----------
+   Not inventory tiles: a feed of slim glass bars, each with a glowing rounded diamond (like the radial's centre)
+   holding the item, the name in white and the action ("REMOVED 9X") under it in light blue.
+   ox renders: box (item image = the box's own background) > wrapper > [action, name].
+   The bar (::before) and diamond (::after) use negative z-index so they paint *behind* the box's background,
+   which puts the item image on top of the diamond. Never give the box a transform / opacity / filter / z-index:
+   that makes it a stacking context and moves them in front of the image. */
+
+.item-notification-container {
+    left: 50%;
+    bottom: 14vh; /* zro: was 21vh, which covered the player */
+    width: max-content;
+    margin-left: 0;
+    transform: translateX(-50%);
+    flex-direction: column;
+    align-items: stretch;      /* every bar as wide as the widest */
+    gap: 0.7vh;
+    overflow: visible;
+}
+
+/* spring in; on ox's fade wrapper, not on the box (see above) */
+.item-notification-container > span { animation: zro-pop-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+
+@keyframes zro-pop-in {
+    from { transform: translateY(1.2vh) scale(0.94); }
+    to   { transform: none; }
+}
+
+.item-notification-item-box {
+    width: auto;
+    min-width: 20vh;
+    height: 5.6vh;
+    padding: 0 2.4vh 0 6.6vh;
+    background-color: transparent;
+    background-size: 3.4vh;
+    background-position: 1.4vh center;   /* centred on the diamond (x 3.1vh) */
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+/* the bar: light blue glass fading to the right, with a thin glowing light-blue line along the bottom */
+.item-notification-item-box::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    top: 0.75vh;
+    bottom: 0.75vh;
+    left: 3.1vh;
+    right: 0;
+    border-radius: 0 0.8vh 0.8vh 0;
+    background:
+        linear-gradient(90deg, rgba(98, 224, 255, 0.85), rgba(98, 224, 255, 0) 75%) left bottom / 100% 2px no-repeat,
+        linear-gradient(90deg, rgba(98, 224, 255, 0.40), rgba(92, 176, 197, 0.18) 50%, rgba(92, 176, 197, 0.07)),
+        rgba(12, 17, 20, 0.64);
+    border: 1px solid rgba(98, 224, 255, 0.32);
+    border-left: none;
+    box-shadow: 0 0.6vh 1.6vh rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* the diamond: dark centre, light blue edge and glow (the radial's selected wedge) */
+.item-notification-item-box::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 1.35vh;
+    top: 50%;
+    width: 3.5vh;
+    height: 3.5vh;
+    margin-top: -1.75vh;
+    transform: rotate(45deg);
+    border-radius: 0.8vh;
+    background: radial-gradient(closest-side, rgba(14, 20, 23, 0.94) 45%, rgba(64, 150, 172, 0.92));
+    border: 1px solid rgba(98, 224, 255, 0.9);
+    box-shadow: 0 0 1.2vh rgba(98, 224, 255, 0.45), inset 0 0 0.8vh rgba(98, 224, 255, 0.25);
+}
+
+/* name on top, action under it */
+.item-notification-item-box .item-slot-wrapper {
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 0.25vh;
+    height: 100%;
+}
+
+.item-notification-action-box {
+    width: auto;
+    background: none;
+    border-radius: 0;
+    text-align: left;
+}
+
+.item-notification-action-box p {
+    padding: 0;
+    font-size: 1.1vh;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: #62e0ff;
+    text-shadow: 0 0 0.6vh rgba(98, 224, 255, 0.35);
+}
+
+.item-notification-item-box .inventory-slot-label-box {
+    position: static;
+    padding: 0;
+    text-align: left;
+}
+
+.item-notification-item-box .inventory-slot-label-text {
+    display: block;
+    max-width: 34vh;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 1.75vh;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    text-align: left;
+    color: var(--zro-text);
+}
+
+/* the popup reuses the slot's markup; keep the bits it relied on from the old shared slot rules */
+.item-notification-item-box { color: var(--zro-text); }
+.item-notification-item-box .item-slot-wrapper { position: relative; z-index: 1; }
+.item-notification-item-box .inventory-slot-label-box { background: none; border: none; }
+.item-notification-item-box .inventory-slot-label-text { text-transform: none; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); }
+
+/* ---------- help button (a diamond, bottom right) + dialog ---------- */
+
+.useful-controls-button {
+    right: 3.4vh;
+    bottom: 3.4vh;
+    width: 4.6vh;
+    height: 4.6vh;
+    rotate: 45deg;
+    background: rgba(12, 17, 20, 0.82) !important;
+    border: 1px solid rgba(98, 224, 255, 0.35) !important;
+    border-radius: 1vh !important;
+    box-shadow: 0 0 1.2vh rgba(98, 224, 255, 0.15);
+    fill: #cfe7ee;
+}
+
+.useful-controls-button svg { width: 2.2vh; height: 2.2vh; rotate: -45deg; }
+
+.useful-controls-button:hover {
+    border-color: var(--zro-blue) !important;
+    box-shadow: 0 0 1.8vh rgba(98, 224, 255, 0.45);
+    fill: #ffffff;
+}
+
+.useful-controls-dialog-overlay { background-color: rgba(2, 5, 7, 0.6); }
+
+.useful-controls-dialog {
+    width: 46vh;
+    padding: 2vh 2.2vh;
+    gap: 1.6vh;
+    background:
+        radial-gradient(100% 40% at 50% 0%, rgba(98, 224, 255, 0.09), rgba(98, 224, 255, 0) 70%),
+        rgba(11, 16, 19, 0.96);
+    border: 1px solid rgba(98, 224, 255, 0.2);
+    border-radius: 1.4vh;
+    box-shadow: 0 2vh 5vh rgba(0, 0, 0, 0.5);
+    color: var(--zro-text);
+}
+
+.useful-controls-dialog-title {
+    font-size: 2vh;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.useful-controls-dialog-close { fill: var(--zro-muted); border-radius: 0.6vh; }
+.useful-controls-dialog-close:hover { background: rgba(92, 176, 197, 0.3); fill: #ffffff; }
+
+.useful-controls-content-wrapper { gap: 1.6vh; }
+.useful-controls-content-wrapper p { font-size: 1.5vh; line-height: 1.5; color: #b4c4c9; }
+
+.useful-controls-content-wrapper kbd {
+    display: inline-block;
+    padding: 0.2vh 0.8vh;
+    border-radius: 0.5vh;
+    background: rgba(98, 224, 255, 0.12);
+    border: 1px solid rgba(98, 224, 255, 0.45);
+    font-size: 1.3vh;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--zro-blue);
+}
+
+.useful-controls-dialog .divider { height: 1px; background: linear-gradient(90deg, rgba(98, 224, 255, 0.55), rgba(98, 224, 255, 0)); }

@@ -462,4 +462,61 @@ return {
 		allowArmed = true,
 	},
 
+	-- chop shop materials (zro-crimes)
+	['steel'] = {
+		label = 'Steel',
+		weight = 150,
+		stack = true,
+		description = 'Cut steel plate off a car body.',
+	},
+
+	['aluminum'] = {
+		label = 'Aluminum',
+		weight = 100,
+		stack = true,
+		description = 'Light alloy from rims and engine blocks.',
+	},
+
+	['rubber'] = {
+		label = 'Rubber',
+		weight = 100,
+		stack = true,
+		description = 'Strips of tire rubber.',
+	},
+
+	['plastic'] = {
+		label = 'Plastic',
+		weight = 50,
+		stack = true,
+		description = 'Trim panels and housings, cut down.',
+	},
+
+	['glass'] = {
+		label = 'Glass',
+		weight = 100,
+		stack = true,
+		description = 'Window glass, still in one piece. Mostly.',
+	},
+
+	['copper'] = {
+		label = 'Copper',
+		weight = 100,
+		stack = true,
+		description = 'Copper wire stripped out of a harness.',
+	},
+
+	['electronics'] = {
+		label = 'Electronics',
+		weight = 150,
+		stack = true,
+		description = 'Circuit boards and car audio parts.',
+	},
+
+	['screws'] = {
+		label = 'Screws',
+		weight = 10,
+		stack = true,
+		description = 'A handful of bolts and screws.',
+	},
+
 }

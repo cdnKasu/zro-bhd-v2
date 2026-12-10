@@ -147,10 +147,9 @@ local function startTargeting()
                     255, 42, 24, 100, false, false, 0, true, false, false, false)
             end
 
-            -- zro: only draw zone sprites when close
-            if distance and distance < 6.0 then
-                utils.drawZoneSprites(dict, texture)
-            end
+            -- zro: no extra distance check here. The raycast distance flips every tick (two ray flags),
+            -- which made the sprites flicker. getNearbyZones already only draws zones within 7m.
+            utils.drawZoneSprites(dict, texture)
 
             DisablePlayerFiring(cache.playerId, true)
             DisableControlAction(0, 25, true)
@@ -170,9 +169,12 @@ local function startTargeting()
             --     state.setNuiFocus(true, true)
             -- end
 
-            state.setNuiFocus(true, false)
+            -- zro: only change focus when it actually changes (it used to flip on/off every frame)
+            local wantFocus = hasTarget and not IsDisabledControlJustPressed(0, 25)
 
-            if not hasTarget or options and IsDisabledControlJustPressed(0, 25) then
+            if wantFocus and not state.isNuiFocused() then
+                state.setNuiFocus(true, false)
+            elseif not wantFocus and state.isNuiFocused() then
                 state.setNuiFocus(false, false)
             end
 

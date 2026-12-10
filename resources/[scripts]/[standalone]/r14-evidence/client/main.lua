@@ -1180,7 +1180,7 @@ RegisterNetEvent('evidence:client:SetStatus', function(statusId, time, abv)
                 text = Config.StatusList[statusId],
                 time = time
             }
-            Config.Functions.Notify(''..CurrentStatusList[statusId].text..'')
+            -- no popup: statuses ("Smells of gunpowder" etc.) are only for police to find when they check you
         end
     elseif Config.StatusList[statusId] then
         CurrentStatusList[statusId] = nil

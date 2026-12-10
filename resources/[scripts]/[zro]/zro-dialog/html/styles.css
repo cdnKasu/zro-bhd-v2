@@ -1,105 +1,302 @@
-/* Nice font for button from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+/* ZIRØ dialogue: matches zro-radial, progressbar and ox_target (Mohave, glass panels, rounded diamonds, target blue) */
+/* Mohave, bundled (the same file zro-hud ships) instead of Google Fonts.
+   Mohave's own metrics (ascent .99em, descent .403em, cap height .75em) put capitals ~0.08em above the middle
+   of their line box, so every centred label/key looked high. These overrides keep the line height the same
+   and put the middle of the capitals exactly in the middle of the line. */
+@font-face {
+    font-family: 'Mohave';
+    src: url('fonts/Mohave-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    ascent-override: 107.15%;
+    descent-override: 32.15%;
+    line-gap-override: 0%;
+}
+
+:root {
+    --zro-blue: #62e0ff;          /* accent (target glow / hover) */
+    --zro-blue-deep: #5cb0c5;     /* target buttons */
+    --zro-blue-soft: rgba(98, 224, 255, 0.18);
+    --zro-blue-line: rgba(98, 224, 255, 0.30);
+    --zro-text: #eaf6f9;
+    --zro-muted: #8fa2a8;
+    --zro-glass: rgba(16, 21, 24, 0.84);
+}
 
 * {
-  ---container-background: rgba(23, 24, 26, 0.9);
-  ---contrast-blue: #1d232ce3;
-  ---contrast-blue-2: #404b5ae3;
-  ---green-has: rgba(128, 235, 128, 0.753);
-  ---red-doesnt-have: rgba(235, 128, 128, 0.753);
-  ---text-light-blue: #b7d4ffe3;
-  padding: 0;
-  margin: 0;
-  font-family: "Mohave" !important;
-  font-weight: 300;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: end;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-span {
-  pointer-events: none;
-  user-select: none;
+html, body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    font-family: 'Mohave', sans-serif;
+    user-select: none;
 }
 
-body {
-  height: 99.9vh;
-  width: 100vw;
-  z-index: 999999999;
-  user-select: none;
-}
+::-webkit-scrollbar { display: none; }
 
-::-webkit-scrollbar {
-  display: none;
-}
+span { pointer-events: none; }
 
 .container {
-  display: none;
-  position: relative;
-  bottom: 1vh;
-  height: 100%;
-  width: 95%;
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 3vh;
+    width: min(70vw, 1350px);
+    transform: translateX(-50%);
+    flex-direction: column;
+    align-items: center;
 }
+
+.container.visible { display: flex; }
+
+.container.open {
+    animation: zro-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.container.closing {
+    animation: zro-out 0.26s ease-in forwards;
+}
+
+/* ---------- speaker tag ---------- */
 
 .title {
-  background: var(---contrast-blue);
-  padding-left: 0.5rem;
-  border-radius: 0.5rem;
-  border: 3px solid var(---contrast-blue-2);
-  margin-bottom: 0.2rem;
-  padding-right: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.1vh;
+    padding: 0.7vh 1.8vh 0.7vh 1.3vh;
+    margin-bottom: -1px;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    border-bottom: none;
 }
 
-.title span {
-  font-size: 3rem;
-  pointer-events: none;
-  text-shadow: 0 5px 15px rgb(29, 29, 29);
-  font-weight: 400;
-  color: white;
-  left: 0;
-  width: 100%;
+.title .mark {
+    width: 1vh;
+    height: 1vh;
+    margin: 0 0.2vh;
+    transform: rotate(45deg);
+    border-radius: 0.22vh;
+    background: rgba(98, 224, 255, 0.16);
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.45);
 }
+
+.title .name {
+    font-size: 2.4vh;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--zro-blue);
+    text-shadow: 0 0 10px rgba(98, 224, 255, 0.35);
+}
+
+/* ---------- line spoken ---------- */
 
 .question {
-  padding: 1.5rem;
-  border-radius: 0.5rem;
-  max-height: 12.5%;
-  width: 95%;
-  /* overflow-y: scroll; */
-  pointer-events: none;
+    position: relative;
+    width: 100%;
+    padding: 2vh 3vh;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
+    font-size: 2.3vh;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    color: var(--zro-text);
+    text-align: center;
+    pointer-events: none;
 }
 
-.question {
-  font-size: 2rem;
-  color: white;
-  font-weight: 300;
-  background-color: var(---contrast-blue);
-  border: 3px solid var(---contrast-blue-2);
-  padding: 1.5rem;
-  border-radius: 0.5rem;
+/* thin glowing accent along the top edge */
+.question::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--zro-blue), transparent);
+    opacity: 0.7;
 }
+
+/* ---------- reply options ---------- */
 
 .options-container {
-  width: 85%;
-  margin-top: 1vh;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1vh;
+    width: 88%;
+    margin-top: 1.2vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9vh;
 }
 
 .option {
-  background-color: var(---contrast-blue);
-  padding: 1rem;
-  border-radius: 0.5rem;
-  color: white;
-  font-size: 1.5rem;
-  border: 2px solid var(---contrast-blue-2);
+    display: flex;
+    align-items: center;
+    gap: 1.4vh;
+    min-height: 5vh;
+    padding: 1vh 1.8vh 1vh 1.5vh;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid rgba(98, 224, 255, 0.12);
+    color: var(--zro-text);
+    font-size: 1.9vh;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+/* number key in a small rounded diamond, like the radial caption */
+.option .key {
+    flex: none;
+    width: 2.1vh;
+    height: 2.1vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0.4vh;
+    transform: rotate(45deg);
+    border-radius: 0.45vh;
+    background: rgba(98, 224, 255, 0.10);
+    border: 1px solid var(--zro-blue-line);
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.option .key b {
+    transform: rotate(-45deg);
+    font-size: 1.45vh;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--zro-blue);
+}
+
+.option .text {
+    flex: 1;
+    pointer-events: none;
 }
 
 .option:hover {
-  cursor: pointer;
-  /* filter: brightness(0.9); */
-  /* background-color: var(); */
-  color: var(---text-light-blue);
+    background: linear-gradient(90deg, rgba(92, 176, 197, 0.55), rgba(92, 176, 197, 0.22) 80%, rgba(92, 176, 197, 0.12));
+    border-color: rgba(98, 224, 255, 0.65);
+    box-shadow: 0 0 10px rgba(98, 224, 255, 0.35);
+    transform: translateX(2px);
+    color: #ffffff;
+}
+
+.option:hover .key {
+    background: rgba(98, 224, 255, 0.25);
+    border-color: var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.55);
+}
+
+.option:hover .key b {
+    color: #ffffff;
+}
+
+/* a lone last option (odd count) spans both columns */
+.option:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.45vh);
+}
+
+@keyframes zro-in {
+    from { opacity: 0; transform: translate(-50%, 8px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- conversation flow ---------- */
+
+/* the line types out; a blinking diamond caret sits at the end while it does */
+.question .line { white-space: pre-line; }
+
+.question .caret {
+    display: none;
+    width: 0.8vh;
+    height: 0.8vh;
+    margin-left: 0.6vh;
+    vertical-align: middle;
+    transform: rotate(45deg);
+    border-radius: 0.15vh;
+    background: var(--zro-blue);
+    box-shadow: 0 0 6px rgba(98, 224, 255, 0.8);
+    animation: zro-caret 0.7s steps(2, start) infinite;
+}
+
+.question.typing .caret { display: inline-block; }
+
+/* next line in the same conversation: a quick refresh instead of reopening */
+.question.swap { animation: zro-swap 0.28s ease-out; }
+
+/* replies stay hidden until the line is out, then slide in one after another */
+.options-container .option {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+}
+
+.options-container.shown .option {
+    animation: zro-option-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+    animation-delay: calc(var(--i) * 45ms);
+    pointer-events: auto;
+}
+
+/* after a pick: the chosen reply lights up, the rest fade while the next line loads */
+.options-container.locked .option {
+    pointer-events: none;
+    animation: none;
+    opacity: 0.28;
+    transform: none;
+    transition: opacity 0.2s;
+}
+
+.options-container.locked .option.chosen {
+    opacity: 1;
+    background: linear-gradient(90deg, rgba(92, 176, 197, 0.6), rgba(92, 176, 197, 0.25) 80%, rgba(92, 176, 197, 0.12));
+    border-color: var(--zro-blue);
+    box-shadow: 0 0 12px rgba(98, 224, 255, 0.45);
+    color: #ffffff;
+}
+
+.options-container.locked .option.chosen .key {
+    background: rgba(98, 224, 255, 0.3);
+    border-color: var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.6);
+}
+
+/* waiting for the next line: the name tag's diamond pulses */
+.container.waiting .title .mark { animation: zro-wait 0.8s ease-in-out infinite; }
+
+@keyframes zro-out {
+    from { opacity: 1; transform: translate(-50%, 0); }
+    to   { opacity: 0; transform: translate(-50%, 10px); }
+}
+
+@keyframes zro-swap {
+    from { opacity: 0.35; }
+    to   { opacity: 1; }
+}
+
+@keyframes zro-option-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zro-caret {
+    to { visibility: hidden; }
+}
+
+@keyframes zro-wait {
+    0%, 100% { box-shadow: 0 0 6px rgba(98, 224, 255, 0.4); background: rgba(98, 224, 255, 0.16); }
+    50%      { box-shadow: 0 0 14px rgba(98, 224, 255, 0.95); background: rgba(98, 224, 255, 0.55); }
 }

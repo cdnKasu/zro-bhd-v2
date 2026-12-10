@@ -1,0 +1,510 @@
+/* ZIRØ look for fivem-appearance (clothing, barber, tattoo and surgeon menus): matches zro-dialog, zro-menus,
+   the radial menu and the HUD (Mohave, dark glass, thin blue edges, rounded diamonds, ox_target blue).
+
+   The UI is a compiled React bundle (assets/index.*.js, styled-components), so this file restyles it from outside:
+   - sc-xxxxx are the bundle's fixed component ids (they only change if the bundle is rebuilt);
+   - every rule starts with #root so it outranks the bundle's own generated rules, which load after this file;
+   - colours the bundle draws itself come from the "zro" theme in theme.json.
+   The original files are in backups/fivem-appearance-before-restyle. */
+
+@font-face {
+    font-family: 'Mohave';
+    src: url('../fonts/Mohave-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    ascent-override: 107.15%;
+    descent-override: 32.15%;
+    line-gap-override: 0%;
+}
+
+:root {
+    --zro-blue: #62e0ff;
+    --zro-blue-deep: #5cb0c5;
+    --zro-blue-soft: rgba(98, 224, 255, 0.18);
+    --zro-blue-line: rgba(98, 224, 255, 0.30);
+    --zro-text: #eaf6f9;
+    --zro-muted: #8fa2a8;
+    --zro-glass: rgba(16, 21, 24, 0.86);
+    --zro-field: rgba(6, 10, 12, 0.62);
+    --zro-hover: linear-gradient(90deg, rgba(92, 176, 197, 0.55), rgba(92, 176, 197, 0.22) 80%, rgba(92, 176, 197, 0.12));
+    --zro-hover-strong: linear-gradient(90deg, rgba(92, 176, 197, 0.85), rgba(92, 176, 197, 0.42) 80%, rgba(92, 176, 197, 0.25));
+}
+
+#root,
+#root * {
+    font-family: 'Mohave', sans-serif;
+}
+
+/* ---------- left column ---------- */
+
+#root .sc-kDDrLX {
+    padding: 36px 12px 36px 16px;
+    background: linear-gradient(90deg, rgba(6, 10, 12, 0.9) 0%, rgba(6, 10, 12, 0.62) 62%, rgba(6, 10, 12, 0) 100%);
+}
+
+/* section header (Clothes, Props, ...) */
+#root .sc-gsnTZi {
+    position: relative;
+    height: 42px;
+    padding: 0 12px 0 16px;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 6px 16px rgba(0, 0, 0, 0.35);
+    transform: none;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+/* glowing accent down the left edge, like the [E] prompt */
+#root .sc-gsnTZi::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 24%;
+    bottom: 24%;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, transparent, var(--zro-blue), transparent);
+    opacity: 0.55;
+    transition: opacity 0.15s;
+}
+
+#root .sc-gsnTZi span {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--zro-text);
+    transition: color 0.15s;
+}
+
+#root .sc-gsnTZi svg {
+    width: 24px;
+    height: 24px;
+    color: var(--zro-blue);
+    stroke: var(--zro-blue);
+}
+
+#root .sc-gsnTZi:hover {
+    background: var(--zro-hover);
+    border-color: rgba(98, 224, 255, 0.65);
+    box-shadow: 0 0 10px rgba(98, 224, 255, 0.35);
+    transform: translateX(2px);
+}
+
+#root .sc-gsnTZi:hover span { color: #ffffff; }
+#root .sc-gsnTZi:hover svg { color: #ffffff; stroke: #ffffff; }
+
+/* open section: the chevron points up */
+#root .sc-gsnTZi:has(polyline[points="18 15 12 9 6 15"]) {
+    background: linear-gradient(90deg, rgba(92, 176, 197, 0.38), rgba(16, 21, 24, 0.86) 72%);
+    border-color: rgba(98, 224, 255, 0.55);
+}
+
+#root .sc-gsnTZi:has(polyline[points="18 15 12 9 6 15"])::before { opacity: 1; }
+#root .sc-gsnTZi:has(polyline[points="18 15 12 9 6 15"]) span { color: var(--zro-blue); text-shadow: 0 0 10px rgba(98, 224, 255, 0.35); }
+
+/* section body + item cards */
+#root .sc-dkzDqf {
+    padding: 0 2px 6px;
+}
+
+#root .sc-hKMtZM {
+    margin-top: 8px;
+    padding: 10px 12px 12px;
+    border-radius: 0.45rem;
+    background: rgba(10, 15, 17, 0.74);
+    border: 1px solid rgba(98, 224, 255, 0.10);
+}
+
+#root .sc-hKMtZM > span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--zro-blue);
+}
+
+#root .sc-eCYdqJ { margin-top: 8px; }
+
+/* small "label ... value" line above every control */
+#root .sc-gKXOVf > span small,
+#root .sc-iBkjds > span small,
+#root .sc-ftvSup > span small,
+#root .sc-jSMfEi > span small {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    color: var(--zro-muted);
+}
+
+#root .sc-gKXOVf > span small:last-child,
+#root .sc-iBkjds > span small:last-child,
+#root .sc-ftvSup > span small:last-child,
+#root .sc-jSMfEi > span small:last-child {
+    color: var(--zro-text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- number picker: < 12 > ---------- */
+
+#root .sc-gKXOVf > div {
+    height: 32px;
+    margin-top: 6px;
+}
+
+#root .sc-gKXOVf > div button {
+    min-width: 32px;
+    border-radius: 0.4rem;
+    background: rgba(98, 224, 255, 0.08);
+    border: 1px solid rgba(98, 224, 255, 0.22);
+    color: var(--zro-blue);
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+#root .sc-gKXOVf > div button svg { stroke: currentColor; }
+
+#root .sc-gKXOVf > div button:hover {
+    background: var(--zro-hover-strong);
+    border-color: var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.4);
+    color: #ffffff;
+}
+
+#root .sc-gKXOVf > div button:active { transform: scale(0.94); }
+
+#root .sc-gKXOVf > div input {
+    margin: 0 4px;
+    border-radius: 0.4rem;
+    background: var(--zro-field);
+    border: 1px solid rgba(98, 224, 255, 0.14);
+    color: var(--zro-text);
+    font-size: 16px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#root .sc-gKXOVf > div input:focus {
+    border-color: rgba(98, 224, 255, 0.7);
+    box-shadow: 0 0 0 1px rgba(98, 224, 255, 0.3), 0 0 10px rgba(98, 224, 255, 0.25);
+}
+
+/* ---------- sliders (inheritance mix, face features, overlay opacity) ---------- */
+
+#root .sc-iBkjds > div { margin-top: 8px; }
+
+#root .sc-iBkjds > div > small {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--zro-muted);
+}
+
+#root .sc-iBkjds input[type="range"] {
+    height: 16px;
+    margin: 0 10px;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+#root .sc-iBkjds input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 4px;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255, 255, 255, 0.10) calc(10% - 1px) 10%),
+        linear-gradient(90deg, rgba(92, 176, 197, 0.45), rgba(255, 255, 255, 0.12));
+}
+
+#root .sc-iBkjds input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    transform: rotate(45deg);
+    border-radius: 3px;
+    background: #0e1416;
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.75);
+}
+
+/* ---------- colour swatches (hair, beard, make-up) ---------- */
+
+#root .sc-ftvSup > div {
+    gap: 4px;
+    margin-top: 8px;
+}
+
+#root .sc-papXJ {
+    width: 21px;
+    height: 21px;
+    margin: 0;
+    border-radius: 0.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+
+#root .sc-papXJ:hover {
+    transform: scale(1.15);
+    border: 1px solid rgba(98, 224, 255, 0.75);
+    box-shadow: 0 0 6px rgba(98, 224, 255, 0.5);
+}
+
+/* the selected swatch (its generated class does not depend on the theme) */
+#root .sc-papXJ.hzdVLU {
+    transform: scale(1.12);
+    border: 2px solid var(--zro-blue);
+    box-shadow: 0 0 0 1px #0e1416, 0 0 10px rgba(98, 224, 255, 0.85);
+}
+
+/* ---------- dropdowns (ped model, tattoos: react-select) ---------- */
+
+#root [class*="-control"][class*="__control"] {
+    min-height: 36px;
+    margin-top: 8px;
+    border-radius: 0.45rem;
+    background: var(--zro-field);
+    border: 1px solid rgba(98, 224, 255, 0.16);
+    box-shadow: none;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#root [class*="__control--is-focused"],
+#root [class*="__control--menu-is-open"],
+#root [class*="-control"][class*="__control"]:hover {
+    border-color: rgba(98, 224, 255, 0.7);
+    box-shadow: 0 0 10px rgba(98, 224, 255, 0.25);
+}
+
+#root [class*="__single-value"],
+#root [class*="__input"] input {
+    color: var(--zro-text);
+    font-size: 15px;
+}
+
+#root [class*="__indicator-separator"] { background-color: rgba(98, 224, 255, 0.25); }
+
+#root [class*="__dropdown-indicator"] { color: var(--zro-blue); }
+#root [class*="__dropdown-indicator"]:hover { color: #ffffff; }
+
+/* the open list is rendered straight into <body>, outside #root */
+body [class$="-menu"][class*="__menu"] {
+    margin-top: 6px;
+    padding: 4px 0;
+    border-radius: 0.45rem;
+    background: rgba(12, 17, 19, 0.97);
+    border: 1px solid rgba(98, 224, 255, 0.25);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+body [class*="__option"] {
+    background: transparent;
+    color: var(--zro-text);
+    font-family: 'Mohave', sans-serif;
+    font-size: 15px;
+    border-radius: 0.35rem;
+    cursor: pointer;
+}
+
+body [class*="__option--is-focused"] { background: var(--zro-hover); color: #ffffff; }
+body [class*="__option--is-selected"] { color: var(--zro-blue); }
+body [class*="__option"]:active { background: var(--zro-hover-strong); }
+
+/* ---------- tattoo buttons (Apply / Delete) ---------- */
+
+#root .sc-idiyUo {
+    padding: 7px 16px;
+    border-radius: 0.45rem;
+    background: var(--zro-hover);
+    border: 1px solid rgba(98, 224, 255, 0.55);
+    box-shadow: 0 0 10px rgba(98, 224, 255, 0.18);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.15s, box-shadow 0.15s;
+}
+
+#root .sc-idiyUo:hover {
+    background: var(--zro-hover-strong);
+    box-shadow: 0 0 14px rgba(98, 224, 255, 0.45);
+}
+
+/* ---------- toolbar beside the column: rounded diamonds, like the HUD and the radial menu ---------- */
+
+#root .sc-crXcEl > * + * { margin-top: 12px; }
+
+#root .sc-breuTD,
+#root .sc-evZas,
+#root .sc-hAZoDl {
+    position: relative;
+    isolation: isolate;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--zro-text);
+    transition: color 0.15s, transform 0.15s;
+}
+
+/* the diamond: a 28px square turned 45 degrees fills the 40px button tip to tip */
+#root .sc-breuTD::before,
+#root .sc-evZas::before,
+#root .sc-hAZoDl::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    z-index: -1;
+    transform: rotate(45deg);
+    border-radius: 6px;
+    background: var(--zro-glass);
+    border: 1px solid rgba(98, 224, 255, 0.35);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+#root .sc-breuTD svg,
+#root .sc-evZas svg,
+#root .sc-hAZoDl svg {
+    width: 17px;
+    height: 17px;
+}
+
+#root .sc-breuTD:hover,
+#root .sc-evZas:hover,
+#root .sc-hAZoDl:hover,
+#root .sc-ksZaOG:hover > .sc-hAZoDl {
+    background: transparent;
+    color: #ffffff;
+}
+
+#root .sc-breuTD:hover::before,
+#root .sc-evZas:hover::before,
+#root .sc-hAZoDl:hover::before,
+#root .sc-ksZaOG:hover > .sc-hAZoDl::before {
+    background: linear-gradient(135deg, rgba(92, 176, 197, 0.85), rgba(92, 176, 197, 0.35));
+    border-color: var(--zro-blue);
+    box-shadow: 0 0 12px rgba(98, 224, 255, 0.55);
+}
+
+#root .sc-breuTD:active,
+#root .sc-evZas:active {
+    transform: scale(0.9);
+    background: transparent;
+    color: #0e1416;
+}
+
+#root .sc-breuTD:active::before,
+#root .sc-evZas:active::before {
+    background: var(--zro-blue);
+}
+
+/* ---------- Save / Exit confirmation ---------- */
+
+/* the bundle lays title, text and buttons straight onto a full-screen dimmer; a grid lets ::before
+   become a glass panel sized to whatever they need */
+#root .sc-fEOsli {
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    justify-content: center;
+    justify-items: center;
+    background: radial-gradient(ellipse at center, rgba(4, 8, 10, 0.45), rgba(4, 8, 10, 0.8));
+    text-shadow: none;
+}
+
+#root .sc-fEOsli::before {
+    content: '';
+    grid-column: 1;
+    grid-row: 2 / 5;
+    justify-self: stretch;
+    align-self: stretch;
+    margin: -3.4vh -5.5vh;
+    border-radius: 0.7rem;
+    background: rgba(16, 21, 24, 0.92);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+
+#root .sc-fEOsli::after {
+    content: '';
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    justify-self: center;
+    width: 70%;
+    height: 2px;
+    margin-top: calc(-3.4vh - 1px);
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--zro-blue), transparent);
+    opacity: 0.75;
+}
+
+#root .sc-fEOsli > p {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 3.2vh;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.1em;
+    color: var(--zro-blue);
+    text-shadow: 0 0 12px rgba(98, 224, 255, 0.35);
+}
+
+#root .sc-fEOsli > span {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 0.9vh;
+    font-size: 1.75vh;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--zro-muted);
+    opacity: 1;
+}
+
+#root .sc-fEOsli > .sc-bjUoiL {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 3.2vh;
+    gap: 1.6vh;
+}
+
+#root .sc-bjUoiL button {
+    width: 15vh;
+    height: 4.8vh;
+    margin: 0;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(98, 224, 255, 0.25);
+    color: var(--zro-text);
+    font-size: 2.1vh;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    opacity: 1;
+    text-shadow: none;
+    transform: none;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+/* Yes is the main action */
+#root .sc-bjUoiL button:first-child {
+    background: var(--zro-hover);
+    border-color: rgba(98, 224, 255, 0.55);
+    box-shadow: 0 0 10px rgba(98, 224, 255, 0.22);
+    color: #ffffff;
+}
+
+#root .sc-bjUoiL button:hover {
+    transform: translateY(-1px);
+    background: var(--zro-hover-strong);
+    border-color: var(--zro-blue);
+    box-shadow: 0 0 14px rgba(98, 224, 255, 0.5);
+    color: #ffffff;
+    text-shadow: none;
+}
+
+#root .sc-bjUoiL button:active { transform: translateY(1px); }

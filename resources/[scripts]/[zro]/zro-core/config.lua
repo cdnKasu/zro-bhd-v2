@@ -34,6 +34,7 @@ QBConfig.Commands.OOCColor = {255, 151, 133} -- RGB color code for the OOC comma
 
 QBConfig.Notify = {}
 
+-- zro: the notify UI (html/js/app.js) is drawn top center in the ZIRO style; only the icons below are used.
 QBConfig.Notify.NotificationStyling = {
     group = false, -- Allow notifications to stack with a badge instead of repeating
     position = "top-right", -- top-left | top-right | bottom-left | bottom-right | top | bottom | left | right | center

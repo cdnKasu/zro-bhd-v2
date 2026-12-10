@@ -39,9 +39,11 @@ RadialMenu.prototype.open = function () {
     if (!self.currentMenu) {
         self.currentMenu = self.createMenu('menu inner', self.menuItems);
         self.holder.appendChild(self.currentMenu);
+        self.updateCaption();
 
         RadialMenu.nextTick(function () {
             self.currentMenu.setAttribute('class', 'menu');
+            self.caption.classList.add('visible');
         });
     }
 };
@@ -52,6 +54,7 @@ RadialMenu.prototype.close = function (bool) {
 
     if (self.currentMenu) {
         $.post(`https://zro-radial/closeRadial`, JSON.stringify({ delay: bool }) );
+        self.caption.classList.remove('visible');
         var parentMenu;
         while (parentMenu = self.parentMenu.pop()) {
             parentMenu.remove();
@@ -86,7 +89,80 @@ RadialMenu.prototype.createHolder = function () {
     self.holder.style.width  = self.size + 'px';
     self.holder.style.height = self.size + 'px';
 
+    // zro: caption under the wheel showing the selected option
+    self.caption = document.createElement('div');
+    self.caption.className = 'zro-caption';
+    self.captionKey = document.createElement('span');
+    self.captionKey.className = 'key';
+    self.captionKeyNum = document.createElement('b');
+    self.captionKey.appendChild(self.captionKeyNum);
+    self.captionLabel = document.createElement('span');
+    self.captionLabel.className = 'label';
+    self.caption.appendChild(self.captionKey);
+    self.caption.appendChild(self.captionLabel);
+    self.holder.appendChild(self.caption);
+
     self.parent.appendChild(self.holder);
+};
+
+// zro: refresh the caption from the selected sector
+RadialMenu.prototype.updateCaption = function () {
+    var self = this;
+    if (!self.caption) return;
+    var index = self.currentMenu ? self.getSelectedIndex() : -1;
+    var item = index >= 0 && self.levelItems ? self.levelItems[index] : null;
+    self.captionKeyNum.textContent = item ? String(index + 1) : '';
+    self.captionLabel.textContent = item ? (item.title || '') : '';
+    self.caption.classList.toggle('empty', !item);
+};
+
+// zro: shared gradients and glow for the wheel
+RadialMenu.prototype.createDefs = function (svg) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var defs = document.createElementNS(NS, 'defs');
+    defs.innerHTML =
+        '<radialGradient id="zroSectorSel" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56">' +
+            '<stop offset="0.3" stop-color="#5cb0c5" stop-opacity="0.10"/>' +
+            '<stop offset="0.75" stop-color="#62e0ff" stop-opacity="0.32"/>' +
+            '<stop offset="1" stop-color="#62e0ff" stop-opacity="0.62"/>' +
+        '</radialGradient>' +
+        '<radialGradient id="zroSectorIdle" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="56">' +
+            '<stop offset="0.3" stop-color="#0c1013" stop-opacity="0.55"/>' +
+            '<stop offset="1" stop-color="#151b1f" stop-opacity="0.82"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="zroCenter" x1="0" y1="-1" x2="0" y2="1" gradientUnits="objectBoundingBox">' +
+            '<stop offset="0" stop-color="#1b2a2e" stop-opacity="0.95"/>' +
+            '<stop offset="1" stop-color="#0e1416" stop-opacity="0.95"/>' +
+        '</linearGradient>' +
+        '<filter id="zroGlow" x="-50%" y="-50%" width="200%" height="200%">' +
+            '<feGaussianBlur in="SourceGraphic" stdDeviation="1.4" result="blur"/>' +
+            '<feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.38  0 0 0 0 0.88  0 0 0 0 1  0 0 0 0.9 0" result="glow"/>' +
+            '<feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+        '</filter>' +
+        // zro: small, tight glow for icons (the wedge glow is too soft and smears them)
+        '<filter id="zroIconGlow" x="-40%" y="-40%" width="180%" height="180%">' +
+            '<feGaussianBlur in="SourceAlpha" stdDeviation="0.45" result="blur"/>' +
+            '<feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.38  0 0 0 0 0.88  0 0 0 0 1  0 0 0 0.75 0" result="glow"/>' +
+            '<feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+        '</filter>';
+    svg.appendChild(defs);
+};
+
+// zro: decorative rotating rings around the wheel
+RadialMenu.prototype.createRing = function (svg) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var r = this.radius;
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'ring');
+    g.innerHTML =
+        '<circle r="' + (r + 2.6) + '" class="ring-ticks"/>' +
+        '<circle r="' + (r + 4.6) + '" class="ring-arcs">' +
+            '<animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="24s" repeatCount="indefinite"/>' +
+        '</circle>' +
+        '<circle r="' + (r + 4.6) + '" class="ring-arcs ring-arcs-2">' +
+            '<animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="38s" repeatCount="indefinite"/>' +
+        '</circle>';
+    svg.appendChild(g);
 };
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -96,6 +172,7 @@ RadialMenu.prototype.showNestedMenu = function (item) {
     self.parentItems.push(self.levelItems);
     self.currentMenu = self.createMenu('menu inner', item.items, true);
     self.holder.appendChild(self.currentMenu);
+    self.updateCaption();
 
     // wait DOM commands to apply and then set class to allow transition to take effect
     RadialMenu.nextTick(function () {
@@ -113,6 +190,7 @@ RadialMenu.prototype.returnToParentMenu = function () {
         self.currentMenu.remove();
         self.currentMenu = self.parentMenu.pop();
         self.levelItems = self.parentItems.pop();
+        self.updateCaption();
     });
 };
 
@@ -152,11 +230,26 @@ RadialMenu.prototype.handleCenterClick = function () {
 RadialMenu.prototype.createCenter = function (svg, title, icon, size) {
     var self = this;
     size = size || 8;
-    var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    var NS = 'http://www.w3.org/2000/svg';
+    var g = document.createElementNS(NS, 'g');
     g.setAttribute('class', 'center');
 
-    var centerCircle = self.createCircle(0, 0, self.innerRadius - self.sectorSpace);
-    g.appendChild(centerCircle);
+    // zro: rounded diamond (HUD / target style) instead of a circle, with an outer outline
+    var outline = document.createElementNS(NS, 'rect');
+    outline.setAttribute('class', 'center-outline');
+    outline.setAttribute('x', -10.6); outline.setAttribute('y', -10.6);
+    outline.setAttribute('width', 21.2); outline.setAttribute('height', 21.2);
+    outline.setAttribute('rx', 4.2);
+    outline.setAttribute('transform', 'rotate(45)');
+    g.appendChild(outline);
+
+    var diamond = document.createElementNS(NS, 'rect');
+    diamond.setAttribute('class', 'center-diamond');
+    diamond.setAttribute('x', -8.4); diamond.setAttribute('y', -8.4);
+    diamond.setAttribute('width', 16.8); diamond.setAttribute('height', 16.8);
+    diamond.setAttribute('rx', 3.2);
+    diamond.setAttribute('transform', 'rotate(45)');
+    g.appendChild(diamond);
     if (text) {
         var text = self.createText(0,0, title);
         g.appendChild(text);
@@ -164,9 +257,12 @@ RadialMenu.prototype.createCenter = function (svg, title, icon, size) {
 
     if (icon) {
         var use = self.createUseTag(0,0, icon, g, true);
-        use.setAttribute('width', size);
-        use.setAttribute('height', size);
-        use.setAttribute('transform', 'translate(-' + RadialMenu.numberToString(size / 2) + ',-' + RadialMenu.numberToString(size / 2) + ')');
+        // zro: centre the icon on the diamond (it used to be offset twice: x/y and a translate)
+        var iconSize = 7;
+        use.setAttribute('width', iconSize);
+        use.setAttribute('height', iconSize);
+        use.setAttribute('x', -iconSize / 2);
+        use.setAttribute('y', -iconSize / 2);
         g.appendChild(use);
     }
 
@@ -209,6 +305,9 @@ RadialMenu.prototype.createMenu = function (classValue, levelItems, nested) {
     svg.setAttribute('viewBox', '-50 -50 100 100');
     svg.setAttribute('width', self.size);
     svg.setAttribute('height', self.size);
+
+    self.createDefs(svg);
+    self.createRing(svg);
 
     var angleStep   = 360 / self.sectorCount;
     var angleShift
@@ -258,11 +357,24 @@ RadialMenu.prototype.createMenu = function (classValue, levelItems, nested) {
         self.createCenter(svg, 'Close', 'times-circle', 10);
     }
 
+    // zro: hovering a sector selects it, so the highlight and caption follow the mouse too
+    svg.addEventListener('mouseover', function (event) {
+        var sector = event.target.closest ? event.target.closest('g.sector') : null;
+        if (sector && svg === self.currentMenu) {
+            var index = parseInt(sector.getAttribute('data-index'));
+            if (!isNaN(index) && index !== self.getSelectedIndex()) {
+                self.setSelectedIndex(index);
+            }
+        }
+    });
+
     svg.addEventListener('mousedown', function (event) {
-        var className = event.target.parentNode.getAttribute('class').split(' ')[0];
+        // zro: find the sector/center group from any child (path, icon, label line)
+        var group = event.target.closest ? event.target.closest('g.sector, g.center') : null;
+        var className = group ? group.getAttribute('class').split(' ')[0] : '';
         switch (className) {
             case 'sector':
-                var index = parseInt(event.target.parentNode.getAttribute('data-index'));
+                var index = parseInt(group.getAttribute('data-index'));
                 if (!isNaN(index)) {
                     self.setSelectedIndex(index);
                 }
@@ -272,7 +384,8 @@ RadialMenu.prototype.createMenu = function (classValue, levelItems, nested) {
     });
 
     svg.addEventListener('click', function (event) {
-        var className = event.target.parentNode.getAttribute('class').split(' ')[0];
+        var group = event.target.closest ? event.target.closest('g.sector, g.center') : null;
+        var className = group ? group.getAttribute('class').split(' ')[0] : '';
         switch (className) {
             case 'sector':
                 self.handleClick();
@@ -379,6 +492,7 @@ RadialMenu.prototype.setSelectedIndex = function (index) {
             itemToSelect.setAttribute('class', 'sector selected');
         }
     }
+    self.updateCaption();
 };
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -437,25 +551,59 @@ RadialMenu.prototype.appendSectorPath = function (startAngleDeg, endAngleDeg, sv
         g.setAttribute('data-id', item.id);
         g.setAttribute('data-index', index);
 
+        // zro: icon + label laid out as one block centered in the wedge.
+        // Long titles wrap onto two lines at the word break nearest the middle.
+        var ICON = 7, GAP = 1.6, LINE = 3.5, CAP = 2.5;
+        var lines = [];
         if (item.title) {
-            var text = self.createText(centerPoint.x, centerPoint.y, item.title);
-            if (item.icon) {
-                text.setAttribute('transform', 'translate(0,8)');
+            var title = String(item.title).trim();
+            var words = title.split(/\s+/);
+            if (title.length > 13 && words.length > 1) {
+                var best = 1, bestDiff = Infinity;
+                for (var w = 1; w < words.length; w++) {
+                    var diff = Math.abs(words.slice(0, w).join(' ').length - words.slice(w).join(' ').length);
+                    if (diff < bestDiff) { bestDiff = diff; best = w; }
+                }
+                lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
             } else {
-                text.setAttribute('transform', 'translate(0,2)');
+                lines = [title];
             }
-
-            g.appendChild(text);
         }
+
+        var textH = lines.length ? CAP + (lines.length - 1) * LINE : 0;
+        var blockH = (item.icon ? ICON : 0) + (item.icon && lines.length ? GAP : 0) + textH;
+        var top = centerPoint.y - blockH / 2;
 
         if (item.icon) {
             var use = self.createUseTag(centerPoint.x, centerPoint.y, item.icon, g);
-            if (item.title) {
-                use.setAttribute('transform', 'translate(-5,-8)');
-            } else {
-                use.setAttribute('transform', 'translate(-5,-5)');
-            }
+            use.setAttribute('width', ICON);
+            use.setAttribute('height', ICON);
+            use.setAttribute('x', centerPoint.x - ICON / 2);
+            use.setAttribute('y', top);
             g.appendChild(use);
+            top += ICON + GAP;
+        }
+
+        if (lines.length) {
+            var text = self.createText(centerPoint.x, top + CAP, '');
+            text.setAttribute('class', 'label');
+            lines.forEach(function (line, i) {
+                var tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                tspan.setAttribute('x', RadialMenu.numberToString(centerPoint.x));
+                if (i > 0) tspan.setAttribute('dy', LINE);
+                tspan.textContent = line;
+                text.appendChild(tspan);
+            });
+            g.appendChild(text);
+        }
+
+        // zro: number badge near the outer edge (matches the 1-9 key shortcuts)
+        if (index < 9) {
+            var badgePos = RadialMenu.getDegreePos((startAngleDeg + endAngleDeg) / 2, self.radius - 4.6);
+            var badge = self.createText(badgePos.x, badgePos.y, String(index + 1));
+            badge.setAttribute('class', 'num');
+            badge.setAttribute('dominant-baseline', 'central');
+            g.appendChild(badge);
         }
 
     } else {
@@ -492,9 +640,7 @@ RadialMenu.prototype.createText = function (x, y, title) {
     text.setAttribute('text-anchor', 'middle');
     text.setAttribute('x', RadialMenu.numberToString(x));
     text.setAttribute('y', RadialMenu.numberToString(y));
-    text.setAttribute('font-size', '.35vh');
-    text.setAttribute('font-family', 'Lato');
-    text.innerHTML = title;
+    text.textContent = title;
     return text;
 };
 

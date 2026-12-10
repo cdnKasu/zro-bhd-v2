@@ -42,6 +42,7 @@ files {
     'html/index.html',
     'html/css/style.css',
     'html/css/drawtext.css',
+    'html/fonts/*.ttf',
     'html/js/*.js'
 }
 

@@ -1,5 +1,23 @@
 let direction = null;
 
+// ZIRØ: "[E] Clothing Store" -> the key in a rounded diamond + the label (see drawtext.css).
+// Every [KEY] in the text becomes a key, "[E] - Enter" loses its dash, text without keys shows as is.
+const KEY_RE = /\[([^\[\]<>]{1,8})\]/;
+const formatDrawText = (raw) => {
+  const s = String(raw == null ? "" : raw).replace(/^(\s*\[[^\[\]<>]{1,8}\])\s*[-–—|:]\s*/, "$1 ");
+  return s
+    .split(/(\[[^\[\]<>]{1,8}\])/)
+    .map((part) => {
+      const m = part.match(KEY_RE);
+      if (m && m[0] === part) {
+        const key = m[1].trim();
+        return `<span class="key${key.length > 2 ? " wide" : ""}"><b>${key}</b></span>`;
+      }
+      return part.trim() ? `<span class="label">${part.trim()}</span>` : "";
+    })
+    .join("");
+};
+
 const drawText = async (textData) => {
   const text = document.getElementById("text");
   let {position} = textData;
@@ -22,7 +40,7 @@ const drawText = async (textData) => {
       break;
   }
 
-  text.innerHTML = textData.text;
+  text.innerHTML = formatDrawText(textData.text);
   document.getElementById("drawtext-container").style.display = "block";
   await sleep(100);
   addClass(text, "show");
@@ -62,7 +80,7 @@ const changeText = async (textData) => {
       direction = "left";
       break;
   }
-  text.innerHTML = textData.text;
+  text.innerHTML = formatDrawText(textData.text);
 
   await sleep(100);
   text.classList.add("show");

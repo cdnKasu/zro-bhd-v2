@@ -36,6 +36,9 @@ local propInfoTable = utils.tableDeepCopy(MBT.PropInfo)
 local playerSex
 local flashlightState
 local isfirstSpawn = true
+-- ZIRØ: what each weapon object on a player was made from, so it can be put back if it comes off (see healSlings)
+local slingInfo = {}
+local FREEMODE_MALE, FREEMODE_FEMALE = `mp_m_freemode_01`, `mp_f_freemode_01`
 
 equippedWeapon = {}
 playersToTrack = {}
@@ -140,6 +143,86 @@ local function getAttachInfo(data)
         return MBT.CustomPropPosition[data.Job][data.Type]
     end
     return MBT.PropInfo[data.Type]
+end
+
+---The ped of a tracked player as this client sees it right now, or nil while it doesn't exist
+---(a model swap deletes the old ped and makes a new one, so a stored handle goes stale)
+---@param playerSource number
+---@return number?
+local function getTrackedPed(playerSource)
+    local ped
+    if playerSource == cache.serverId then
+        ped = PlayerPedId()
+    else
+        local player = GetPlayerFromServerId(playerSource)
+        if not player or player == -1 then return end
+        ped = GetPlayerPed(player)
+    end
+    if ped and ped ~= 0 and DoesEntityExist(ped) then return ped end
+end
+
+---Which set of offsets fits the body: the model itself for the freemode peds, the character's sex otherwise
+---@param ped number
+---@param fallback string?
+---@return string
+local function getAttachSex(ped, fallback)
+    local model = GetEntityModel(ped)
+    if model == FREEMODE_MALE then return "male" end
+    if model == FREEMODE_FEMALE then return "female" end
+    return fallback or (IsPedMale(ped) and "male" or "female")
+end
+
+---Attach a weapon object to its place on a ped. No soft pinning, so the attachment can't break off
+---when the ped is frozen, shoved or ragdolled
+---@param weaponObj number
+---@param ped number
+---@param weaponType string
+---@param job string?
+---@param sex string?
+local function attachWeaponObject(weaponObj, ped, weaponType, job, sex)
+    local attachInfo = getAttachInfo({ Job = job, Type = weaponType })
+    if not attachInfo then return end
+    sex = getAttachSex(ped, sex)
+    local pos = attachInfo["Pos"][sex] or attachInfo["Pos"]["male"]
+    local rot = attachInfo["Rot"][sex] or attachInfo["Rot"]["male"]
+    AttachEntityToEntity(weaponObj, ped, GetPedBoneIndex(ped, attachInfo["Bone"]), pos["x"], pos["y"], pos["z"], rot["x"], rot["y"], rot["z"], true, false, false, attachInfo["isPed"], attachInfo["RotOrder"], attachInfo["FixedRot"])
+    SetEntityCompletelyDisableCollision(weaponObj, false, true)
+end
+
+---Make the weapon object for an inventory weapon and put it straight onto the player's ped (hidden while there is none).
+---A new weapon object lies flat at the ped's hip, so it's attached in the same frame it's made and only shown a
+---frame later, once it's in place; its attachments (scope, flashlight...) are added while it's already on the back
+---@param weaponData table
+---@param playerSource number
+---@param weaponType string
+---@param job string?
+---@param sex string?
+---@param fallbackCoords vector3 where to make it if the ped is gone
+---@return number weaponObj
+---@return boolean attached
+local function spawnWeaponObject(weaponData, playerSource, weaponType, job, sex, fallbackCoords)
+    weaponData.weaponHash = joaat(weaponData.name)
+    lib.requestWeaponAsset(weaponData.weaponHash, 500, 31, 1)
+
+    -- looked up once the model has loaded: a model swap while it loaded would leave an older handle stale
+    local ped = getTrackedPed(playerSource)
+    local coords = ped and GetEntityCoords(ped) or fallbackCoords
+    local weaponObj = CreateWeaponObject(weaponData.weaponHash, 50, coords.x, coords.y, coords.z, true, 1.0, 0)
+    weaponData.weaponObj = weaponObj
+    SetEntityVisible(weaponObj, false, false)
+    -- if it ever comes off, it stays where it is for the moment it takes to put back instead of dropping through the ground
+    SetEntityHasGravity(weaponObj, false)
+    if ped then attachWeaponObject(weaponObj, ped, weaponType, job, sex) end
+
+    RequestWeaponHighDetailModel(weaponObj)
+    applyAttachments(weaponData)
+    SetCreateWeaponObjectLightSource(weaponObj, weaponData.metadata.flashlightState)
+
+    if ped then
+        Wait(0)
+        if DoesEntityExist(weaponObj) then SetEntityVisible(weaponObj, true, false) end
+    end
+    return weaponObj, ped ~= nil
 end
 
 function sendAnimations(jobName)
@@ -516,6 +599,7 @@ AddEventHandler("mbt_malisling:syncDeletion", function(data)
         for wType in pairs(playerToTrack) do
             
             if type(playerToTrack[wType]) == "number" then
+                slingInfo[playerToTrack[wType]] = nil
                 DeleteObject(playerToTrack[wType])
                 local containsObj, index = utils.containsValue(playersToTrack, playerToTrack[wType])
 
@@ -525,6 +609,7 @@ AddEventHandler("mbt_malisling:syncDeletion", function(data)
         end
     else 
         if type(playerToTrack[weaponType]) == "number" then
+            slingInfo[playerToTrack[weaponType]] = nil
             DeleteObject(playerToTrack[weaponType])
             local containsObj, index = utils.containsValue(playersToTrack, playerToTrack[weaponType])
             if containsObj then
@@ -574,7 +659,8 @@ AddEventHandler('mbt_malisling:syncScope', function (data)
         playersToTrack[data.playerSource]["waiting"] = false
 
         for _,v in pairs(playersToTrack[data.playerSource]) do
-        
+            if type(v) == "number" then slingInfo[v] = nil end
+
             local containsObj, index = utils.containsValue(weaponObjectiveSpawned, v)
             if containsObj then
                 if DoesEntityExist(v) then 
@@ -634,27 +720,93 @@ AddEventHandler('mbt_malisling:syncSling', function (data)
     for weaponType, weaponData in pairs(data.playerWeapons) do
         if weaponData ~= false and propInfoTable[weaponType] ~= nil and (playersToTrack[data.playerSource][weaponType] == false or playersToTrack[data.playerSource][weaponType] == nil) then
             utils.mbtDebugger("syncSling ~ Check passed, creating weapon object!")
-            local attachInfo = getAttachInfo({
-                Job = playerJob,
-                Type = weaponType
-            })
-            local boneIndex = GetPedBoneIndex(playerPed, attachInfo["Bone"])
-            weaponData.weaponHash = joaat(weaponData.name)
-            lib.requestWeaponAsset(weaponData.weaponHash, 500, 31, 1)
-            weaponData.weaponObj = CreateWeaponObject(weaponData.weaponHash , 50, playerCoords.x, playerCoords.y, playerCoords.z, true, 1.0, 0)
-            RequestWeaponHighDetailModel(weaponData.weaponObj)
-            utils.mbtDebugger("syncSling ~ Weapon object created! ", weaponData.name, playerPed, boneIndex, attachInfo["Pos"][pedSex]["x"], attachInfo["Pos"][pedSex]["y"], attachInfo["Pos"][pedSex]["z"])
-            applyAttachments(weaponData)
-            SetCreateWeaponObjectLightSource(weaponData.weaponObj, weaponData.metadata.flashlightState)
-            Wait(50)
-            AttachEntityToEntity(weaponData.weaponObj, playerPed, boneIndex, attachInfo["Pos"][pedSex]["x"], attachInfo["Pos"][pedSex]["y"], attachInfo["Pos"][pedSex]["z"], attachInfo["Rot"][pedSex]["x"], attachInfo["Rot"][pedSex]["y"], attachInfo["Rot"][pedSex]["z"], true, true, false, attachInfo["isPed"], attachInfo["RotOrder"], attachInfo["FixedRot"])
-            SetEntityCompletelyDisableCollision(weaponData.weaponObj, false, true)
-            SetFlashLightKeepOnWhileMoving(true)
-            utils.mbtDebugger("syncSling ~ Apply attachments to weapon obj!")
-            playersToTrack[data.playerSource][weaponType] = weaponData.weaponObj            
-            weaponObjectiveSpawned[#weaponObjectiveSpawned+1] = weaponData.weaponObj
+            local weaponObj, attached = spawnWeaponObject(weaponData, data.playerSource, weaponType, playerJob, pedSex, playerCoords)
+            utils.mbtDebugger("syncSling ~ Weapon object created! ", weaponData.name, weaponObj)
+
+            local tracked = playersToTrack[data.playerSource]
+            if not tracked or type(tracked[weaponType]) == "number" then
+                -- the player left, or another update filled this slot while the weapon loaded: no doubles on the back
+                DeleteEntity(weaponObj)
+            else
+                -- not attached means the ped was gone: it stays hidden until healSlings puts it on the new one
+                slingInfo[weaponObj] = { job = playerJob, sex = pedSex, weapon = weaponData, hidden = not attached or nil }
+                SetFlashLightKeepOnWhileMoving(true)
+                tracked[weaponType] = weaponObj
+                weaponObjectiveSpawned[#weaponObjectiveSpawned+1] = weaponObj
+            end
         end
     end
 
-    playersToTrack[data.playerSource]["waiting"] = nil    
+    if playersToTrack[data.playerSource] then playersToTrack[data.playerSource]["waiting"] = nil end
+end)
+
+---ZIRØ: put back weapon objects that came off their player. fivem-appearance swaps the player model (at spawn,
+---leaving the clothing menu without saving, outfits of another model, /reloadskin), which deletes the old ped and
+---drops whatever was attached to it; other players' peds get remade the same way, and as they stream in and out.
+---The weapon goes onto the ped the player has now (hidden while there is none) and is remade if the game removed it.
+local function healSlings()
+    local remake
+    for playerSource, tracked in pairs(playersToTrack) do
+        if type(tracked) == "table" then
+            local ped -- looked up once per player, and only when they have a weapon on them
+            for weaponType, weaponObj in pairs(tracked) do
+                local info = type(weaponObj) == "number" and slingInfo[weaponObj]
+                if info then
+                    if ped == nil then ped = getTrackedPed(playerSource) or false end
+
+                    if not DoesEntityExist(weaponObj) then
+                        if ped then
+                            remake = remake or {}
+                            remake[#remake + 1] = { playerSource = playerSource, weaponType = weaponType, weaponObj = weaponObj, info = info }
+                        end
+                    elseif not ped then
+                        if not info.hidden and not IsEntityAttached(weaponObj) then
+                            SetEntityVisible(weaponObj, false, false)
+                            info.hidden = true
+                        end
+                    elseif GetEntityAttachedTo(weaponObj) ~= ped then
+                        attachWeaponObject(weaponObj, ped, weaponType, info.job, info.sex)
+                        if info.hidden then
+                            SetEntityVisible(weaponObj, true, false)
+                            info.hidden = nil
+                        end
+                        utils.mbtDebugger("healSlings ~ Put the ", weaponType, " weapon back on player ", playerSource)
+                    end
+                end
+            end
+        end
+    end
+
+    -- remaking loads the weapon model (it waits), so it runs once the loop above has finished walking the tables
+    if not remake then return end
+    for i = 1, #remake do
+        local entry = remake[i]
+        local tracked = playersToTrack[entry.playerSource]
+        local ped = getTrackedPed(entry.playerSource)
+        if tracked and tracked[entry.weaponType] == entry.weaponObj and ped then
+            local weaponObj, attached = spawnWeaponObject(entry.info.weapon, entry.playerSource, entry.weaponType, entry.info.job, entry.info.sex, GetEntityCoords(ped))
+            -- the weapon may have been put away, or the player gone, while the model loaded
+            if playersToTrack[entry.playerSource] == tracked and tracked[entry.weaponType] == entry.weaponObj then
+                tracked[entry.weaponType] = weaponObj
+                slingInfo[entry.weaponObj] = nil
+                entry.info.hidden = not attached or nil
+                slingInfo[weaponObj] = entry.info
+                local found, index = utils.containsValue(weaponObjectiveSpawned, entry.weaponObj)
+                if found then weaponObjectiveSpawned[index] = weaponObj else weaponObjectiveSpawned[#weaponObjectiveSpawned+1] = weaponObj end
+                utils.mbtDebugger("healSlings ~ Remade the ", entry.weaponType, " weapon for player ", entry.playerSource)
+            else
+                DeleteEntity(weaponObj)
+            end
+        end
+    end
+end
+
+CreateThread(function()
+    while true do
+        Wait(100)
+        if isReady then
+            local ok, err = pcall(healSlings)
+            if not ok then utils.mbtDebugger("healSlings ~ ", err) end
+        end
+    end
 end)

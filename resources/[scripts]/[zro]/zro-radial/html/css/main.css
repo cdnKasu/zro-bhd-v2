@@ -1,32 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200&display=swap');
-
-h1 {
-    font-weight: normal;
-    color: white;
+/* ZIRØ radial menu: matches zro-hud (Mohave, rounded diamonds, glow) and the target blue (ox_target palette) */
+/* Mohave, bundled (the same file zro-hud ships) instead of Google Fonts.
+   Mohave's own metrics (ascent .99em, descent .403em, cap height .75em) put capitals ~0.08em above the middle
+   of their line box, so every centred label/key looked high. These overrides keep the line height the same
+   and put the middle of the capitals exactly in the middle of the line. */
+@font-face {
+    font-family: 'Mohave';
+    src: url('../fonts/Mohave-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    ascent-override: 107.15%;
+    descent-override: 32.15%;
+    line-gap-override: 0%;
 }
 
-div.info {
-    margin: 12px 0;
+:root {
+    --zro-blue: #62e0ff;          /* accent (target glow / hover) */
+    --zro-blue-deep: #5cb0c5;     /* target buttons */
+    --zro-blue-soft: rgba(98, 224, 255, 0.18);
+    --zro-blue-line: rgba(98, 224, 255, 0.30);
+    --zro-text: #eaf6f9;
+    --zro-muted: #8fa2a8;
+    --zro-glass: rgba(16, 21, 24, 0.82);
 }
 
-div.info * {
-    color: white;
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Mohave', sans-serif;
 }
-
-#icons {
-    display: none;
-    filter:url(#drop-shadow);
-}
-
-.container {
-    position: absolute;
-    left: 1000px;
-}
-
-#vehicle {
-    fill: white;
-}
-
 
 div.menuHolder {
     user-select: none;
@@ -43,63 +45,230 @@ svg.icons {
     display: none;
 }
 
+/* ---------- wheel + open/close animation ---------- */
+
 svg.menu {
     position: absolute;
     overflow: visible;
-    transition: .1s;
-    transition-timing-function: ease-out;
+    transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15), opacity 0.18s ease-out, visibility 0.18s;
+    filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
 }
 
 svg.menu.inner {
-    transform: scale(0.66) rotate(-10deg);
+    transform: scale(0.72) rotate(-14deg);
     opacity: 0;
     visibility: hidden;
 }
 
 svg.menu.outer {
+    transform: scale(1.12);
     opacity: 0;
     visibility: hidden;
 }
 
-svg.menu > g > path {
-    fill: rgba(0, 0, 0, 0.425);
+/* ---------- decorative rings ---------- */
+
+svg.menu g.ring {
+    pointer-events: none;
 }
 
-svg.menu > g.sector > path {
+svg.menu g.ring .ring-ticks {
+    fill: none;
+    stroke: var(--zro-blue-line);
+    stroke-width: 0.35;
+    stroke-dasharray: 0.6 2.4;
+}
+
+svg.menu g.ring .ring-arcs {
+    fill: none;
+    stroke: var(--zro-blue);
+    stroke-width: 0.55;
+    stroke-linecap: round;
+    stroke-dasharray: 14 46;
+    opacity: 0.55;
+}
+
+svg.menu g.ring .ring-arcs-2 {
+    stroke-dasharray: 4 30;
+    opacity: 0.35;
+}
+
+/* ---------- sectors ---------- */
+
+svg.menu > g.sector > path,
+svg.menu > g.dummy > path {
+    fill: url(#zroSectorIdle);
+    stroke: rgba(98, 224, 255, 0.10);
+    stroke-width: 0.35;
+    transition: fill 0.15s, stroke 0.15s;
+}
+
+svg.menu > g.dummy > path {
+    opacity: 0.45;
+}
+
+svg.menu > g.sector {
     cursor: pointer;
 }
 
-svg.menu > g.sector > text,
-svg.menu > g.sector > use {
-    font-family: 'Oswald', sans-serif;
-    margin-top: 5px;
-    font-size: 3.8px;
-    font-weight: bold;
-    letter-spacing: 0.35px;
-    cursor: pointer;
-    fill: white;
-    text-shadow: -1px -1px 1px rgba(0, 0, 0, 0.1), 1px 1px 1px rgba(1,1,1,1);
-
-}
-
+svg.menu > g.sector.selected > path,
 svg.menu > g.sector:hover > path {
-    fill: rgba(121, 0, 196, 0.699);
-
+    fill: url(#zroSectorSel);
+    stroke: var(--zro-blue);
+    stroke-width: 0.5;
+    filter: url(#zroGlow);
 }
 
-svg.menu > g.center:hover > circle {
-    fill:rgba(121, 0, 196, 0.699);
+/* label: crisp condensed caps, thin dark outline so it reads over both wedge states */
+svg.menu > g.sector > text.label {
+    font-family: 'Mohave', sans-serif;
+    font-size: 3.3px;
+    font-weight: 500;
+    letter-spacing: 0.32px;
+    text-transform: uppercase;
+    fill: var(--zro-muted);
+    stroke: rgba(6, 10, 12, 0.55);
+    stroke-width: 0.35px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    text-rendering: geometricPrecision;
+    transition: fill 0.15s;
 }
 
-svg.menu > g.center > circle {
-    cursor: pointer;
-    fill: rgba(0, 0, 0, 0.425);
+svg.menu > g.sector.selected > text.label,
+svg.menu > g.sector:hover > text.label {
+    fill: #ffffff;
 }
 
-svg.menu > g.center > text,
-svg.menu > g.center > use {
-    margin-top: 5px;
+/* number badge */
+svg.menu > g.sector > text.num {
+    font-family: 'Mohave', sans-serif;
     font-size: 2.5px;
+    font-weight: 700;
+    fill: var(--zro-blue);
+    opacity: 0.45;
+    text-rendering: geometricPrecision;
+    transition: opacity 0.15s;
+}
+
+svg.menu > g.sector.selected > text.num,
+svg.menu > g.sector:hover > text.num {
+    opacity: 1;
+}
+
+/* icon (nested svg created by createUseTag) */
+svg.menu > g.sector > svg {
+    fill: var(--zro-text);
+    opacity: 0.75;
+    shape-rendering: geometricPrecision;
+    transition: fill 0.15s, opacity 0.15s;
+}
+
+svg.menu > g.sector.selected > svg,
+svg.menu > g.sector:hover > svg {
+    fill: #ffffff; /* white reads on the blue wedge; the glow keeps it blue-tinted */
+    opacity: 1;
+    filter: url(#zroIconGlow);
+}
+
+/* ---------- center diamond ---------- */
+
+svg.menu > g.center {
     cursor: pointer;
-    fill: white;
+}
+
+svg.menu > g.center > .center-outline {
+    fill: none;
+    stroke: var(--zro-blue-line);
+    stroke-width: 0.45;
+    pointer-events: none;
+    transition: stroke 0.15s;
+}
+
+svg.menu > g.center > .center-diamond {
+    fill: url(#zroCenter);
+    stroke: var(--zro-blue);
+    stroke-width: 0.6;
+    stroke-opacity: 0.55;
+    transition: stroke-opacity 0.15s;
+}
+
+svg.menu > g.center > svg {
+    fill: var(--zro-text);
+    transition: fill 0.15s;
+}
+
+svg.menu > g.center:hover > .center-diamond {
+    stroke-opacity: 1;
+    filter: url(#zroGlow);
+}
+
+svg.menu > g.center:hover > .center-outline {
+    stroke: var(--zro-blue);
+}
+
+svg.menu > g.center:hover > svg {
+    fill: var(--zro-blue);
+}
+
+/* ---------- caption under the wheel ---------- */
+
+.zro-caption {
+    position: absolute;
+    top: calc(100% + 52px); /* below the outer rings, which reach ~36px past the wheel box */
+    left: 50%;
+    transform: translate(-50%, 6px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 16px 6px 8px;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
+    font-family: 'Mohave', sans-serif;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.18s ease-out, transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    pointer-events: none;
+}
+
+.zro-caption.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.zro-caption.empty {
+    opacity: 0 !important;
+}
+
+/* small rounded diamond holding the key number, like the HUD icons */
+.zro-caption .key {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 4px;
+    transform: rotate(45deg);
+    border-radius: 4px;
+    background: rgba(98, 224, 255, 0.16);
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.45);
+}
+
+.zro-caption .key b {
+    transform: rotate(-45deg);
+    color: var(--zro-blue);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.zro-caption .label {
+    color: var(--zro-text);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
 }

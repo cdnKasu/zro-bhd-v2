@@ -13,6 +13,7 @@ files {
     'html/index.html',
     'html/css/style.css',
     'html/js/script.js',
+    'html/fonts/*.ttf',
 
     'html/css/bootstrap.min.css',
     'html/js/jquery.min.js',
@@ -23,5 +24,7 @@ exports {
     'ProgressWithStartEvent',
     'ProgressWithTickEvent',
     'ProgressWithStartAndTick',
-    'isDoingSomething'
+    'isDoingSomething',
+    'ShowDisplay',   -- zro: used by ox_lib progress
+    'CancelDisplay',
 }

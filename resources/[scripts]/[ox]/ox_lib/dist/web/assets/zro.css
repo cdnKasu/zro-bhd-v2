@@ -1,0 +1,576 @@
+/* ZIRØ skin for ox_lib's UI (notifications, text UI, context menu, list menu, input/alert dialogs, skill check).
+   Matches zro-radial, progressbar, zro-dialog, ox_target and the ox_inventory skin:
+   Mohave, dark glass, thin blue edges, rounded diamonds, the target's blue hover.
+
+   Loaded after the built CSS from dist/web/index.html. It relies on small edits in assets/index-*.js
+   (redo them after updating ox_lib):
+     - theme: fontFamily Mohave, colors.dark = zro navy palette, colors.blue = target blues
+       (ox:primaryColor defaults to "blue", so every accent picks them up)
+     - added class names: zro-notify (+ zro-notify-<type>, zro-timed, --zro-dur), zro-textui,
+       zro-context / -header / -title / -list / -option / -btn / -meta (+ zro-readonly),
+       zro-menu / -header / -list / -item / -arrow / -tip, zro-skill / -track / -area / -indicator / -key */
+/* Mohave, bundled (the same file zro-hud ships) instead of Google Fonts.
+   Mohave's own metrics (ascent .99em, descent .403em, cap height .75em) put capitals ~0.08em above the middle
+   of their line box, so every centred label/key looked high. These overrides keep the line height the same
+   and put the middle of the capitals exactly in the middle of the line. */
+@font-face {
+    font-family: 'Mohave';
+    src: url('../fonts/Mohave-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    ascent-override: 107.15%;
+    descent-override: 32.15%;
+    line-gap-override: 0%;
+}
+
+:root {
+    --zro-blue: #62e0ff;
+    --zro-blue-deep: #5cb0c5;
+    --zro-blue-rgb: 98, 224, 255;
+    --zro-blue-soft: rgba(98, 224, 255, 0.18);
+    --zro-blue-line: rgba(98, 224, 255, 0.30);
+    --zro-text: #eaf6f9;
+    --zro-muted: #9aadb3;
+    --zro-glass: rgba(16, 21, 24, 0.86);
+    --zro-hover: linear-gradient(90deg, rgba(92, 176, 197, 0.67) 0%, rgba(92, 176, 197, 0.5) 80%, rgba(92, 176, 197, 0.3) 100%);   /* ox_target .option-highlighted */
+    --zro-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* ox hard-codes Roboto in several components */
+body, body * { font-family: 'Mohave', sans-serif !important; }
+
+/* =====================================================================================
+   Notifications
+   ===================================================================================== */
+
+.zro-notify {
+    --acc: var(--zro-blue);
+    --acc-rgb: var(--zro-blue-rgb);
+    position: relative;
+    overflow: hidden;
+    width: 320px;
+    padding: 11px 14px 12px 14px;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: var(--zro-shadow);
+    color: var(--zro-text);
+}
+
+.zro-notify-success { --acc: #7af5a0; --acc-rgb: 122, 245, 160; }
+.zro-notify-error   { --acc: #f56969; --acc-rgb: 245, 105, 105; }
+.zro-notify-warning { --acc: #f5c46a; --acc-rgb: 245, 196, 106; }
+
+/* accent line on the left */
+.zro-notify::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--acc);
+    box-shadow: 0 0 8px rgba(var(--acc-rgb), 0.7);
+}
+
+/* time left: thin glowing bar along the bottom (replaces ox's ring) */
+.zro-notify.zro-timed::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(var(--acc-rgb), 0.45), var(--acc));
+    box-shadow: 0 0 6px rgba(var(--acc-rgb), 0.6);
+    transform-origin: left center;
+    animation: zro-notify-timer var(--zro-dur, 3000ms) linear forwards;
+}
+
+@keyframes zro-notify-timer {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+/* icon: rounded diamond instead of the circle + ring */
+.zro-notify .mantine-RingProgress-root > svg { display: none; }
+
+.zro-notify .mantine-ThemeIcon-root {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    margin: 0 4px;
+    transform: rotate(45deg);
+    border-radius: 6px;
+    background: rgba(var(--acc-rgb), 0.14) !important;
+    border: 1px solid var(--acc);
+    box-shadow: 0 0 10px rgba(var(--acc-rgb), 0.45);
+    color: var(--acc) !important;
+}
+
+.zro-notify .mantine-ThemeIcon-root > svg {
+    transform: rotate(-45deg);
+    width: 11px !important;
+    height: 11px !important;
+    color: var(--acc) !important;
+}
+
+/* title */
+.zro-notify .mantine-Stack-root > .mantine-Text-root {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--zro-text);
+}
+
+/* description (markdown) */
+.zro-notify .description {
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: var(--zro-muted);
+}
+
+.zro-notify .description * { font-size: inherit; color: inherit; }
+
+/* description only (no title): a bit larger and brighter */
+.zro-notify .description:only-child {
+    margin-top: 0;
+    font-size: 15px;
+    color: var(--zro-text);
+}
+
+/* =====================================================================================
+   Text UI ([E] prompts etc.)
+   ===================================================================================== */
+
+.zro-textui {
+    position: relative;
+    padding: 9px 16px 9px 16px;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: var(--zro-shadow);
+    color: var(--zro-text);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.zro-textui::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--zro-blue);
+    box-shadow: 0 0 8px rgba(var(--zro-blue-rgb), 0.7);
+}
+
+.zro-textui p, .zro-textui .mantine-Text-root { font-size: inherit; color: inherit; }
+.zro-textui svg { color: var(--zro-blue); }          /* scripts that pass iconColor keep their colour */
+
+/* key hints written as `E` or **E** in the text get a small blue key cap */
+.zro-textui code,
+.zro-textui strong {
+    padding: 1px 7px;
+    margin: 0 2px;
+    border-radius: 4px;
+    background: rgba(var(--zro-blue-rgb), 0.14);
+    border: 1px solid var(--zro-blue-line);
+    color: var(--zro-blue);
+    font-weight: 600;
+}
+
+/* =====================================================================================
+   Context menu (lib.registerContext / showContext)
+   ===================================================================================== */
+
+.zro-context { width: 330px; }
+
+.zro-context-header { margin-bottom: 8px; gap: 6px; }
+
+/* title bar: progress-bar style pill with the diamond */
+.zro-context-title {
+    position: relative;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: var(--zro-shadow);
+}
+
+.zro-context-title .mantine-Text-root {
+    padding: 9px 12px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--zro-text);
+}
+
+.zro-context-title .mantine-Text-root * { font-size: inherit; }
+
+.zro-context-title::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    background: rgba(var(--zro-blue-rgb), 0.16);
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 8px rgba(var(--zro-blue-rgb), 0.45);
+}
+
+/* back / close buttons */
+.zro-context-btn {
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid rgba(var(--zro-blue-rgb), 0.14);
+    box-shadow: var(--zro-shadow);
+    color: var(--zro-text);
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.zro-context-btn:hover:not(:disabled) {
+    background: var(--zro-hover), rgba(16, 21, 24, 0.35);
+    border-color: rgba(var(--zro-blue-rgb), 0.65);
+    box-shadow: 0 0 10px rgba(var(--zro-blue-rgb), 0.35);
+}
+
+.zro-context-list > .mantine-Stack-root { gap: 5px; }
+
+/* options: target-style rows */
+.zro-context-option {
+    padding: 10px 12px;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid rgba(var(--zro-blue-rgb), 0.12);
+    color: var(--zro-text);
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.zro-context-option:hover:not(:disabled):not(.zro-readonly) {
+    background: var(--zro-hover), rgba(16, 21, 24, 0.35);
+    border-color: rgba(var(--zro-blue-rgb), 0.65);
+    box-shadow: 0 0 10px rgba(var(--zro-blue-rgb), 0.35);
+    transform: translateX(2px);
+}
+
+.zro-context-option.zro-readonly:hover { background: var(--zro-glass); }
+
+
+.zro-context-option .mantine-Text-root {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+/* description line under the title */
+.zro-context-option .mantine-Stack-root > .mantine-Text-root {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--zro-muted);
+}
+
+.zro-context-option svg { color: var(--zro-blue); }   /* icon (iconColor still wins) */
+.zro-context-option .fa-chevron-right { color: var(--zro-muted); }
+
+.zro-context-option:hover:not(:disabled):not(.zro-readonly) .mantine-Text-root { color: #ffffff; }
+.zro-context-option:hover:not(:disabled):not(.zro-readonly) .mantine-Stack-root > .mantine-Text-root { color: #d6ecf1; }
+.zro-context-option:hover:not(:disabled):not(.zro-readonly) svg { color: #ffffff; }   /* like the target highlight */
+
+.zro-context-option:disabled,
+.zro-context-option[data-disabled] {
+    background: var(--zro-glass);
+    border-color: rgba(255, 255, 255, 0.04);
+}
+
+.zro-context-option:disabled .mantine-Text-root,
+.zro-context-option[data-disabled] .mantine-Text-root { color: #66777d; }
+
+.zro-context-option:disabled svg,
+.zro-context-option[data-disabled] svg { color: #4f5f65; }
+
+/* progress bars inside options / metadata */
+.zro-context .mantine-Progress-root,
+.zro-context-meta .mantine-Progress-root { background: rgba(255, 255, 255, 0.07); }
+
+/* metadata popout */
+.zro-context-meta {
+    background: var(--zro-glass) !important;
+    border: 1px solid var(--zro-blue-soft) !important;
+    border-radius: 0.5rem;
+    box-shadow: var(--zro-shadow);
+    color: var(--zro-text);
+    font-size: 14px;
+}
+
+.zro-context-meta .mantine-Text-root { font-size: 14px; letter-spacing: 0.02em; }
+
+/* =====================================================================================
+   List menu (lib.registerMenu / showMenu)
+   ===================================================================================== */
+
+.zro-menu { width: 360px; }
+
+.zro-menu-header {
+    position: relative;
+    height: 52px;
+    width: 360px;
+    border-radius: 0.5rem 0.5rem 0 0;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    border-bottom: none;
+}
+
+/* glowing accent under the heading */
+.zro-menu-header::after {
+    content: '';
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--zro-blue), transparent);
+    opacity: 0.7;
+}
+
+.zro-menu-header .mantine-Text-root {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.zro-menu-header .mantine-Text-root::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin: 0 12px 3px 0;
+    vertical-align: middle;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    background: rgba(var(--zro-blue-rgb), 0.16);
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 8px rgba(var(--zro-blue-rgb), 0.45);
+}
+
+.zro-menu-list {
+    background: rgba(12, 16, 19, 0.8);
+    border: 1px solid var(--zro-blue-soft);
+    border-top: none;
+    box-shadow: var(--zro-shadow);
+}
+
+.zro-menu-item {
+    height: 52px;
+    border-radius: 0.45rem;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(var(--zro-blue-rgb), 0.08);
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+/* selected row: the target highlight */
+.zro-menu-item:focus {
+    background: var(--zro-hover);
+    border-color: rgba(var(--zro-blue-rgb), 0.65);
+    box-shadow: 0 0 10px rgba(var(--zro-blue-rgb), 0.35);
+}
+
+.zro-menu-item .mantine-Text-root {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--zro-text);
+}
+
+.zro-menu-item svg { color: var(--zro-muted); }
+.zro-menu-item:focus svg { color: var(--zro-blue); }
+
+.zro-menu-item .mantine-Checkbox-input { background: rgba(255, 255, 255, 0.06); border-color: var(--zro-blue-line); }
+.zro-menu-item .mantine-Checkbox-input:checked { background: var(--zro-blue-deep); border-color: var(--zro-blue); }
+
+.zro-menu-item .mantine-Progress-root { background: rgba(255, 255, 255, 0.08); }
+
+.zro-menu-arrow {
+    background: rgba(12, 16, 19, 0.8);
+    border: 1px solid var(--zro-blue-soft);
+    border-top: none;
+}
+
+.zro-menu-arrow svg { color: var(--zro-blue); }
+
+.zro-menu-tip {
+    background: var(--zro-glass) !important;
+    border: 1px solid var(--zro-blue-soft);
+    color: var(--zro-text) !important;
+    font-size: 14px;
+}
+
+/* =====================================================================================
+   Input + alert dialogs (Mantine modals)
+   ===================================================================================== */
+
+.mantine-Modal-overlay { background-color: rgba(4, 7, 9, 0.8) !important; }   /* x ox's 0.5 opacity = 40% dim */
+
+.mantine-Modal-modal {
+    position: relative;
+    padding: 18px 20px 20px !important;
+    border-radius: 0.6rem !important;
+    background: rgba(14, 19, 22, 0.94) !important;
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* glowing accent along the top edge */
+.mantine-Modal-modal::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--zro-blue), transparent);
+    opacity: 0.7;
+}
+
+.mantine-Modal-header {
+    margin-bottom: 14px !important;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(var(--zro-blue-rgb), 0.1);
+}
+
+.mantine-Modal-title {
+    font-size: 18px !important;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--zro-text);
+}
+
+.mantine-Modal-title * { font-size: inherit !important; }
+.mantine-Modal-title p { display: inline; margin: 0; }   /* alert header is markdown */
+
+.mantine-Modal-title::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 10px 3px 2px;
+    vertical-align: middle;
+    transform: rotate(45deg);
+    border-radius: 2px;
+    background: rgba(var(--zro-blue-rgb), 0.16);
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 8px rgba(var(--zro-blue-rgb), 0.45);
+}
+
+.mantine-Modal-modal label {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--zro-text);
+}
+
+.mantine-Modal-modal input,
+.mantine-Modal-modal textarea { font-size: 15px; letter-spacing: 0.02em; }
+
+/* buttons */
+.mantine-Modal-modal .mantine-Button-root {
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 0.5rem;
+    background: rgba(16, 21, 24, 0.9);
+    border: 1px solid rgba(var(--zro-blue-rgb), 0.14) !important;
+    color: var(--zro-text);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+/* confirm (last button) stands out a little */
+.mantine-Modal-modal .mantine-Group-root > .mantine-Button-root:last-child {
+    background: rgba(92, 176, 197, 0.22);
+    border-color: var(--zro-blue-line) !important;
+    color: #ffffff;
+}
+
+.mantine-Modal-modal .mantine-Button-root:hover:not(:disabled) {
+    background: var(--zro-hover);
+    border-color: rgba(var(--zro-blue-rgb), 0.65) !important;
+    box-shadow: 0 0 10px rgba(var(--zro-blue-rgb), 0.35);
+    color: #ffffff;
+}
+
+/* dropdowns (select, date pickers) */
+.mantine-Select-dropdown,
+.mantine-MultiSelect-dropdown,
+.mantine-Popover-dropdown {
+    background: rgba(14, 19, 22, 0.97) !important;
+    border: 1px solid var(--zro-blue-soft) !important;
+    border-radius: 0.5rem !important;
+}
+
+.mantine-Select-item[data-selected],
+.mantine-MultiSelect-item[data-selected] { background: rgba(92, 176, 197, 0.45) !important; }
+
+.mantine-Select-item[data-hovered],
+.mantine-MultiSelect-item[data-hovered] { background: rgba(92, 176, 197, 0.2); }
+
+.mantine-Tooltip-tooltip {
+    background: var(--zro-glass) !important;
+    border: 1px solid var(--zro-blue-soft);
+    color: var(--zro-text) !important;
+}
+
+/* =====================================================================================
+   Skill check
+   ===================================================================================== */
+
+.zro-skill-track { stroke: rgba(12, 16, 19, 0.6) !important; }
+
+.zro-skill-area {
+    stroke: var(--zro-blue) !important;
+    filter: drop-shadow(0 0 4px rgba(var(--zro-blue-rgb), 0.8));
+}
+
+.zro-skill-indicator {
+    stroke: #ffffff !important;
+    filter: drop-shadow(0 0 4px rgba(var(--zro-blue-rgb), 0.9));
+}
+
+/* key: letter inside a glowing rounded diamond */
+.zro-skill-key {
+    background: none !important;
+    color: var(--zro-text);
+    font-weight: 700 !important;
+    overflow: visible;
+}
+
+.zro-skill-key::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    transform: rotate(45deg);
+    border-radius: 6px;
+    background: rgba(16, 21, 24, 0.9);
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 10px rgba(var(--zro-blue-rgb), 0.5);
+}

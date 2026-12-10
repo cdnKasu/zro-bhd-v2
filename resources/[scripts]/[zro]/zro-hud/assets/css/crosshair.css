@@ -1,0 +1,391 @@
+/* ZIRØ crosshair editor (assets/js/crosshair.js): matches zro-radial and the zro-core notify.
+   Mohave, dark glass, thin blue edges, rounded diamonds, the radial's turning rings around the preview.
+   --u = 1px at 1080p, so the panel scales with the screen. --xc = the crosshair's own colour. */
+
+.zx-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.zx {
+    --u: calc(100vh / 1080);
+    --zx-blue: #62e0ff;
+    --zx-blue-rgb: 98, 224, 255;
+    --zx-text: #eaf6f9;
+    --zx-muted: #9aadb3;
+    --zx-glass: rgba(16, 21, 24, 0.9);
+    --zx-edge: rgba(98, 224, 255, 0.18);
+    --xc: #62e0ff;
+    position: fixed;
+    top: calc(var(--u) * 24);
+    bottom: calc(var(--u) * 24);
+    left: calc(var(--u) * 24);
+    width: calc(var(--u) * 380);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    font-family: 'Mohave', sans-serif;
+    color: var(--zx-text);
+    user-select: none;
+    border-radius: calc(var(--u) * 10);
+    background:
+        radial-gradient(120% 40% at 50% 0%, rgba(var(--zx-blue-rgb), 0.10), transparent 60%),
+        var(--zx-glass);
+    border: 1px solid var(--zx-edge);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 calc(var(--u) * 10) calc(var(--u) * 30) rgba(0, 0, 0, 0.55);
+    z-index: 60;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(calc(var(--u) * -24)) scale(0.98);
+    transition: opacity 0.22s ease-out, transform 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.15), visibility 0.22s;
+}
+
+.zx.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+}
+
+.zx *, .zx *::before, .zx *::after { box-sizing: border-box; }
+
+/* glowing line along the top edge */
+.zx::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--zx-blue), transparent);
+    box-shadow: 0 0 calc(var(--u) * 8) rgba(var(--zx-blue-rgb), 0.8);
+}
+
+/* ---------- header / footer ---------- */
+
+.zx-head, .zx-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(var(--u) * 14) calc(var(--u) * 18);
+}
+.zx-head { border-bottom: 1px solid rgba(var(--zx-blue-rgb), 0.10); }
+.zx-foot { border-top: 1px solid rgba(var(--zx-blue-rgb), 0.10); justify-content: center; }
+
+.zx-title {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 12);
+    font-size: calc(var(--u) * 24);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--zx-blue);
+    text-shadow: 0 0 calc(var(--u) * 10) rgba(var(--zx-blue-rgb), 0.4);
+}
+
+.zx-mark {
+    width: calc(var(--u) * 11);
+    height: calc(var(--u) * 11);
+    margin: 0 calc(var(--u) * 2);
+    transform: rotate(45deg);
+    border-radius: calc(var(--u) * 2.5);
+    background: rgba(var(--zx-blue-rgb), 0.16);
+    border: 1px solid var(--zx-blue);
+    box-shadow: 0 0 calc(var(--u) * 8) rgba(var(--zx-blue-rgb), 0.5);
+}
+
+.zx-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: calc(var(--u) * 14) calc(var(--u) * 16);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 10);
+}
+.zx-scroll::-webkit-scrollbar { width: calc(var(--u) * 4); }
+.zx-scroll::-webkit-scrollbar-thumb { background: rgba(var(--zx-blue-rgb), 0.3); border-radius: 4px; }
+
+/* ---------- preview, with the radial's rings turning behind it ---------- */
+
+.zx-preview {
+    position: relative;
+    border-radius: calc(var(--u) * 8);
+    overflow: hidden;
+    border: 1px solid var(--zx-edge);
+    flex: none;
+}
+
+.zx-preview canvas {
+    display: block;
+    width: 100%;
+    height: calc(var(--u) * 200);
+    cursor: pointer;
+}
+
+.zx-rings {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--u) * 150);
+    height: calc(var(--u) * 150);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    overflow: visible;
+}
+.zx-rings circle { fill: none; transform-origin: 0 0; }
+.zx-rings .zx-ticks {
+    stroke: rgba(var(--zx-blue-rgb), 0.28);
+    stroke-width: 0.5;
+    stroke-dasharray: 0.8 3.4;
+    animation: zx-spin 40s linear infinite reverse;
+}
+.zx-rings .zx-arcs {
+    stroke: var(--zx-blue);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+    stroke-dasharray: 34 104;
+    opacity: 0.55;
+    animation: zx-spin 18s linear infinite;
+}
+.zx-rings .zx-arcs-2 { stroke-dasharray: 10 36; opacity: 0.35; animation-duration: 28s; animation-direction: reverse; }
+
+.zx-preview-hint {
+    position: absolute;
+    right: calc(var(--u) * 8);
+    bottom: calc(var(--u) * 6);
+    font-size: calc(var(--u) * 12);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(234, 246, 249, 0.55);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+/* ---------- cards ---------- */
+
+.zx-card {
+    padding: calc(var(--u) * 12) calc(var(--u) * 14);
+    border-radius: calc(var(--u) * 8);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(var(--zx-blue-rgb), 0.08);
+    transition: opacity 0.2s;
+}
+.zx-card.is-off .zx-fields { opacity: 0.35; pointer-events: none; }
+
+.zx-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: calc(var(--u) * 8);
+}
+
+.zx-h2 {
+    margin: 0;
+    font-size: calc(var(--u) * 16);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--zx-blue);
+}
+
+.zx-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--u) * 10);
+    min-height: calc(var(--u) * 32);
+    font-size: calc(var(--u) * 16);
+    color: var(--zx-text);
+}
+.zx-row + .zx-row { margin-top: calc(var(--u) * 4); }
+
+.zx-fields { display: flex; flex-direction: column; transition: opacity 0.2s; }
+
+.zx-field > span:first-child { width: calc(var(--u) * 74); color: var(--zx-muted); }
+
+.zx-val {
+    width: calc(var(--u) * 30);
+    text-align: right;
+    font-weight: 600;
+    color: var(--zx-blue);
+}
+
+/* ---------- toggle: a rounded diamond that lights up ---------- */
+
+.zx-toggle {
+    width: calc(var(--u) * 26);
+    height: calc(var(--u) * 26);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.zx-toggle-gem {
+    width: calc(var(--u) * 15);
+    height: calc(var(--u) * 15);
+    transform: rotate(45deg);
+    border-radius: calc(var(--u) * 3.5);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(var(--zx-blue-rgb), 0.35);
+    transition: background 0.15s, box-shadow 0.15s, border-color 0.15s, transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+.zx-toggle:hover .zx-toggle-gem { border-color: var(--zx-blue); }
+.zx-toggle.is-on .zx-toggle-gem {
+    background: radial-gradient(circle, #ffffff 0 18%, var(--zx-blue) 20%);
+    border-color: var(--zx-blue);
+    box-shadow: 0 0 calc(var(--u) * 10) rgba(var(--zx-blue-rgb), 0.7);
+    transform: rotate(45deg) scale(1.08);
+}
+
+/* ---------- buttons ---------- */
+
+.zx-btn {
+    padding: calc(var(--u) * 6) calc(var(--u) * 12);
+    border-radius: calc(var(--u) * 6);
+    background: rgba(16, 21, 24, 0.8);
+    border: 1px solid rgba(var(--zx-blue-rgb), 0.16);
+    color: var(--zx-text);
+    font-family: inherit;
+    font-size: calc(var(--u) * 15);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+.zx-btn:hover,
+.zx-btn.is-active {
+    background: linear-gradient(90deg, rgba(92, 176, 197, 0.6), rgba(92, 176, 197, 0.25) 80%, rgba(92, 176, 197, 0.12));
+    border-color: rgba(var(--zx-blue-rgb), 0.65);
+    box-shadow: 0 0 calc(var(--u) * 10) rgba(var(--zx-blue-rgb), 0.3);
+    color: #ffffff;
+}
+.zx-small { padding: calc(var(--u) * 3) calc(var(--u) * 9); font-size: calc(var(--u) * 13); }
+.zx-danger:hover { background: rgba(245, 105, 105, 0.3); border-color: #f56969; box-shadow: 0 0 calc(var(--u) * 10) rgba(245, 105, 105, 0.35); }
+
+.zx-seg { display: flex; gap: calc(var(--u) * 4); }
+.zx-btns { display: flex; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 8); }
+.zx-btns .zx-btn { flex: 1; }
+.zx-wrap { flex-wrap: wrap; margin-top: 0; }
+.zx-wrap .zx-btn { flex: 1 1 40%; }
+
+/* ---------- inputs ---------- */
+
+.zx-input {
+    width: 100%;
+    padding: calc(var(--u) * 7) calc(var(--u) * 10);
+    border-radius: calc(var(--u) * 6);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(var(--zx-blue-rgb), 0.14);
+    color: var(--zx-text);
+    font-family: inherit;
+    font-size: calc(var(--u) * 15);
+    letter-spacing: 0.03em;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.zx-input:focus { border-color: var(--zx-blue); box-shadow: 0 0 calc(var(--u) * 8) rgba(var(--zx-blue-rgb), 0.3); }
+.zx-code { font-size: calc(var(--u) * 13); color: var(--zx-muted); }
+
+.zx-colour-row { justify-content: flex-start; }
+
+.zx-picker {
+    width: calc(var(--u) * 40);
+    height: calc(var(--u) * 32);
+    padding: 0;
+    border: 1px solid rgba(var(--zx-blue-rgb), 0.3);
+    border-radius: calc(var(--u) * 6);
+    background: none;
+    cursor: pointer;
+}
+.zx-picker::-webkit-color-swatch-wrapper { padding: calc(var(--u) * 3); }
+.zx-picker::-webkit-color-swatch { border: none; border-radius: calc(var(--u) * 4); }
+
+.zx-hex { position: relative; flex: 1; }
+.zx-hex span {
+    position: absolute;
+    left: calc(var(--u) * 10);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--zx-muted);
+    font-size: calc(var(--u) * 15);
+}
+.zx-hex .zx-input { padding-left: calc(var(--u) * 22); text-transform: uppercase; }
+
+/* swatches: little diamonds in their own colour */
+.zx-swatches {
+    display: flex;
+    justify-content: space-between;
+    margin-top: calc(var(--u) * 10);
+    padding: 0 calc(var(--u) * 6);
+}
+.zx-swatch {
+    width: calc(var(--u) * 20);
+    height: calc(var(--u) * 20);
+    transform: rotate(45deg);
+    border-radius: calc(var(--u) * 4);
+    background: var(--sw);
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.4), box-shadow 0.15s;
+}
+.zx-swatch:hover { transform: rotate(45deg) scale(1.12); }
+.zx-swatch.is-active {
+    transform: rotate(45deg) scale(1.15);
+    box-shadow: 0 0 0 2px rgba(16, 21, 24, 0.95), 0 0 0 3px var(--sw), 0 0 calc(var(--u) * 12) var(--sw);
+}
+
+/* sliders: thin glowing track, diamond thumb */
+.zx-range {
+    flex: 1;
+    height: calc(var(--u) * 18);
+    margin: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.zx-range::-webkit-slider-runnable-track {
+    height: calc(var(--u) * 3);
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--zx-blue) 0 var(--fill, 0%), rgba(255, 255, 255, 0.1) var(--fill, 0%));
+    box-shadow: 0 0 calc(var(--u) * 6) rgba(var(--zx-blue-rgb), 0.25);
+}
+.zx-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: calc(var(--u) * 12);
+    height: calc(var(--u) * 12);
+    margin-top: calc(var(--u) * -4.5);
+    transform: rotate(45deg);
+    border-radius: calc(var(--u) * 2.5);
+    background: #ffffff;
+    border: 1px solid var(--zx-blue);
+    box-shadow: 0 0 calc(var(--u) * 8) rgba(var(--zx-blue-rgb), 0.8);
+}
+
+/* ---------- saved crosshairs ---------- */
+
+.zx-save-row { display: flex; gap: calc(var(--u) * 6); }
+.zx-save-row .zx-btn { flex: none; }
+
+.zx-profiles { list-style: none; margin: calc(var(--u) * 8) 0 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 4); }
+.zx-profiles li {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 6);
+    padding: calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 4) calc(var(--u) * 10);
+    border-radius: calc(var(--u) * 6);
+    background: rgba(0, 0, 0, 0.25);
+    font-size: calc(var(--u) * 15);
+}
+.zx-profiles .zx-name { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.zx-profiles .zx-empty { background: none; padding-left: 0; color: var(--zx-muted); }
+
+@keyframes zx-spin { to { transform: rotate(360deg); } }

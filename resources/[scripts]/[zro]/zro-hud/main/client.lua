@@ -85,10 +85,37 @@ lib.onCache("vehicle", function(key)
    end
 end)
 
+-- ZIRØ HUD: settings the page needs (stress gem on/off, speed unit). The page asks for them once it has
+-- loaded, since a message sent before then is lost.
+local lastVoice, lastBigmap = {}, false   -- last pma-voice range / expanded-radar state sent to the page
+
+local function sendHudConfig()
+   SendNUIMessage({
+      data = 'CONFIG',
+      useStress = Config.UseStress == true,
+      unit = (Config.Percentage or 2.23694) > 3 and 'KM/H' or 'MPH',
+   })
+end
+
+RegisterNUICallback('hudReady', function(_, cb)
+   lastVoice = {}   -- resend the voice range to the freshly loaded page
+   sendHudConfig()
+   cb('ok')
+end)
+
+sendHudConfig()
+
 SendNUIMessage({
    data = 'STRESS',
    stress = 0,
 })
+
+-- stress updates from server.lua (hud:server:GainStress / RelieveStress / SetStress)
+local function updateStress(newStress)
+   SendNUIMessage({ data = 'STRESS', stress = tonumber(newStress) or 0 })
+end
+RegisterNetEvent('hud:client:UpdateStress', updateStress)
+RegisterNetEvent('UpdateStress', updateStress)
 
 -- Citizen.CreateThread(function()
 --    while true do
@@ -516,6 +543,11 @@ Citizen.CreateThread(function()
       local vehicle = GetVehiclePedIsIn(_playerPed, false)
       if IsPedInVehicle(_playerPed, vehicle, true) and not pauseActive then
          SendNUIMessage({ data = 'MAP', type = Config.Map})
+         local bigmap = IsBigmapActive()
+         if bigmap ~= lastBigmap then
+            lastBigmap = bigmap
+            SendNUIMessage({ data = 'BIGMAP', active = bigmap })
+         end
          local _, LightLights, LightHighlights = GetVehicleLightsState(vehicle)
          local Light = LightLights == 1 or LightHighlights == 1
          local Speed, Rpm, Fuel, Engine, Seatbelt, Gear = GetEntitySpeed(vehicle), GetVehicleCurrentRpm(vehicle), getFuelLevel(vehicle), GetVehicleEngineHealth(vehicle), seatbeltOn, GetVehicleCurrentGear(vehicle)
@@ -635,6 +667,13 @@ Citizen.CreateThread(function()
          data = "MICROPHONE",
          variable = microphone and true or false 
       })
+
+      -- pma-voice range: whisper / normal / shouting (or custom when a script overrides it)
+      local prox = LocalPlayer.state.proximity
+      if prox and (prox.index ~= lastVoice.index or prox.mode ~= lastVoice.mode) then
+         lastVoice = { index = prox.index, mode = prox.mode }
+         SendNUIMessage({ data = 'VOICE', index = prox.index, mode = prox.mode })
+      end
    end
 end)
 
@@ -714,7 +753,9 @@ Citizen.CreateThread(function()
       AddReplaceTexture("platform:/textures/graphics", "radarmasksm", "squaremap", "radarmasksm")
       AddReplaceTexture("platform:/textures/graphics", "radarmask1g", "squaremap", "radarmasksm")
       SetMinimapComponentPosition("minimap", "L", "B", 0.0 + minimapOffset, -0.099, 0.1638, 0.183) -- Burada -0.047'den -0.027'ye artırıldı
-      SetMinimapComponentPosition("minimap_mask", "L", "B", 0.0 + minimapOffset, 0.02, 0.128, 0.20) -- Burada 0.0'dan 0.02'ye artırıldı
+      -- zro: the mask decides where blips get clipped and where off-screen blips park. At 0.02 it sat
+      -- below the map, so radius circles and edge icons hung out under the frame. 0.0 lines it up.
+      SetMinimapComponentPosition("minimap_mask", "L", "B", 0.0 + minimapOffset, 0.0, 0.128, 0.20)
       SetMinimapComponentPosition('minimap_blur', 'L', 'B', -0 + minimapOffset, -0.055, 0.245, 0.300) -- Burada 0.025'ten 0.045'e artırıldı
 
    

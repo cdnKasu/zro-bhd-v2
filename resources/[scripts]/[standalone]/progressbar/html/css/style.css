@@ -1,26 +1,33 @@
-/* Mohave */
-@import url('https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&&display=swap');
+/* ZIRØ progress bar: matches zro-radial and ox_target (Mohave, glass panel, rounded diamond, target blue) */
+/* Mohave, bundled (the same file zro-hud ships) instead of Google Fonts.
+   Mohave's own metrics (ascent .99em, descent .403em, cap height .75em) put capitals ~0.08em above the middle
+   of their line box, so every centred label/key looked high. These overrides keep the line height the same
+   and put the middle of the capitals exactly in the middle of the line. */
+@font-face {
+    font-family: 'Mohave';
+    src: url('../fonts/Mohave-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    ascent-override: 107.15%;
+    descent-override: 32.15%;
+    line-gap-override: 0%;
+}
 
-* {
-    ---play-button-color: #6ab169;
-    ---play-button-hover: #4d8d4c;
-    ---info-button-color: #368286;
-    ---info-button-hover: #286164;
-    ---delete-button-color: #F56969;
-    ---delete-button-hover: #cc4444;
-    ---bg-grey-dark: #161616de;
-
-    ---bg-grey: #17181ae3;
-    ---light-grey: #797979;
-    ---contrast-grey: #242525;
-    ---contrast-grey-2: #3A3A3A;
-    ---light-blue: #9fd7f9;
+:root {
+    --zro-blue: #62e0ff;          /* accent (target glow / hover) */
+    --zro-blue-deep: #5cb0c5;     /* target buttons */
+    --zro-blue-soft: rgba(98, 224, 255, 0.18);
+    --zro-blue-line: rgba(98, 224, 255, 0.30);
+    --zro-text: #eaf6f9;
+    --zro-muted: #8fa2a8;
+    --zro-glass: rgba(16, 21, 24, 0.82);
+    --zro-red: #f56969;
 }
 
 html {
     overflow: hidden;
-    font-family: 'Mohave';
-    font-weight: 500;
+    font-family: 'Mohave', sans-serif;
 }
 
 body {
@@ -35,67 +42,122 @@ body {
 .progress-container {
     display: none;
     z-index: 5;
-    border-radius: 0.5rem;
-    color: #fff;
-    width: 17.5%;
     position: fixed;
     bottom: 12.65%;
     left: 0;
     right: 0;
-    margin-left: auto;
-    margin-right: auto;
-    background-color: var(---bg-grey);
-    padding: 0.4rem;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    transform: scale(1.35);
+    margin: 0 auto;
+    width: 22%;
+    box-sizing: border-box;
+    padding: 0.9vh 1.1vh 1.1vh;
+    border-radius: 0.5rem;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
+    color: var(--zro-text);
 }
 
+/* header row: diamond marker, label, timer */
 .progress-labels {
-    width: 100%;
-    height: 2vh;
-    /* line-height: 4vh; */
-    text-align: center;
-    /* position: absolute; */
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    gap: 0.9vh;
+    margin-bottom: 0.8vh;
     white-space: nowrap;
 }
 
-.progress-labels div {
-    font-size: 1.3vh;
-    /* line-height: 4vh; */
-    position: relative;
-    color: #ffffff;
-    z-index: 10;
-    /* font-weight: bold; */
-    font-weight: 500;
-    font-family: 'Mohave';
-}
-
-.progress-bar-container {
-    width: 100%;
+.progress-mark {
+    flex: none;
+    width: 0.85vh;
     height: 0.85vh;
-    background: var(---contrast-grey-2);
-    text-align: left;
+    margin: 0 0.2vh;
+    transform: rotate(45deg);
+    border-radius: 0.2vh;
+    background: rgba(98, 224, 255, 0.16);
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.45);
+    animation: zro-pulse 1.4s ease-in-out infinite;
+}
+
+#progress-label {
+    flex: 1;
     overflow: hidden;
-    position: relative;
-    display: block;
-    white-space: nowrap;
-    border-radius: 1rem;
+    text-overflow: ellipsis;
+    font-size: 1.75vh;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--zro-text);
 }
-
-.progress-bar {
-    background-color: var(---progress-green);
-    width: 0%;
-    height: 2vh;
-    transition: width 0.3s;
-    transition-timing-function: ease-out;
-}
-
-/* Time */
 
 .progress-time {
-    right: -45%;
-    top: -100%;
+    flex: none;
+    font-size: 1.6vh;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--zro-blue);
+}
+
+/* track with faint tick marks */
+.progress-bar-container {
+    position: relative;
+    width: 100%;
+    height: 0.7vh;
+    overflow: hidden;
+    border-radius: 1rem;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255, 255, 255, 0.08) calc(10% - 1px) 10%),
+        rgba(255, 255, 255, 0.06);
+}
+
+/* fill: target-blue gradient with a glow and a bright leading edge */
+.progress-bar {
+    position: relative;
+    width: 0%;
+    height: 100%;
+    border-radius: 1rem;
+    background: linear-gradient(90deg, var(--zro-blue-deep), var(--zro-blue));
+    box-shadow: 0 0 10px rgba(98, 224, 255, 0.55);
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1.6vh;
+    height: 100%;
+    border-radius: 1rem;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85));
+}
+
+/* cancelled state (set by script.js) */
+.progress-container.cancelled {
+    border-color: rgba(245, 105, 105, 0.35);
+}
+
+.progress-container.cancelled .progress-bar {
+    background: var(--zro-red);
+    box-shadow: 0 0 10px rgba(245, 105, 105, 0.55);
+}
+
+.progress-container.cancelled .progress-bar::after {
+    display: none;
+}
+
+.progress-container.cancelled .progress-mark {
+    border-color: var(--zro-red);
+    background: rgba(245, 105, 105, 0.16);
+    box-shadow: 0 0 8px rgba(245, 105, 105, 0.45);
+    animation: none;
+}
+
+.progress-container.cancelled .progress-time {
+    color: var(--zro-red);
+}
+
+@keyframes zro-pulse {
+    0%, 100% { opacity: 0.55; }
+    50%      { opacity: 1; }
 }

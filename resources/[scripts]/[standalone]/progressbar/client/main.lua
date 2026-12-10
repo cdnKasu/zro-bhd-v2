@@ -339,6 +339,16 @@ RegisterNUICallback('FinishAction', function(data, cb)
 	Finish()
 end)
 
+-- zro: display-only bar so other scripts (ox_lib's lib.progressBar / progressCircle) use this same UI.
+-- The caller keeps its own timing, animations and cancel handling; nothing is posted back here.
+function ShowDisplay(label, duration)
+    SendNUIMessage({ action = "progress", label = label or "", duration = duration, displayOnly = true })
+end
+
+function CancelDisplay()
+    SendNUIMessage({ action = "cancel", displayOnly = true })
+end
+
 local QBCore = exports['zro-core']:GetCoreObject()
 
 RegisterCommand('testprogress', function ()

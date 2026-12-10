@@ -3076,6 +3076,7 @@ const frameworks = {
 	es_extended: ["users", "identifier"],
 	qbx_core: ["players", "citizenid"],
 	"qb-core": ["players", "citizenid"],
+	"zro-core": ["players", "citizenid"], // zro: our QBCore fork
 	ox_core: ["characters", "charId"]
 };
 const framework = {

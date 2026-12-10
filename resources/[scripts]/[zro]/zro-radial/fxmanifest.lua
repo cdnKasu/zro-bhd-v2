@@ -30,6 +30,7 @@ files {
     'html/css/main.css',
     'html/js/main.js',
     'html/js/RadialMenu.js',
+    'html/fonts/*.ttf',
 }
 
 lua54 'yes'

@@ -13,7 +13,8 @@ files {
     'html/input.js',
     'html/menu.js',
     'html/menu.css',
-    'html/input.css'
+    'html/input.css',
+    'html/fonts/*.ttf'
 }
 
 lua54 'yes'

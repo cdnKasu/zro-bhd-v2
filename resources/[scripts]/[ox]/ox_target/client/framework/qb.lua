@@ -57,8 +57,11 @@ function utils.hasPlayerGotGroup(filter)
                 local job = playerData.job.name == name
                 local gang = playerData.gang.name == name
                 local citizenId = playerData.citizenid == name
+                -- zro: a grade that isn't a number (e.g. { id = 'police' } or true) means any grade. Comparing it
+                -- used to throw, which killed the targeting loop and left the eye stuck on screen.
+                local minGrade = tonumber(grade) or 0
 
-                if job and grade <= playerData.job.grade.level or gang and grade <= playerData.gang.grade.level or citizenId then
+                if job and minGrade <= playerData.job.grade.level or gang and minGrade <= playerData.gang.grade.level or citizenId then
                     return true
                 end
             end

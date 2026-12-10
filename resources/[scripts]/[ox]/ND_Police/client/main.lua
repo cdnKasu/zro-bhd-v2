@@ -25,11 +25,18 @@ AddEventHandler("ND_Police:playerUnloaded", function()
     LocalPlayer.state:set('isEscorted', false, true)
 end)
 
+-- zro: ox_target wants { job = minGrade }. Config.PoliceGroups maps job names to tables ({ id = "police" }),
+-- which made ox_target's grade check error and freeze the target on every vehicle for police.
+local impoundGroups = {}
+for job in pairs(Config.PoliceGroups) do
+    impoundGroups[job] = 0
+end
+
 exports.ox_target:addGlobalVehicle({
     {
         icon = "fa-solid fa-car-side",
         label = "Impound vehicle",
-        groups = Config.PoliceGroups,
+        groups = impoundGroups,
 	    distance = 1.5,
         onSelect = function(data)
             local input = lib.inputDialog("Impound vehicle", {

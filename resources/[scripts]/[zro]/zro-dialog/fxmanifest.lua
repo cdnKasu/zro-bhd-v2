@@ -21,4 +21,5 @@ files {
     'html/index.html',
     'html/styles.css',
     'html/scripts.js',
+    'html/fonts/*.ttf',
 }

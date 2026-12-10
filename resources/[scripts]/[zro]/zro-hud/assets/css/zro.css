@@ -1,0 +1,641 @@
+/* ZIRØ HUD: matches ox_target, zro-radial, the progress bar and the inventory
+   (Mohave, target blue #62e0ff / #5cb0c5, rounded diamonds, glows instead of boxes). */
+
+/* Mohave with the same metric overrides as the other ZIRØ UIs, so capitals sit in the middle of their line */
+@font-face {
+    font-family: 'Mohave';
+    src: url('../font/Mohave-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: block;
+    ascent-override: 107.15%;
+    descent-override: 32.15%;
+    line-gap-override: 0%;
+}
+
+:root {
+    --zro-blue: #62e0ff;
+    --zro-blue-deep: #5cb0c5;
+    --zro-text: #eaf6f9;
+    --zro-muted: #a3b6bc;
+    --zro-red: #f56969;
+    --zh-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+    /* a tight dark edge first, so text keeps its outline on bright streets, then the soft glow */
+    --zh-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 12px rgba(0, 0, 0, 0.45);
+}
+
+/* 1rem = 16px at 1920x1080 and scales with the screen like GTA's own HUD (by height, or by width on narrow screens),
+   which keeps everything where it was around the minimap */
+html {
+    font-size: min(calc(100vw / 120), calc(100vh / 67.5));
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    user-select: none;
+}
+
+body {
+    font-family: 'Mohave', sans-serif;
+    color: var(--zro-text);
+}
+
+[v-cloak] { display: none; }
+
+.zh {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.zh-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* line icons (use + symbol) */
+.zh-ico {
+    fill: none;
+    stroke: var(--zro-text);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.zh-ico-blue { stroke: var(--zro-blue); }
+
+/* ---------- show / hide ---------- */
+
+.zh-loc,
+.zh-stats,
+.zh-bars,
+.zh-money,
+.zh-weapon,
+.zh-speedo {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.4s, translate 0.55s var(--zh-ease), bottom 0.6s var(--zh-ease);
+}
+
+.zh-loc,
+.zh-stats,
+.zh-bars { translate: 0 0.8rem; }
+
+.zh-money { translate: 0 -0.8rem; }
+
+.zh-on .zh-loc,
+.zh-on .zh-stats,
+.zh-on .zh-bars,
+.zh-on .zh-money { opacity: 1; translate: 0 0; }
+
+/* a soft dark haze behind each bottom-left group, so it stays readable on light roads and sand.
+   One per group (not one big patch) so the game's minimap between them isn't darkened. */
+.zh-loc,
+.zh-stats,
+.zh-bars { isolation: isolate; }
+
+.zh-loc::before,
+.zh-stats::before,
+.zh-bars::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.22) 55%, transparent);
+}
+
+.zh-loc::before { inset: -0.5rem -2.5rem -0.5rem -1.5rem; }
+.zh-stats::before { inset: -0.4rem -1.5rem -0.6rem -1.5rem; }
+.zh-bars::before { inset: -0.9rem -2rem -0.9rem -1.5rem; }
+
+/* ---------- gems: the rounded diamond used everywhere ---------- */
+
+.zh-gem {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: visible;
+    filter: drop-shadow(0 0 0.35rem rgba(98, 224, 255, 0.22)) drop-shadow(0 0.1rem 0.3rem rgba(0, 0, 0, 0.5));
+}
+
+.zh-gem-sm {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.zh-gem-plate { fill: url(#zh-g-plate); }
+
+.zh-gem-rim {
+    fill: none;
+    stroke: rgba(98, 224, 255, 0.5);
+    stroke-width: 1;
+    transition: stroke 0.3s;
+}
+
+/* thin outer outline, like the radial menu's centre diamond */
+.zh-gem-outline {
+    fill: none;
+    stroke: rgba(98, 224, 255, 0.3);
+    stroke-width: 1;
+}
+
+/* gauge ring of the status gems: the radial menu's dotted tick ring with the value glowing over it.
+   The ring (#zh-ring) is 148.55 units long, so 3.3011 spacing gives 45 evenly spaced dots. */
+.zh-ring-track {
+    fill: none;
+    stroke: rgba(98, 224, 255, 0.5);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-dasharray: 0 3.3011;
+    transition: stroke 0.3s;
+}
+
+.zh-ring-fill {
+    fill: none;
+    stroke: var(--zro-blue);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    filter: url(#zh-ring-glow);
+    transition: stroke-dasharray 0.6s var(--zh-ease), stroke 0.3s, opacity 0.3s;
+}
+
+.zh-ring-fill.zero { opacity: 0; }
+
+/* ---------- minimap frame ----------
+   The game draws the minimap; this only frames it. Matched to client.lua's square map on a 16:9 screen
+   (at 1080p the map is 291 x 195 px, 42 px from the left and 156.5 px from the bottom). The dark band
+   overlaps the map's outer 1.5 px so no sliver of the world shows between map and frame. */
+
+.zh-mm {
+    position: absolute;
+    left: calc(2.625rem - 2.5px);
+    bottom: calc(9.78rem - 2.5px);
+    width: calc(18.19rem + 5px);
+    height: calc(12.19rem + 5px);
+    box-sizing: border-box;
+    border: 4px solid rgba(6, 10, 12, 0.62);
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 1px rgba(98, 224, 255, 0.5), 0 0 1rem rgba(98, 224, 255, 0.18), 0 0.2rem 0.8rem rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.35s;
+}
+
+.zh-on .zh-mm.show { opacity: 1; }
+
+.zh-mm i {
+    position: absolute;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 0 solid var(--zro-blue);
+    filter: drop-shadow(0 0 0.25rem rgba(98, 224, 255, 0.85));
+}
+
+.zh-mm .tl { left: -5px; top: -5px; border-width: 2px 0 0 2px; border-top-left-radius: calc(0.5rem + 1px); }
+.zh-mm .tr { right: -5px; top: -5px; border-width: 2px 2px 0 0; border-top-right-radius: calc(0.5rem + 1px); }
+.zh-mm .bl { left: -5px; bottom: -5px; border-width: 0 0 2px 2px; border-bottom-left-radius: calc(0.5rem + 1px); }
+.zh-mm .br { right: -5px; bottom: -5px; border-width: 0 2px 2px 0; border-bottom-right-radius: calc(0.5rem + 1px); }
+
+/* ---------- location (above the status row, above the minimap while driving) ---------- */
+
+.zh-loc {
+    left: 2.55rem; /* outline lines up with the minimap frame's left edge */
+    bottom: 9.55rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.zh-car .zh-loc { bottom: 23rem; }
+
+.zh-loc .zh-gem { width: 3rem; height: 3rem; }
+
+.zh-loc-ico {
+    stroke: var(--zro-blue);
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: zh-nav 0.7s var(--zh-ease) both;
+}
+
+.zh-loc-text {
+    animation: zh-text-in 0.5s var(--zh-ease) both;
+}
+
+.zh-street {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    color: #ffffff;
+    text-shadow: var(--zh-shadow);
+}
+
+.zh-zone {
+    margin-top: 0.1rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(98, 224, 255, 0.9);
+    text-shadow: var(--zh-shadow);
+}
+
+/* ---------- status gems (hunger, thirst, stamina / oxygen, stress, voice) ---------- */
+
+/* the row is centred under the minimap (same left and width as the map, see .zh-mm) */
+.zh-stats {
+    left: 2.625rem;
+    bottom: 3.5rem;
+    width: 18.19rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+/* with the stress gem on there are five: close up so the row stays about as wide as the minimap */
+.zh-stats-5 { gap: 0.1rem; }
+
+.zh-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 3.75rem;
+}
+
+.zh-stat .zh-gem {
+    width: 3.75rem;
+    height: 3.75rem;
+}
+
+/* each value sits in its own small dark-glass tag under the diamond: same size for every stat,
+   the whole "95%" centred in it, so the row reads as one even set of columns */
+.zh-val {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 3.5rem;
+    height: 1.3rem;
+    margin-top: 0.3rem;
+    border-radius: 0.35rem;
+    background: linear-gradient(180deg, rgba(20, 30, 34, 0.78), rgba(8, 13, 15, 0.78));
+    box-shadow: inset 0 0 0 1px rgba(98, 224, 255, 0.22), 0 0.15rem 0.5rem rgba(0, 0, 0, 0.35);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: #eef7f9;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    transition: color 0.3s, box-shadow 0.3s;
+}
+
+.zh-val small {
+    margin-left: 0.08em;
+    font-size: 0.72em;
+    color: var(--zro-muted);
+}
+
+/* the padding matches the spacing after the last letter, so the word sits in the middle too */
+.zh-val-label {
+    padding-left: 0.14em;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--zro-muted);
+}
+
+.zh-stat.warn .zh-ring-fill { stroke: var(--zro-red); }
+.zh-stat.warn .zh-ring-track { stroke: rgba(245, 105, 105, 0.4); }
+.zh-stat.warn .zh-gem-rim { stroke: var(--zro-red); }
+.zh-stat.warn .zh-val { color: var(--zro-red); box-shadow: inset 0 0 0 1px rgba(245, 105, 105, 0.5), 0 0.15rem 0.5rem rgba(0, 0, 0, 0.35); }
+.zh-stat.warn .zh-gem { animation: zh-pulse 1.2s ease-in-out infinite; }
+
+/* voice: the ring in three steps (whisper, normal, shout; micRing in vue.js), lit and rippling while talking */
+.zh-mic .zh-ring-track {
+    stroke: rgba(98, 224, 255, 0.16);
+    stroke-width: 2.4;
+    stroke-dasharray: 43.517 6; /* three equal steps, gaps at the top and lower corners */
+    stroke-dashoffset: -3;
+}
+
+.zh-mic .zh-ring-fill {
+    opacity: 0.7;
+    filter: none;
+    stroke-dashoffset: -3;
+    transition: stroke-dasharray 0.25s var(--zh-ease), opacity 0.2s;
+}
+
+.zh-mic.on .zh-ring-fill { opacity: 1; filter: url(#zh-ring-glow); }
+.zh-mic .zh-ring-fill.zero { opacity: 0; }
+.zh-mic.on .zh-ico { stroke: #ffffff; }
+.zh-mic.on .zh-gem-rim { stroke: var(--zro-blue); }
+.zh-mic.on .zh-val-label { color: var(--zro-blue); box-shadow: inset 0 0 0 1px rgba(98, 224, 255, 0.6), 0 0 0.6rem rgba(98, 224, 255, 0.3); }
+
+.zh-ripple {
+    fill: none;
+    stroke: var(--zro-blue);
+    stroke-width: 1.2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+}
+
+.zh-mic.on .zh-ripple { animation: zh-ripple 1.4s ease-out infinite; }
+.zh-mic.on .zh-ripple-2 { animation-delay: 0.7s; }
+
+/* ---------- health + armor: thin lines ending in a diamond, like the inventory weight line ---------- */
+
+/* the heart starts at the minimap's left edge; the bars keep their full length and run on past the map */
+.zh-bars {
+    left: 2.625rem;
+    bottom: 1.7rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.zh-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+/* the number after each line; fixed width so the armor bar doesn't shift as health changes */
+.zh-bar-num {
+    min-width: 1.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #dce8eb;
+    text-shadow: var(--zh-shadow);
+}
+
+.zh-armor .zh-bar-num { color: #dfeff3; }
+.zh-bar.warn .zh-bar-num { color: var(--zro-red); }
+
+.zh-bar-ico {
+    width: 1.3rem;
+    height: 1.3rem;
+    overflow: visible;
+    stroke: var(--zro-blue);
+    stroke-width: 2.2;
+    filter: drop-shadow(0 0 0.3rem rgba(98, 224, 255, 0.55));
+}
+
+.zh-track {
+    position: relative;
+    width: 7.75rem;
+    height: 0.45rem;
+    border-radius: 1rem;
+    /* dark under the white ticks, so the empty part still shows on light ground */
+    background:
+        repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255, 255, 255, 0.12) calc(10% - 1px) 10%),
+        rgba(8, 14, 16, 0.55);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 0.1rem 0.35rem rgba(0, 0, 0, 0.35);
+}
+
+.zh-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 1rem;
+    background: linear-gradient(90deg, var(--zro-blue-deep), var(--zro-blue));
+    box-shadow: 0 0 0.7rem rgba(98, 224, 255, 0.55);
+    transition: width 0.5s var(--zh-ease);
+}
+
+.zh-fill::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -0.42rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    box-sizing: border-box;
+    translate: 0 -50%;
+    rotate: 45deg;
+    border-radius: 0.15rem;
+    background: #0e1416;
+    border: 1.5px solid var(--zro-blue);
+    box-shadow: 0 0 0.5rem rgba(98, 224, 255, 0.85);
+}
+
+/* armor in the softer white-blue, so the two lines read apart at a glance */
+.zh-armor .zh-bar-ico { stroke: #dfeff3; filter: drop-shadow(0 0 0.3rem rgba(223, 239, 243, 0.45)); }
+.zh-armor .zh-fill { background: linear-gradient(90deg, rgba(223, 239, 243, 0.45), #eef8fa); box-shadow: 0 0 0.6rem rgba(223, 239, 243, 0.45); }
+.zh-armor .zh-fill::after { border-color: #eef8fa; box-shadow: 0 0 0.5rem rgba(223, 239, 243, 0.7); }
+.zh-armor.empty { opacity: 0.45; }
+.zh-armor.empty .zh-fill::after { display: none; }
+
+.zh-bar.warn .zh-bar-ico { stroke: var(--zro-red); filter: drop-shadow(0 0 0.3rem rgba(245, 105, 105, 0.7)); animation: zh-pulse 1s ease-in-out infinite; }
+.zh-bar.warn .zh-fill { background: linear-gradient(90deg, #c24c4c, var(--zro-red)); box-shadow: 0 0 0.6rem rgba(245, 105, 105, 0.6); }
+.zh-bar.warn .zh-fill::after { border-color: var(--zro-red); box-shadow: 0 0 0.5rem rgba(245, 105, 105, 0.85); }
+
+/* ---------- top-right: cash ---------- */
+
+.zh-money {
+    top: 1.5rem;
+    right: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.zh-cash {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+    text-shadow: var(--zh-shadow);
+}
+
+.zh-cur {
+    margin-right: 0.1em;
+    font-size: 0.72em;
+    color: var(--zro-blue);
+}
+
+/* ---------- top-right: weapon + ammo ---------- */
+
+.zh-weapon {
+    top: 3.8rem;
+    right: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    translate: 1.5rem 0;
+}
+
+.zh-on .zh-weapon.armed { opacity: 1; translate: 0 0; }
+
+.zh-wimg {
+    height: 3.6rem;
+    max-width: 9rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0 0.5rem rgba(98, 224, 255, 0.3)) drop-shadow(0 0.15rem 0.25rem rgba(0, 0, 0, 0.6));
+}
+
+.zh-ammo {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-shadow: var(--zh-shadow);
+}
+
+.zh-clip {
+    display: inline-block;
+    font-size: 1.6rem;
+    color: #ffffff;
+    animation: zh-shot 0.35s var(--zh-ease);
+}
+
+.zh-res {
+    font-size: 1rem;
+    color: var(--zro-muted);
+}
+
+/* ---------- bottom-right: radial speedometer ---------- */
+
+.zh-speedo {
+    right: 2.4rem;
+    bottom: 1.2rem;
+    width: 17rem;
+    height: 17rem;
+    translate: 0 1.5rem;
+    scale: 0.94;
+    transition: opacity 0.35s, translate 0.55s var(--zh-ease), scale 0.55s var(--zh-ease);
+}
+
+.zh-on.zh-car .zh-speedo { opacity: 1; translate: 0 0; scale: 1; }
+
+.zh-speedo svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.zh-tick { stroke: rgba(98, 224, 255, 0.32); stroke-width: 1.1; filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6)); }
+.zh-tick-major { stroke: rgba(98, 224, 255, 0.8); stroke-width: 1.6; }
+
+.zh-seg {
+    fill: rgba(16, 22, 26, 0.7);
+    stroke: rgba(98, 224, 255, 0.14);
+    stroke-width: 0.7;
+}
+
+.zh-seg.lit { fill: rgba(98, 224, 255, 0.6); stroke: var(--zro-blue); }
+.zh-seg.lit.red { fill: rgba(245, 105, 105, 0.7); stroke: var(--zro-red); }
+
+.zh-fuel-track {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.09);
+    stroke-width: 2.6;
+}
+
+.zh-fuel {
+    fill: none;
+    stroke: var(--zro-blue);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.6s var(--zh-ease), stroke 0.3s;
+}
+
+.zh-fuel.warn { stroke: var(--zro-red); }
+
+.zh-core { fill: url(#zh-g-core); stroke: rgba(98, 224, 255, 0.55); stroke-width: 1.2; }
+.zh-core-ring { fill: none; stroke: rgba(98, 224, 255, 0.2); stroke-width: 1; }
+
+.zh-speed,
+.zh-unit,
+.zh-gear,
+.zh-nitro,
+.zh-fuel-num {
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-variant-numeric: tabular-nums;
+}
+
+.zh-speed {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    fill: #ffffff;
+}
+
+.zh-lead { fill: rgba(255, 255, 255, 0.25); }
+
+.zh-unit {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    fill: rgba(98, 224, 255, 0.85);
+}
+
+.zh-sat .zh-ico { stroke: rgba(234, 246, 249, 0.3); transition: stroke 0.25s; }
+.zh-sat.on .zh-ico { stroke: var(--zro-blue); }
+.zh-sat.warn .zh-ico { stroke: var(--zro-red); }
+
+.zh-nitro,
+.zh-fuel-num {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    fill: var(--zro-blue);
+    paint-order: stroke;
+    stroke: rgba(0, 0, 0, 0.6);
+    stroke-width: 2.5px;
+}
+
+.zh-pct { font-size: 0.75em; fill-opacity: 0.75; }
+.zh-sat.warn .zh-fuel-num { fill: var(--zro-red); }
+
+.zh-gear-gem { fill: url(#zh-g-core); stroke: rgba(98, 224, 255, 0.55); stroke-width: 1; }
+
+.zh-gear {
+    font-size: 15px;
+    font-weight: 600;
+    fill: #ffffff;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes zh-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes zh-ripple {
+    from { opacity: 0.65; transform: scale(0.84); }
+    to { opacity: 0; transform: scale(1.32); }
+}
+
+@keyframes zh-nav {
+    from { rotate: -200deg; scale: 0.5; opacity: 0; }
+    to { rotate: 0deg; scale: 1; opacity: 1; }
+}
+
+@keyframes zh-text-in {
+    from { opacity: 0; translate: -0.6rem 0; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes zh-shot {
+    from { scale: 1.25; color: var(--zro-blue); }
+    to { scale: 1; color: #ffffff; }
+}

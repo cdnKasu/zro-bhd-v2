@@ -1,6 +1,20 @@
 {
-  "currentTheme": "default",
+  "currentTheme": "zro",
   "themes": [
+    {
+      "id": "zro",
+      "borderRadius": "0.6vh",
+      "fontColor": "234, 246, 249",
+      "fontColorHover": "255, 255, 255",
+      "fontColorSelected": "255, 255, 255",
+      "fontFamily": "Mohave",
+      "primaryBackground": "92, 176, 197",
+      "primaryBackgroundSelected": "92, 176, 197",
+      "secondaryBackground": "16, 21, 24",
+      "scaleOnHover": false,
+      "sectionFontWeight": "600",
+      "smoothBackgroundTransition": true
+    },
     {
       "id": "default",
       "borderRadius": "6vh",

@@ -111,6 +111,11 @@ local setBusyState = setmetatable({}, {
     end
 })
 
+-- zro: draw every ox_lib progress (bar and circle) with our progressbar resource so there is one progress UI
+local function useZroBar()
+    return GetResourceState('progressbar') == 'started'
+end
+
 local invalidPropData = "lib.requestModel received invalid prop data from resource '%s' (%s)"
 
 ---@param data ProgressProps
@@ -175,7 +180,17 @@ local function startProgress(data, nuiMessage)
     local disable = data.disable
     local startTime = GetGameTimer()
 
-    SendNUIMessage(nuiMessage)
+    local zroBar = useZroBar()
+
+    if zroBar then
+        exports.progressbar:ShowDisplay(nuiMessage.data.label, data.duration)
+        -- ox_lib's NUI normally reports completion; time it here instead
+        SetTimeout(data.duration, function()
+            if progress == data then progress = nil end
+        end)
+    else
+        SendNUIMessage(nuiMessage)
+    end
 
     while progress do
         if disable then
@@ -233,7 +248,11 @@ local function startProgress(data, nuiMessage)
     local duration = progress ~= false and GetGameTimer() - startTime + 100 -- give slight leeway
 
     if progress == false or duration <= data.duration then
-        SendNUIMessage({ action = 'progressCancel' })
+        if zroBar then
+            exports.progressbar:CancelDisplay()
+        else
+            SendNUIMessage({ action = 'progressCancel' })
+        end
         return false
     end
 

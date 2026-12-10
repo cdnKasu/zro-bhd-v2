@@ -1,97 +1,284 @@
-html::-webkit-scrollbar {
-    display: none;
+/* ZIRØ notifications (QBCore.Functions.Notify): matches zro-radial, zro-hud, zro-dialog and the
+   ox_lib skin. Mohave, dark glass, thin blue edges, a rounded diamond with rotating rings.
+   Top center, stacking down. The stock Quasar version is in backups/zro-core-notify-before-restyle.
+   Sizes scale with the screen height (--u = 1px at 1080p). */
+
+@font-face {
+    font-family: 'Mohave';
+    src: url('../fonts/Mohave-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+    ascent-override: 107.15%;
+    descent-override: 32.15%;
+    line-gap-override: 0%;
 }
 
-@media (width: 3840px) and (height: 2160px) {
+html::-webkit-scrollbar { display: none; }
 
-    .success {
-        background-color: #333333f7;
-        border-radius: 5px;
-    }
-    
-    .success.q-notification__wrapper .q-notification__content .q-icon {
-        color: #20bb44;
-    }
-    
-    .primary {
-        background-color: #333333f7;
-        border-radius: 5px;
-    }
-    
-    .primary .q-notification__wrapper .q-notification__content .q-icon {
-        color: #1c75d2;
-    }
-    
-    .error {
-        background-color: #333333f7;
-        border-radius: 5px;
-    }
-    
-    .error .q-notification__wrapper .q-notification__content .q-icon {
-        color: #c10114;
-    }
-    
-    .police {
-        background-color: #333333f7;
-        border-radius: 5px;
-    }
-    
-    .police .q-notification__wrapper .q-notification__content .q-icon {
-        color: #2197f2;
-    }
-    
-    .ambulance {
-        background-color: #333333f7;
-        border-radius: 5px;
-    }
-    
-    .ambulance.q-notification__wrapper .q-notification__content .q-icon {
-        color: #f44236;
-    }
-
+:root {
+    --u: calc(100vh / 1080);
+    --zro-blue: #62e0ff;
+    --zro-blue-rgb: 98, 224, 255;
+    --zro-blue-soft: rgba(98, 224, 255, 0.18);
+    --zro-text: #eaf6f9;
+    --zro-muted: #9aadb3;
+    --zro-glass: rgba(16, 21, 24, 0.86);
 }
 
-.success {
-    background-color: #333333f7;
-    border-radius: 5px;
+html, body {
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Mohave', sans-serif;
 }
 
-.success.q-notification__wrapper .q-notification__content .q-icon {
-    color: #20bb44;
+/* ---------- the stack ---------- */
+
+#zro-notify-stack {
+    position: fixed;
+    top: 11vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
 }
 
-.primary {
-    background-color: #333333f7;
-    border-radius: 5px;
+/* each card sits in a slot that folds its height away when the card leaves */
+.zn-slot {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
-.primary .q-notification__wrapper .q-notification__content .q-icon {
-    color: #1c75d2;
+.zn-slot > .zn { min-height: 0; }
+
+.zn-slot.zn-out { grid-template-rows: 0fr; }
+
+/* ---------- the card ---------- */
+
+.zn {
+    --acc: var(--zro-blue);
+    --acc-rgb: var(--zro-blue-rgb);
+    position: relative;
+    box-sizing: border-box;
+    min-width: calc(var(--u) * 260);
+    max-width: calc(var(--u) * 560);
+    margin: calc(var(--u) * 46) 0 calc(var(--u) * 2); /* room for the badge above the card */
+    /* even top and bottom: the badge sits mostly above the card, its rings dip ~17u in */
+    padding: calc(var(--u) * 22) calc(var(--u) * 30) calc(var(--u) * 21);
+    border-radius: calc(var(--u) * 10);
+    background:
+        radial-gradient(120% 90% at 50% 0%, rgba(var(--acc-rgb), 0.13), transparent 60%),
+        var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.25),
+        0 calc(var(--u) * 8) calc(var(--u) * 24) rgba(0, 0, 0, 0.5),
+        0 0 calc(var(--u) * 22) rgba(var(--acc-rgb), 0.12);
+    color: var(--zro-text);
+    text-align: center;
+    overflow: visible;
+    animation: zn-in 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
 }
 
-.error {
-    background-color: #333333f7;
-    border-radius: 5px;
+.zn-success   { --acc: #7af5a0; --acc-rgb: 122, 245, 160; }
+.zn-error     { --acc: #f56969; --acc-rgb: 245, 105, 105; }
+.zn-warning   { --acc: #f5c46a; --acc-rgb: 245, 196, 106; }
+.zn-police    { --acc: #5b9dff; --acc-rgb: 91, 157, 255; }
+.zn-ambulance { --acc: #ff6f86; --acc-rgb: 255, 111, 134; }
+
+.zn-out .zn { animation: zn-out 0.3s ease-in forwards; }
+
+/* glowing line along the top edge, brightest under the badge */
+.zn::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--acc), transparent);
+    box-shadow: 0 0 calc(var(--u) * 8) rgba(var(--acc-rgb), 0.8);
 }
 
-.error .q-notification__wrapper .q-notification__content .q-icon {
-    color: #c10114;
+/* a sheen that sweeps across once when it arrives */
+.zn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent 35%, rgba(var(--acc-rgb), 0.16) 48%, rgba(255, 255, 255, 0.10) 50%, transparent 62%);
+    background-size: 250% 100%;
+    background-position: 130% 0;
+    pointer-events: none;
+    animation: zn-sheen 1.1s 0.15s ease-out both;
 }
 
-.police {
-    background-color: #333333f7;
-    border-radius: 5px;
+/* ---------- badge: rounded diamond on the top edge, rings turning around it ---------- */
+
+.zn-badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: calc(var(--u) * 46);
+    height: calc(var(--u) * 46);
+    transform: translate(-50%, -80%); /* centre ~14u above the top edge */
 }
 
-.police .q-notification__wrapper .q-notification__content .q-icon {
-    color: #2197f2;
+.zn-ring {
+    position: absolute;
+    inset: calc(var(--u) * -8);
+    overflow: visible;
 }
 
-.ambulance {
-    background-color: #333333f7;
-    border-radius: 5px;
+.zn-ring circle { fill: none; transform-origin: 0 0; }
+
+.zn-ring .zn-ticks {
+    stroke: rgba(var(--acc-rgb), 0.32);
+    stroke-width: 0.7;
+    stroke-dasharray: 1 3.45;
+    animation: zn-spin 30s linear infinite reverse;
 }
 
-.ambulance.q-notification__wrapper .q-notification__content .q-icon {
-    color: #f44236;
+.zn-ring .zn-arcs {
+    stroke: var(--acc);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-dasharray: 22 37.7;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 1.5px rgba(var(--acc-rgb), 0.9));
+    animation: zn-spin 6s linear infinite;
+}
+
+.zn-ring .zn-arcs-2 {
+    stroke-dasharray: 6 13.9;
+    opacity: 0.4;
+    animation-duration: 9s;
+    animation-direction: reverse;
+}
+
+.zn-diamond {
+    position: absolute;
+    inset: calc(var(--u) * 9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(45deg);
+    border-radius: calc(var(--u) * 7);
+    background: linear-gradient(135deg, rgba(var(--acc-rgb), 0.28), rgba(16, 21, 24, 0.95) 75%);
+    border: 1px solid var(--acc);
+    box-shadow: 0 0 calc(var(--u) * 12) rgba(var(--acc-rgb), 0.55), inset 0 0 calc(var(--u) * 6) rgba(var(--acc-rgb), 0.25);
+    animation: zn-pop 0.55s 0.05s cubic-bezier(0.2, 0.9, 0.3, 1.3) both, zn-pulse 2.4s 0.6s ease-in-out infinite;
+}
+
+.zn-diamond i {
+    transform: rotate(-45deg);
+    font-size: calc(var(--u) * 13);
+    color: var(--acc);
+    filter: drop-shadow(0 0 calc(var(--u) * 4) rgba(var(--acc-rgb), 0.8));
+}
+
+/* ---------- text ---------- */
+
+.zn-body { position: relative; }
+
+.zn-text {
+    font-size: calc(var(--u) * 20);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    white-space: pre-line;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    animation: zn-text-in 0.4s 0.12s ease-out both;
+}
+
+.zn-caption {
+    margin-top: calc(var(--u) * 3);
+    font-size: calc(var(--u) * 16);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    color: var(--zro-muted);
+    white-space: pre-line;
+    animation: zn-text-in 0.4s 0.2s ease-out both;
+}
+
+/* x2, x3 ... when the same message comes in again */
+.zn-count {
+    position: absolute;
+    top: calc(var(--u) * 7);
+    right: calc(var(--u) * 10);
+    font-size: calc(var(--u) * 14);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--acc);
+    text-shadow: 0 0 calc(var(--u) * 6) rgba(var(--acc-rgb), 0.7);
+}
+
+.zn-count:empty { display: none; }
+
+.zn-count.zn-bump { animation: zn-bump 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+
+/* ---------- time left: shrinks in toward the middle ---------- */
+
+.zn-timer {
+    position: absolute;
+    left: calc(var(--u) * 14);
+    right: calc(var(--u) * 14);
+    bottom: calc(var(--u) * 7);
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(var(--acc-rgb), 0.25), var(--acc) 50%, rgba(var(--acc-rgb), 0.25));
+    box-shadow: 0 0 calc(var(--u) * 6) rgba(var(--acc-rgb), 0.7);
+    transform-origin: center;
+    animation: zn-timer var(--zn-dur, 5000ms) linear forwards;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes zn-in {
+    from { opacity: 0; transform: translateY(calc(var(--u) * -16)) scale(0.92); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes zn-out {
+    to { opacity: 0; transform: translateY(calc(var(--u) * -10)) scale(0.95); }
+}
+
+@keyframes zn-pop {
+    from { transform: rotate(-135deg) scale(0.3); opacity: 0; }
+    to   { transform: rotate(45deg) scale(1); opacity: 1; }
+}
+
+@keyframes zn-pulse {
+    0%, 100% { box-shadow: 0 0 calc(var(--u) * 12) rgba(var(--acc-rgb), 0.55), inset 0 0 calc(var(--u) * 6) rgba(var(--acc-rgb), 0.25); }
+    50%      { box-shadow: 0 0 calc(var(--u) * 20) rgba(var(--acc-rgb), 0.85), inset 0 0 calc(var(--u) * 9) rgba(var(--acc-rgb), 0.4); }
+}
+
+@keyframes zn-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes zn-sheen {
+    from { background-position: 130% 0; opacity: 1; }
+    to   { background-position: -30% 0; opacity: 0.6; }
+}
+
+@keyframes zn-text-in {
+    from { opacity: 0; transform: translateY(calc(var(--u) * 4)); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zn-timer {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+@keyframes zn-bump {
+    from { transform: scale(1.6); }
+    to   { transform: scale(1); }
 }

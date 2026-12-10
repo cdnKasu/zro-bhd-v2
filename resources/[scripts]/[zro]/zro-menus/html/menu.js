@@ -6,7 +6,7 @@ let lastButtonIsTitle = false;
 const openMenu = (data = null) => {
     let html = "";
 
-    ContainerElement.style.backgroundColor = "rgba(23, 24, 26, 0.85)";
+    ContainerElement.classList.add("open"); // panel look comes from menu.css
 
     data.forEach((item, index) => {
         if(!item.hidden) {
@@ -65,7 +65,7 @@ const getButtonRender = (header, message = null, id, isMenuHeader, isDisabled, i
 
 const closeMenu = () => {
     $("#buttons").html(" ");
-    ContainerElement.style.backgroundColor = "transparent";
+    ContainerElement.classList.remove("open");
     buttonParams = [];
     MenuActive = false;
 };

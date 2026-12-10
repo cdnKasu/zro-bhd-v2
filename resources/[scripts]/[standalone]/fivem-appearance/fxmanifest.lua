@@ -33,6 +33,8 @@ shared_scripts {
 files {
   'web/dist/index.html',
   'web/dist/assets/*.js',
+  'web/dist/assets/*.css',
+  'web/dist/fonts/*.ttf',
   'locales/*.json',
   'peds.json',
   'tattoos.json',

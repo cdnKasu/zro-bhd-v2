@@ -1,371 +1,298 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
-
-* {
-    ---container-background: rgba(23, 24, 26, 0.9);
-    ---contrast-grey: rgba(51, 53, 53, 0.9);
-    ---contrast-grey-2: #3a3a3a;
-    ---green-has: rgba(128, 235, 128, 0.753);
-    ---red-doesnt-have: rgba(235, 128, 128, 0.753);
-    ---button-hover: rgba(255, 140, 0, 0.8)
-    padding: 0;
-    margin: 0;
-    font-family: "Mohave";
-    font-weight: 300;
-  }
+/* ZIRØ input box (zro-menus / qb-input): same panel as the menu (menu.css loads Mohave and the colours).
+   The original stylesheet is in backups/zro-menus-html-before-restyle. */
 
 .root-wrapper {
-    width: 18.5vw;
-    height: auto;
-    top: 49.2%;
-    left: 71.7%;
-    transform: translateY(-50%) translateX(-50%);
     position: absolute;
-    overflow: hidden;
-    background: transparent;
-}
-
-html,
-body {
-    background: transparent !important;
-}
-
-/* width */
-::-webkit-scrollbar {
-    /* width: 10px; */
-    display: none;
-  }
-  
-  /* Track */
-  ::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 5px grey;
-    border-radius: 10px;
-  }
-  
-  /* Handle */
-  ::-webkit-scrollbar-thumb {
-    background: #171717e6;
-    border-radius: 10px;
+    top: 50%;
+    left: 71.7%;
+    width: 40vh;
+    transform: translate(-50%, -50%);
 }
 
 .main-wrapper {
-    margin: auto;
-    margin-top: 65.5%;
-    width: 87.5%;
-    height: 80vh;
-    position: relative;
-    overflow: auto;
-    border-radius: 5%;
-    padding: 1.5rem;
     display: none;
+    max-height: 82vh;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
+
+.main-wrapper::-webkit-scrollbar { display: none; }
+
+/* backdrop element the script creates; not used */
+.background { display: none; }
+
+#zro-menus-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    padding: 1.6vh 1.8vh 1.8vh;
+    border-radius: 0.6rem;
+    background: var(--zro-glass);
+    border: 1px solid var(--zro-blue-soft);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.45);
+    color: var(--zro-text);
+    animation: zro-input-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+#zro-menus-form::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--zro-blue), transparent);
+    opacity: 0.7;
+}
+
+/* ---------- heading ---------- */
 
 .heading {
-    width: auto;
-    height: 10%;
-    color: white;
     position: relative;
-    top: 10%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 0.05rem;
-    border-radius: 0.15rem;
+    padding: 0.2vh 1vh 1.3vh;
+    margin-bottom: 0.3vh;
+    font-size: 2.1vh;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--zro-blue);
+    text-shadow: 0 0 10px rgba(98, 224, 255, 0.35);
     cursor: default;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column !important;
-    gap: 2px;
-    background-color: transparent !important;
-    font-weight: 400;
 }
 
-.heading h1 {
-    font-size: 18px;
-    position: relative;
-    font-weight: 500;
+.heading::after {
+    content: '';
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(98, 224, 255, 0.45), transparent);
 }
 
+/* ---------- text / number / password ---------- */
 
-.select-title {
-    width: auto;
-    height: 10%;
-    color: white;
-    position: relative;
-    top: 10%;
-    margin-bottom: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 0.05rem;
-    border-radius: 0.15rem;
-    cursor: default;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column !important;
-    gap: 2px;
-    background-color: transparent !important;
-    font-weight: 400;
-    border: none !important;
-}
-
-.form {
-    width: 100%;
-    height: auto;
-    min-height: 10%;
-    max-height: 70%;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-}
-
-.form label {
-    margin-top: 24px;
-}
-
-.form-control[type="number"] {
-    appearance: none;
-    -webkit-appearance: none;
-}
 .form-control[type="text"],
 .form-control[type="number"],
-.form-control[type="password"] {
-    border: none;
-    font-size: 14px;
-    border-radius: 5px;
-    margin: 5px 0px;
-    background: rgba(23, 23, 23, 90%);
-    height: 50px;
-    text-align: center;
+.form-control[type="password"],
+.form-select {
     width: 100%;
+    height: 4.6vh;
+    padding: 0 1.4vh;
+    border-radius: 0.45rem;
+    background: rgba(6, 10, 12, 0.55);
+    border: 1px solid rgba(98, 224, 255, 0.16);
+    outline: none;
+    color: var(--zro-text);
+    font-size: 1.8vh;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 
 .form-control[type="text"]:focus,
 .form-control[type="number"]:focus,
-.form-control[type="password"]:focus {
-    transition-property: box-shadow;
-    transition-duration: 0.25s;
-    transition-timing-function: linear, ease-in;
+.form-control[type="password"]:focus,
+.form-select:focus {
+    background: rgba(6, 10, 12, 0.7);
+    border-color: rgba(98, 224, 255, 0.7);
+    box-shadow: 0 0 0 1px rgba(98, 224, 255, 0.3), 0 0 10px rgba(98, 224, 255, 0.25);
 }
 
-.form-input-group {
-    width: auto;
-    height: 10%;
-    /* background: transparent !; */
-    color: white;
-    margin: auto;
-    position: relative;
-    /* top: 10%; */
-    /* margin-top: 0.5rem; */
-    overflow: hidden;
-    padding: 0.45rem;
-    /* border-radius: 0.15rem; */
+.form-control::-webkit-outer-spin-button,
+.form-control::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+::placeholder {
+    color: var(--zro-muted);
+    opacity: 0.85;
+}
+
+/* ---------- small group labels ---------- */
+
+.form-group-title,
+.select-title,
+.slider-text {
+    font-size: 1.45vh;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--zro-blue);
+}
+
+.select-title { margin: 0.4vh 0 -0.4vh 0.2vh; }
+
+/* ---------- radio + checkbox groups ---------- */
+
+.form-input-group,
+.input-slider-container {
     display: flex;
     flex-direction: column;
-    /* box-shadow: 0rem 0rem 0.5rem 0.05rem #000000; */
-    cursor: pointer;
-    /* border-radius: 0.5rem; */
-    border-top-left-radius: 0.5rem;
-    border-top-right-radius: 0.5rem;
-    border-bottom-left-radius: 0.5rem;
-    border-bottom-right-radius: 0.5rem;
-    margin-top: 1vh;
-}
-
-.form-input-group * {
-    background-color: transparent !important;
+    gap: 0.9vh;
+    padding: 1.1vh 1.3vh 1.2vh;
+    border-radius: 0.45rem;
+    background: rgba(6, 10, 12, 0.35);
+    border: 1px solid rgba(98, 224, 255, 0.10);
 }
 
 .input-group {
     display: flex;
-    flex-flow: row wrap;
-    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap: 0.8vh 2vh;
 }
 
 .input-group-chk {
     display: flex;
-    flex-flow: column wrap;
-    align-content: center;
-    justify-content: center;
+    flex-direction: column;
+    gap: 0.8vh;
 }
 
-.input-group label {
-    color: rgba(255, 255, 255, 0.65) !important;
+.input-group label,
+.input-group-chk label {
+    display: flex;
+    align-items: center;
+    gap: 0.9vh;
+    font-size: 1.75vh;
+    font-weight: 400;
+    color: rgba(234, 246, 249, 0.75);
+    cursor: pointer;
+    transition: color 0.15s;
 }
 
-.input-group label:checked {
-    color: rgba(255, 255, 255, 1) !important;
+/* checkbox labels put the text first: show the box first like the radios */
+.input-group-chk label {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
 }
 
-.form-group-title {
-    width: 100%;
-    text-align: center;
+.input-group label:hover,
+.input-group-chk label:hover,
+.input-group label:has(input:checked),
+.input-group-chk label:has(input:checked) { color: #ffffff; }
+
+/* rounded diamonds instead of circles / squares */
+#zro-menus-form input[type="radio"],
+#zro-menus-form input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 1.45vh;
+    height: 1.45vh;
+    margin: 0 0.3vh;
+    transform: rotate(45deg);
+    border-radius: 0.3vh;
+    background: rgba(98, 224, 255, 0.08);
+    border: 1px solid var(--zro-blue-line);
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
-.select-title {
-    background: rgba(23, 23, 23, 90%);
-    box-shadow: 0rem 0rem 0.1rem 0.05rem #000000;
-    margin: 5px 0px;
-    padding: 5px;
-    border-radius: 5px;
-    text-align: center;
+#zro-menus-form input[type="radio"]:checked,
+#zro-menus-form input[type="checkbox"]:checked {
+    background: var(--zro-blue);
+    border-color: var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.65);
 }
+
+/* ---------- select ---------- */
 
 .form-select {
-    width: 100%;
-    background: rgba(23, 23, 23, 90%);
-    box-shadow: 0rem 0rem 0.1rem 0.05rem #000000;
-    margin-top: 2.5px;
-    margin-bottom: 10px;
-    padding: 5px;
-    border-radius: 5px;
-    border: none;
-    height: 50px;
-}
-
-.form-select:active,
-.form-select:focus {
-    width: 100%;
-    background: rgba(23, 23, 23, 90%);
-    box-shadow: 0rem 0rem 0.1rem 0.05rem #000000;
-    margin-top: 2.5px;
-    margin-bottom: 10px;
-    padding: 5px;
-    border-radius: 5px;
-    border: none;
-}
-
-.form-select:focus-visible {
-    outline: unset;
-}
-
-.form-select option:hover {
-    background: rgba(23, 23, 23, 90%);
-    box-shadow: 0rem 0rem 0.1rem 0.05rem #000000;
-    padding: 1rem 0;
-    border-radius: 5px;
-    border: none;
     appearance: none;
+    -webkit-appearance: none;
+    padding-right: 3.6vh;
+    cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--zro-blue) 50%), linear-gradient(135deg, var(--zro-blue) 50%, transparent 50%);
+    background-position: calc(100% - 2vh) 52%, calc(100% - 1.45vh) 52%;
+    background-size: 0.55vh 0.55vh, 0.55vh 0.55vh;
+    background-repeat: no-repeat;
 }
 
-::placeholder {
-    opacity: 65%;
-    color: white;
+.form-select option {
+    background: #101518;
+    color: var(--zro-text);
 }
 
-.background {
-    width: auto;
-    height: auto;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background-color: rgba(0, 0, 0, 0.452);
-    z-index: -99;
-    display: none;
-}
+/* ---------- slider ---------- */
 
-.btn {
+.input-slider {
+    -webkit-appearance: none;
+    appearance: none;
     width: 100%;
-    height: 50px;
-    font-size: 16px;
-    background: rgba(23, 23, 23, 90%);
-    box-shadow: 0rem 0rem 0.1rem 0.05rem #000000;
-    border: none;
-    font-weight: 500;
-    border-radius: 5px;
-    transition-property: color, background-color;
-    transition-duration: 0.1s, 0.3s;
-    transition-timing-function: linear, ease-in;
-    margin-top: 5px;
+    height: 2.2vh;
+    background: transparent;
+    cursor: pointer;
 }
 
-.btn:hover {
-    background-color: #228a3a;
+.input-slider::-webkit-slider-runnable-track {
+    height: 0.4vh;
+    border-radius: 1vh;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255, 255, 255, 0.08) calc(10% - 1px) 10%),
+        rgba(255, 255, 255, 0.10);
 }
 
-.label {
-    background: rgba(23, 23, 23, 90%); 
-    padding: 10px;   
-    border-radius:5px;
-    font-size: 14px;
-    margin: 5px 0px;
+.input-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 1.5vh;
+    height: 1.5vh;
+    margin-top: -0.55vh;
+    transform: rotate(45deg);
+    border-radius: 0.3vh;
+    background: #0e1416;
+    border: 1px solid var(--zro-blue);
+    box-shadow: 0 0 8px rgba(98, 224, 255, 0.75);
 }
 
 .slider-values-description {
-    display: grid;
-    grid-template-columns: 94% auto;
-    width: 100%;
-    margin: 0;
-    /* flex-direction: row; */
-}
-
-.slider-values-description * {
-    color: rgb(168, 168, 168) !important;
-    /* flex-direction: row; */
-}
-
-.slider-minimum {
-    left: 0;
-}
-
-.slider-maximum {
-    /* left: 100%; */
-    /* position: sticky; */
-    /* right: 0; */
-}
-
-.input-slider {
-    width: 100%;
-}
-
-.input-slider-container * {
-    background-color: transparent !important;
-}
-
-.input-slider-container {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    max-width: 99%;
-    background: rgba(23, 23, 23, 90%);
-    box-shadow: 0rem 0rem 0.1rem 0.05rem #000000;
-    margin-top: 1vh;
-    margin-bottom: 10px;
-    padding: 5px;
-    border-radius: 5px;
-    border: none;
-    height: 75px;
+    justify-content: space-between;
+    font-size: 1.4vh;
+    color: var(--zro-muted);
 }
 
-#zro-menus-form {
-    background-color: var(---container-background);
-    padding: 0.5rem;
+/* ---------- plain text line ---------- */
+
+.label {
+    padding: 0.9vh 1.2vh;
+    border-radius: 0.45rem;
+    background: rgba(6, 10, 12, 0.35);
+    font-size: 1.7vh;
+    color: var(--zro-text);
+}
+
+/* ---------- submit ---------- */
+
+.footer { margin-top: 0.4vh; }
+
+.btn {
+    width: 100%;
+    height: 4.8vh;
     border-radius: 0.5rem;
-}
-
-#zro-menus-form * {
-    background-color: var(---contrast-grey);
-    color: white;
-    border: 0 !important;
-    border-width: 0 !important;
-    border-style: none !important;
-    border-color: transparent !important;
-    border-image: none !important;
-    box-shadow: none;
-}
-
-.footer {
-    background-color: transparent !important;
-}
-
-.form-control {
-    margin-top: 1vh;
-}
-
-.btn-success:hover {
+    border: 1px solid rgba(98, 224, 255, 0.55);
+    background: var(--zro-hover);
+    box-shadow: 0 0 10px rgba(98, 224, 255, 0.22);
+    color: #ffffff;
+    font-size: 1.9vh;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     cursor: pointer;
-    filter: brightness(0.9);
+    transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.btn:hover {
+    background: linear-gradient(90deg, rgba(92, 176, 197, 0.85), rgba(92, 176, 197, 0.42) 80%, rgba(92, 176, 197, 0.25));
+    box-shadow: 0 0 14px rgba(98, 224, 255, 0.5);
+}
+
+.btn:active { transform: translateY(1px); }
+
+@keyframes zro-input-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
 }

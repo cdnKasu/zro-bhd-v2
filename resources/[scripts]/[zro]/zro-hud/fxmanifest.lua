@@ -20,6 +20,7 @@ shared_scripts {
 
 client_script { 
     "main/client.lua",
+    "main/crosshair.lua",
     "main/nitro_cl.lua"
 }
 

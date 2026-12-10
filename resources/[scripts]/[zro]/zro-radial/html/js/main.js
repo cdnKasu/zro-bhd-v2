@@ -17,6 +17,14 @@ $(document).ready(function(){
 });
 
 function createMenu(items) {
+    // zro: remove the previous wheel's holder (a new one is built on every open).
+    // Clear its menu first so its key/wheel listeners stop acting on it.
+    if (QBRadialMenu) {
+        QBRadialMenu.currentMenu = null;
+        QBRadialMenu.parentMenu = [];
+    }
+    document.querySelectorAll('.menuHolder').forEach(function (holder) { holder.remove(); });
+
     QBRadialMenu = new RadialMenu({
         parent      : document.body,
         size        : 375,
