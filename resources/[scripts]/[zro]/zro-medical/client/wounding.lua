@@ -4,11 +4,7 @@ local painkillerAmount = 0
 
 -- Functions
 
-local function DoBleedAlert()
-    if not isDead and tonumber(isBleeding) > 0 then
-        QBCore.Functions.Notify(Lang:t('info.bleed_alert', {bleedstate = Config.BleedingStates[tonumber(isBleeding)].label}), "error", 5000)
-    end
-end
+local function DoBleedAlert() end -- notify removed, see client/bleedfx.lua
 
 local function RemoveBleed(level)
     if isBleeding ~= 0 then
@@ -203,6 +199,7 @@ CreateThread(function()
 
                         local bleedDamage = tonumber(isBleeding) * Config.BleedTickDamage
                         ApplyDamageToPed(player, bleedDamage, false)
+                        TriggerEvent('zro-medical:client:bleedTick', isBleeding)
                         DoBleedAlert()
                         playerHealth = playerHealth - bleedDamage
                         local randX = math.random() + math.random(-1, 1)

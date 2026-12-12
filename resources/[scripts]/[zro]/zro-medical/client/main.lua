@@ -87,30 +87,10 @@ local function IsDamagingEvent(damageDone, weapon)
     return luck < (Config.HealthDamage * multi) or (damageDone >= Config.ForceInjury or multi > Config.MaxInjuryChanceMulti or Config.ForceInjuryWeapons[weapon])
 end
 
-local function DoLimbAlert()
-    if not isDead and not InLaststand then
-        if #injured > 0 then
-            local limbDamageMsg = ''
-            if #injured <= Config.AlertShowInfo then
-                for k, v in pairs(injured) do
-                    limbDamageMsg = limbDamageMsg..Lang:t('info.pain_message', {limb = v.label, severity = Config.WoundStates[v.severity]})
-                    if k < #injured then
-                        limbDamageMsg = limbDamageMsg .. " | "
-                    end
-                end
-            else
-                limbDamageMsg = Lang:t('info.many_places')
-            end
-            QBCore.Functions.Notify(limbDamageMsg, "primary")
-        end
-    end
-end
-
-local function DoBleedAlert()
-    if not isDead and tonumber(isBleeding) > 0 then
-        QBCore.Functions.Notify(Lang:t('info.bleed_alert', {bleedstate = Config.BleedingStates[tonumber(isBleeding)].label}), "error")
-    end
-end
+-- Limb-pain and bleed notifies removed: bleeding is shown visually by client/bleedfx.lua,
+-- limb injuries through the existing limp / movement effects.
+local function DoLimbAlert() end
+local function DoBleedAlert() end
 
 local function ApplyBleed(level)
     if isBleeding ~= 4 then
@@ -706,6 +686,36 @@ RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     ResetAll()
 end)
 
+-- Armour persistence. Armour items (ox_inventory 'armour', etc.) only set it on the ped, so
+-- the saved value used to go stale. Restore it on load (again after the appearance/model has
+-- loaded, which resets armour), then push changes to the server every few seconds.
+local armorSynced, lastSentArmor = false, -1
+
+function RestoreArmor(amount)
+    amount = tonumber(amount) or 0
+    armorSynced = false
+    CreateThread(function()
+        SetPedArmour(PlayerPedId(), amount)
+        Wait(6000)
+        SetPedArmour(PlayerPedId(), amount)
+        lastSentArmor = amount
+        armorSynced = true
+    end)
+end
+
+CreateThread(function()
+    while true do
+        Wait(5000)
+        if armorSynced and LocalPlayer.state.isLoggedIn then
+            local armor = GetPedArmour(PlayerPedId())
+            if armor ~= lastSentArmor then
+                lastSentArmor = armor
+                TriggerServerEvent("hospital:server:SetArmor", armor)
+            end
+        end
+    end
+end)
+
 -- Threads
 
 CreateThread(function()
@@ -734,13 +744,6 @@ CreateThread(function()
             end
         end
         Wait(sleep)
-    end
-end)
-
-CreateThread(function()
-    while true do
-        Wait((1000 * Config.MessageTimer))
-        DoLimbAlert()
     end
 end)
 

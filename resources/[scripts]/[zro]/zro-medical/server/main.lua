@@ -130,6 +130,8 @@ RegisterNetEvent('hospital:server:SetDeathStatus', function(isDead)
 	if Player then
 		Player.Functions.SetMetaData("isdead", isDead)
 	end
+	-- dead players can't talk (voice or radio); downed players still can
+	MumbleSetPlayerMuted(src, isDead == true)
 end)
 
 RegisterNetEvent('hospital:server:SetLaststandStatus', function(bool)
@@ -144,6 +146,7 @@ RegisterNetEvent('hospital:server:SetArmor', function(amount)
 	local src = source
 	local Player = QBCore.Functions.GetPlayer(src)
 	if Player then
+		amount = math.floor(math.max(0, math.min(100, tonumber(amount) or 0)))
 		Player.Functions.SetMetaData("armor", amount)
 	end
 end)

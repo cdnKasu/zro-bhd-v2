@@ -1,5 +1,6 @@
-local deadAnimDict = "dead"
-local deadAnim = "dead_a"
+-- Flat on the back (the CPR patient idle)
+local deadAnimDict = "mini@cpr@char_b@cpr_def"
+local deadAnim = "cpr_pumpchest_idle"
 local hold = 5
 deathTime = 0
 
@@ -94,6 +95,20 @@ local function DrawTxt(x, y, width, height, scale, text, r, g, b, a, _)
     DrawText(x - width/2, y - height/2 + 0.005)
 end
 
+-- Downed / dead screen (html/). Only sends when something on it changes.
+screenMode = nil
+deadMax = 1
+local screenSig = nil
+
+function sendScreen(mode, data)
+    data = data or {}
+    local sig = mode .. ':' .. tostring(math.ceil(data.time or 0)) .. ':' .. tostring(data.hold) .. ':' .. tostring(data.ems)
+    if sig == screenSig then return end
+    screenSig, screenMode = sig, (mode ~= 'hide' and mode or nil)
+    data.action = mode
+    SendNUIMessage(data)
+end
+
 -- Damage Handler
 
 AddEventHandler('gameEventTriggered', function(event, data)
@@ -139,17 +154,18 @@ CreateThread(function()
             EnableControlAction(0, 322, true)
             EnableControlAction(0, 288, true)
             EnableControlAction(0, 213, true)
-            EnableControlAction(0, 249, true)
+            if not isDead then
+                EnableControlAction(0, 249, true) -- push to talk: downed can talk, dead can't
+            end
             EnableControlAction(0, 46, true)
             EnableControlAction(0, 47, true)
 
             if isDead then
                 if not isInHospitalBed then
-                    if deathTime > 0 then
-                        DrawTxt(0.93, 1.44, 1.0,1.0,0.6, Lang:t('info.respawn_txt', {deathtime = math.ceil(deathTime)}), 255, 255, 255, 255)
-                    else
-                        DrawTxt(0.865, 1.44, 1.0, 1.0, 0.6, Lang:t('info.respawn_revive', {holdtime = hold, cost = Config.BillCost}), 255, 255, 255, 255)
-                    end
+                    if screenMode ~= 'dead' then deadMax = math.max(deathTime, 1) end
+                    sendScreen('dead', { time = math.max(deathTime, 0), max = deadMax, hold = hold, holdMax = 5, cost = Config.BillCost })
+                else
+                    sendScreen('hide')
                 end
 
                 if IsPedInAnyVehicle(ped, false) then
@@ -175,16 +191,8 @@ CreateThread(function()
             elseif InLaststand then
                 sleep = 5
 
-                if LaststandTime > Config.MinimumRevive then
-                    DrawTxt(0.94, 1.44, 1.0, 1.0, 0.6, Lang:t('info.bleed_out', {time = math.ceil(LaststandTime)}), 255, 255, 255, 255)
-                else
-                    DrawTxt(0.845, 1.44, 1.0, 1.0, 0.6, Lang:t('info.bleed_out_help', {time = math.ceil(LaststandTime)}), 255, 255, 255, 255)
-                    if not emsNotified then
-                        DrawTxt(0.91, 1.40, 1.0, 1.0, 0.6, Lang:t('info.request_help'), 255, 255, 255, 255)
-                    else
-                        DrawTxt(0.90, 1.40, 1.0, 1.0, 0.6, Lang:t('info.help_requested'), 255, 255, 255, 255)
-                    end
-
+                sendScreen('downed', { time = math.max(LaststandTime, 0), max = Config.ReviveInterval, ems = emsNotified })
+                if LaststandTime <= Config.MinimumRevive then
                     if IsControlJustPressed(0, 47) and not emsNotified then
                         TriggerServerEvent('hospital:server:ambulanceAlert', Lang:t('info.civ_down'))
                         emsNotified = true
@@ -199,8 +207,8 @@ CreateThread(function()
                         end
                     else
                         loadAnimDict(lastStandDict)
-                        if not IsEntityPlayingAnim(ped, lastStandDict, lastStandAnim, 3) then
-                            TaskPlayAnim(ped, lastStandDict, lastStandAnim, 1.0, 1.0, -1, 1, 0, 0, 0, 0)
+                        if not LaststandCrawling and not IsEntityPlayingAnim(ped, lastStandDict, lastStandAnim, 3) then
+                            PlayDownedIdle(ped)
                         end
                     end
                 else
@@ -217,7 +225,13 @@ CreateThread(function()
                     end
                 end
             end
+		elseif screenMode then
+            sendScreen('hide')
 		end
         Wait(sleep)
 	end
+end)
+
+AddEventHandler('onResourceStop', function(res)
+    if res == GetCurrentResourceName() then SendNUIMessage({ action = 'hide' }) end
 end)

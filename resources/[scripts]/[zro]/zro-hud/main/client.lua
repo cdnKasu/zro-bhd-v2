@@ -156,6 +156,8 @@ local accountTypes = { 'CRYPTO', 'CASH', 'BANK' }
 
 RegisterNetEvent("QBCore:Player:SetPlayerData")
 AddEventHandler("QBCore:Player:SetPlayerData", function(data)
+    local md = data.metadata
+    if md then hudDowned = md.inlaststand or md.isdead or false end
     for _, accountType in ipairs(accountTypes) do
         local amount = data.money[accountType:lower()]  
         if amount then
@@ -592,7 +594,9 @@ function getFuelLevel(vehicle)
 end
 
 
+hudDowned = false
 function calculateHealth(ped)
+    if hudDowned then return 0 end -- zro-medical keeps the ped alive while downed/dead; show it as 0
     local healthBase = GetEntityHealth(ped) - 100
     return GetEntityModel(ped) == `mp_f_freemode_01` and (healthBase + 25) or healthBase
  end

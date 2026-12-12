@@ -18,6 +18,7 @@ local HEAD_BONE = 31086
 local active = nil          -- { p = promise } for the line on screen
 local closeToken = 0        -- bumps whenever a pending close should be called off
 local cam, camEntity = nil, nil
+local hiding = false       -- the local-invisibility loop is running
 local focused = false        -- we hold NUI focus (released on a reply, so a menu opened next keeps its own)
 
 local function setFocus(on)
@@ -40,24 +41,11 @@ end
 
 local function startCamera(entity)
     if cam and camEntity == entity then return end
-    local ped = cache.ped
     local head = lookAt(entity)
-    local me = GetEntityCoords(ped)
-    local pos
-
-    -- over the player's shoulder, looking at them: the player stays in the scene
-    local away = vector3(me.x - head.x, me.y - head.y, 0.0)
-    local dist = #away
-    if dist > 0.4 and dist < 4.0 then
-        local dir = away / dist
-        local right = vector3(dir.y, -dir.x, 0.0)
-        pos = vector3(me.x, me.y, head.z) + dir * 0.85 + right * 0.42 + vector3(0.0, 0.0, 0.12)
-        TaskTurnPedToFaceEntity(ped, entity, 1200)
-    else
-        -- too far or right on top of them: in front of them, a touch to the side
-        local front = GetOffsetFromEntityInWorldCoords(entity, 0.22, 1.05, 0.0)
-        pos = vector3(front.x, front.y, head.z + 0.04)
-    end
+    -- face them (what everyone else sees), camera in front of them, a touch to the side
+    TaskTurnPedToFaceEntity(cache.ped, entity, 1200)
+    local front = GetOffsetFromEntityInWorldCoords(entity, 0.22, 1.05, 0.0)
+    local pos = vector3(front.x, front.y, head.z + 0.04)
 
     local newCam = CreateCamWithParams('DEFAULT_SCRIPTED_CAMERA', pos.x, pos.y, pos.z, 0.0, 0.0, 0.0, 45.0, false, 2)
     PointCamAtCoord(newCam, head.x, head.y, head.z - 0.05)
@@ -74,6 +62,19 @@ local function startCamera(entity)
         RenderScriptCams(true, true, CAM_EASE, true, true)
     end
     cam, camEntity = newCam, entity
+
+    -- hide the player on their own screen only (other players still see them standing there talking);
+    -- the native has to be called every frame
+    if not hiding then
+        hiding = true
+        CreateThread(function()
+            while cam do
+                SetLocalPlayerInvisibleLocally(true)
+                Wait(0)
+            end
+            hiding = false
+        end)
+    end
 end
 
 local function stopCamera()

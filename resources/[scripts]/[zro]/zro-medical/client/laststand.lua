@@ -1,8 +1,13 @@
 Laststand = Laststand or {}
 InLaststand = false
 LaststandTime = 0
-lastStandDict = "combat@damage@writhe"
-lastStandAnim = "writhe_loop"
+-- Downed pose: the wounded "drag yourself along" crawl NPCs do, held still when idle.
+-- Hold W to crawl, A/D to turn.
+lastStandDict = "move_injured_ground"
+lastStandAnim = "front_loop"
+LaststandCrawling = false
+local CRAWL_SPEED = 1.0      -- playback rate while crawling (lower = slower)
+local TURN_RATE = 0.5        -- degrees per frame
 isEscorted = false
 local isEscorting = false
 
@@ -36,6 +41,43 @@ local function LoadAnimation(dict)
     end
 end
 
+-- Hold the prone pose without moving
+function PlayDownedIdle(ped)
+    local c = GetEntityCoords(ped)
+    TaskPlayAnimAdvanced(ped, lastStandDict, lastStandAnim, c.x, c.y, c.z, 0.0, 0.0, GetEntityHeading(ped), 2.0, 2.0, -1, 2, 1.0, false, false)
+end
+
+local function CrawlThread()
+    CreateThread(function()
+        LoadAnimation(lastStandDict)
+        while InLaststand do
+            local ped = PlayerPedId()
+            if not isDead and not isEscorted and not IsPedInAnyVehicle(ped, false) and not IsPedRagdoll(ped) then
+                local forward = IsDisabledControlPressed(0, 32) -- W
+                if forward and not LaststandCrawling then
+                    LaststandCrawling = true
+                    TaskPlayAnim(ped, lastStandDict, lastStandAnim, 4.0, -4.0, -1, 1, 0.0, false, false, false)
+                elseif not forward and LaststandCrawling then
+                    LaststandCrawling = false
+                    PlayDownedIdle(ped)
+                end
+                if LaststandCrawling and CRAWL_SPEED ~= 1.0 then
+                    SetEntityAnimSpeed(ped, lastStandDict, lastStandAnim, CRAWL_SPEED)
+                end
+                if IsDisabledControlPressed(0, 34) then -- A
+                    SetEntityHeading(ped, GetEntityHeading(ped) + TURN_RATE)
+                elseif IsDisabledControlPressed(0, 35) then -- D
+                    SetEntityHeading(ped, GetEntityHeading(ped) - TURN_RATE)
+                end
+            else
+                LaststandCrawling = false
+            end
+            Wait(0)
+        end
+        LaststandCrawling = false
+    end)
+end
+
 function SetLaststand(bool)
     local ped = PlayerPedId()
     if bool then
@@ -64,9 +106,10 @@ function SetLaststand(bool)
             TaskPlayAnim(ped, "veh@low@front_ps@idle_duck", "sit", 1.0, 8.0, -1, 1, -1, false, false, false)
         else
             LoadAnimation(lastStandDict)
-            TaskPlayAnim(ped, lastStandDict, lastStandAnim, 1.0, 8.0, -1, 1, -1, false, false, false)
+            PlayDownedIdle(ped)
         end
         InLaststand = true
+        CrawlThread()
         TriggerServerEvent('hospital:server:ambulanceAlert', Lang:t('info.civ_down'))
         CreateThread(function()
             while InLaststand do
@@ -102,8 +145,9 @@ function SetLaststand(bool)
             end
         end)
     else
-        TaskPlayAnim(ped, lastStandDict, "exit", 1.0, 8.0, -1, 1, -1, false, false, false)
         InLaststand = false
+        LaststandCrawling = false
+        if not IsPedInAnyVehicle(ped, false) then ClearPedTasks(ped) end
         LaststandTime = 0
     end
     TriggerServerEvent("hospital:server:SetLaststandStatus", bool)
