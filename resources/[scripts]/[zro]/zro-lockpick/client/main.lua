@@ -7,14 +7,22 @@ end)
 
 RegisterNUICallback('callback', function(data, cb)
     openLockpick(false)
-    if lockpickCallback then
-        lockpickCallback(data.success)
+    local callback = lockpickCallback
+    lockpickCallback = nil
+    if callback then
+        callback(data.success)
     end
     cb('ok')
 end)
 
+-- Cancelled (ESC): callback(nil) so the caller can stop its animation without counting a fail.
 RegisterNUICallback('exit', function(_, cb)
     openLockpick(false)
+    local callback = lockpickCallback
+    lockpickCallback = nil
+    if callback then
+        callback(nil)
+    end
     cb('ok')
 end)
 

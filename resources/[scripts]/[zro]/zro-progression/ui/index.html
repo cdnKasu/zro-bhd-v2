@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skills</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+    <div id="app">
+        <header>
+            <button id="back" class="hidden" aria-label="Back">&#8249;</button>
+            <h1 id="heading">Skills</h1>
+        </header>
+
+        <nav id="tabs"></nav>
+
+        <main id="list"></main>
+
+        <main id="detail" class="hidden">
+            <div class="hero">
+                <div id="d-icon" class="icon big"></div>
+                <div id="d-level" class="level-num"></div>
+                <div class="level-cap">LEVEL</div>
+                <div class="bar wide"><div id="d-fill"></div></div>
+                <div id="d-xp" class="xp-text"></div>
+                <p id="d-desc"></p>
+            </div>
+            <h2>Unlocks</h2>
+            <ol id="d-unlocks"></ol>
+
+            <section id="d-perks" class="hidden">
+                <h2 class="perks-head">Perks <span id="d-points" class="points"></span></h2>
+                <div id="d-branches" class="segmented"></div>
+                <p id="d-blurb" class="blurb"></p>
+                <div id="d-nodes"></div>
+            </section>
+        </main>
+
+        <div id="toast" class="toast hidden"></div>
+
+        <p id="empty" class="hidden">No progress yet. Get out there.</p>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

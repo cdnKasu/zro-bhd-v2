@@ -63,7 +63,14 @@ return {
 		blip = {
 			id = 402, colour = 69, scale = 0.8
 		}, inventory = {
-			{ name = 'lockpick', price = 10 }
+			{ name = 'lockpick', price = 10 },
+			{ name = 'screwdriverset', price = 150 },
+			{ name = 'WEAPON_CROWBAR', price = 250 },
+			{ name = 'binoculars', price = 150 },
+			{ name = 'wirecutters', price = 90 },
+			{ name = 'zipties', price = 25 },
+			{ name = 'spray_can', price = 40 },
+			{ name = 'safe_drill', price = 800, metadata = { uses = 3, description = 'Good for 3 safes.' } }
 		}, locations = {
 			vec3(2748.0, 3473.0, 55.67),
 			vec3(342.99, -1298.26, 32.51)

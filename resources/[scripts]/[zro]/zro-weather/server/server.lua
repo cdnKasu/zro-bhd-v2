@@ -317,3 +317,8 @@ exports('getBlackoutState', function() return blackout end)
 exports('getTimeFreezeState', function() return freezeTime end)
 exports('getWeatherState', function() return CurrentWeather end)
 exports('getDynamicWeather', function() return Config.DynamicWeather end)
+-- in-game clock as the clients show it: hour, minute
+exports('getTime', function()
+    local t = baseTime + timeOffset
+    return math.floor((t / 60) % 24), math.floor(t % 60)
+end)

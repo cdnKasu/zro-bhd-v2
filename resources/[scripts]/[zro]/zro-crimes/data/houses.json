@@ -1,0 +1,9133 @@
+[
+ {
+  "id": 1,
+  "tier": 1,
+  "region": "city",
+  "label": "Brouge Ave 1",
+  "door": {
+   "x": 152.21,
+   "y": -1823.37,
+   "z": 27.86
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 2,
+  "tier": 1,
+  "region": "city",
+  "label": "Brouge Ave 2",
+  "door": {
+   "x": 240.89,
+   "y": -1687.73,
+   "z": 29.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 3,
+  "tier": 1,
+  "region": "city",
+  "label": "Brouge Ave 3",
+  "door": {
+   "x": 223.0,
+   "y": -1702.84,
+   "z": 29.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 4,
+  "tier": 1,
+  "region": "city",
+  "label": "Brouge Ave 4",
+  "door": {
+   "x": 216.44,
+   "y": -1717.43,
+   "z": 29.68
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 5,
+  "tier": 1,
+  "region": "city",
+  "label": "Brouge Ave 5",
+  "door": {
+   "x": 197.87,
+   "y": -1725.82,
+   "z": 29.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 6,
+  "tier": 1,
+  "region": "city",
+  "label": "Brouge Ave 6",
+  "door": {
+   "x": 250.06,
+   "y": -1730.83,
+   "z": 29.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 7,
+  "tier": 1,
+  "region": "city",
+  "label": "Brouge Ave 7",
+  "door": {
+   "x": 257.47,
+   "y": -1722.68,
+   "z": 29.65
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 8,
+  "tier": 1,
+  "region": "city",
+  "label": "Brouge Ave 8",
+  "door": {
+   "x": 269.59,
+   "y": -1712.9,
+   "z": 29.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 9,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 1",
+  "door": {
+   "x": 282.8,
+   "y": -1899.1,
+   "z": 27.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 10,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 10",
+  "door": {
+   "x": -114.3,
+   "y": -1579.39,
+   "z": 34.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 11,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 11",
+  "door": {
+   "x": -118.7,
+   "y": -1585.92,
+   "z": 34.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 12,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 12",
+  "door": {
+   "x": -122.86,
+   "y": -1590.89,
+   "z": 34.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 13,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 13",
+  "door": {
+   "x": -119.97,
+   "y": -1574.54,
+   "z": 37.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 14,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 14",
+  "door": {
+   "x": -113.8,
+   "y": -1579.68,
+   "z": 37.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 15,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 15",
+  "door": {
+   "x": -119.38,
+   "y": -1586.38,
+   "z": 37.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 16,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 16",
+  "door": {
+   "x": -123.18,
+   "y": -1591.26,
+   "z": 37.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 17,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 17",
+  "door": {
+   "x": -97.77,
+   "y": -1612.49,
+   "z": 32.31
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 18,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 18",
+  "door": {
+   "x": -93.57,
+   "y": -1607.28,
+   "z": 32.31
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 19,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 19",
+  "door": {
+   "x": -88.01,
+   "y": -1601.41,
+   "z": 32.31
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 20,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 2",
+  "door": {
+   "x": 324.3,
+   "y": -1937.35,
+   "z": 25.02
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 21,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 20",
+  "door": {
+   "x": -80.36,
+   "y": -1607.85,
+   "z": 31.48
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 22,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 21",
+  "door": {
+   "x": -80.32,
+   "y": -1607.75,
+   "z": 34.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 23,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 22",
+  "door": {
+   "x": -93.5,
+   "y": -1607.19,
+   "z": 35.49
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 24,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 23",
+  "door": {
+   "x": -97.91,
+   "y": -1612.46,
+   "z": 35.49
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 25,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 24",
+  "door": {
+   "x": -35.83,
+   "y": -1555.15,
+   "z": 30.68
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 26,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 25",
+  "door": {
+   "x": -44.76,
+   "y": -1547.22,
+   "z": 31.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 27,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 26",
+  "door": {
+   "x": -36.25,
+   "y": -1537.09,
+   "z": 31.45
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 28,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 27",
+  "door": {
+   "x": -35.95,
+   "y": -1536.89,
+   "z": 34.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 29,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 28",
+  "door": {
+   "x": -33.87,
+   "y": -1567.58,
+   "z": 33.02
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 30,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 29",
+  "door": {
+   "x": -28.1,
+   "y": -1560.79,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 31,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 3",
+  "door": {
+   "x": -167.77,
+   "y": -1534.31,
+   "z": 35.1
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 32,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 30",
+  "door": {
+   "x": -35.85,
+   "y": -1555.14,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 33,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 31",
+  "door": {
+   "x": -44.46,
+   "y": -1547.13,
+   "z": 34.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 34,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 32",
+  "door": {
+   "x": -69.31,
+   "y": -1526.87,
+   "z": 34.24
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 35,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 33",
+  "door": {
+   "x": -59.08,
+   "y": -1530.99,
+   "z": 34.24
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 36,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 34",
+  "door": {
+   "x": -62.21,
+   "y": -1532.69,
+   "z": 34.24
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 37,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 35",
+  "door": {
+   "x": -52.94,
+   "y": -1523.34,
+   "z": 33.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 38,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 36",
+  "door": {
+   "x": -59.98,
+   "y": -1517.17,
+   "z": 33.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 39,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 37",
+  "door": {
+   "x": -59.71,
+   "y": -1517.43,
+   "z": 36.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 40,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 38",
+  "door": {
+   "x": -53.17,
+   "y": -1523.62,
+   "z": 36.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 41,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 39",
+  "door": {
+   "x": -58.84,
+   "y": -1530.53,
+   "z": 37.42
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 42,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 4",
+  "door": {
+   "x": -180.15,
+   "y": -1534.39,
+   "z": 34.36
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 43,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 40",
+  "door": {
+   "x": -62.61,
+   "y": -1532.36,
+   "z": 37.42
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 44,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 41",
+  "door": {
+   "x": -69.2,
+   "y": -1526.83,
+   "z": 37.42
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 45,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 42",
+  "door": {
+   "x": -119.95,
+   "y": -1478.52,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 46,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 43",
+  "door": {
+   "x": -125.61,
+   "y": -1473.88,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 47,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 44",
+  "door": {
+   "x": -132.34,
+   "y": -1462.75,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 48,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 45",
+  "door": {
+   "x": -126.64,
+   "y": -1456.53,
+   "z": 34.61
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 49,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 46",
+  "door": {
+   "x": -122.74,
+   "y": -1459.94,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 50,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 47",
+  "door": {
+   "x": -122.74,
+   "y": -1459.93,
+   "z": 36.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 51,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 48",
+  "door": {
+   "x": -127.72,
+   "y": -1456.92,
+   "z": 37.79
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 52,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 49",
+  "door": {
+   "x": -132.31,
+   "y": -1462.71,
+   "z": 36.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 53,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 5",
+  "door": {
+   "x": -174.62,
+   "y": -1528.82,
+   "z": 34.35
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 54,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 50",
+  "door": {
+   "x": -138.01,
+   "y": -1470.98,
+   "z": 36.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 55,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 51",
+  "door": {
+   "x": -126.17,
+   "y": -1473.5,
+   "z": 36.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 56,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 52",
+  "door": {
+   "x": -119.91,
+   "y": -1478.76,
+   "z": 36.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 57,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 6",
+  "door": {
+   "x": -167.41,
+   "y": -1534.53,
+   "z": 38.33
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 58,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 7",
+  "door": {
+   "x": -174.47,
+   "y": -1528.68,
+   "z": 37.54
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 59,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 8",
+  "door": {
+   "x": -180.34,
+   "y": -1534.62,
+   "z": 37.54
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 60,
+  "tier": 1,
+  "region": "city",
+  "label": "Carson Ave 9",
+  "door": {
+   "x": -119.99,
+   "y": -1574.6,
+   "z": 34.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 61,
+  "tier": 1,
+  "region": "city",
+  "label": "Covenant Ave 1",
+  "door": {
+   "x": 104.17,
+   "y": -1885.29,
+   "z": 24.32
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 62,
+  "tier": 1,
+  "region": "city",
+  "label": "Covenant Ave 2",
+  "door": {
+   "x": 115.46,
+   "y": -1887.88,
+   "z": 23.93
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 63,
+  "tier": 1,
+  "region": "city",
+  "label": "Covenant Ave 3",
+  "door": {
+   "x": 128.03,
+   "y": -1896.8,
+   "z": 23.67,
+   "w": 239.54
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 64,
+  "tier": 1,
+  "region": "city",
+  "label": "Covenant Ave 4",
+  "door": {
+   "x": 148.88,
+   "y": -1904.54,
+   "z": 23.53
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 65,
+  "tier": 1,
+  "region": "city",
+  "label": "Covenant Ave 5",
+  "door": {
+   "x": 192.38,
+   "y": -1883.39,
+   "z": 25.06,
+   "w": 326.47
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 66,
+  "tier": 1,
+  "region": "city",
+  "label": "Covenant Ave 6",
+  "door": {
+   "x": 171.65,
+   "y": -1871.31,
+   "z": 24.4,
+   "w": 245.19
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 67,
+  "tier": 1,
+  "region": "city",
+  "label": "Covenant Ave 7",
+  "door": {
+   "x": 149.99,
+   "y": -1864.66,
+   "z": 24.59
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 68,
+  "tier": 1,
+  "region": "city",
+  "label": "Covenant Ave 8",
+  "door": {
+   "x": 130.64,
+   "y": -1853.2,
+   "z": 25.23,
+   "w": 329.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 69,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 1",
+  "door": {
+   "x": -158.09,
+   "y": -1680.06,
+   "z": 33.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 70,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 10",
+  "door": {
+   "x": -157.17,
+   "y": -1679.92,
+   "z": 36.97
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 71,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 11",
+  "door": {
+   "x": -158.75,
+   "y": -1679.63,
+   "z": 36.97
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 72,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 12",
+  "door": {
+   "x": -216.46,
+   "y": -1674.4,
+   "z": 34.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 73,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 13",
+  "door": {
+   "x": -212.29,
+   "y": -1667.47,
+   "z": 34.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 74,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 14",
+  "door": {
+   "x": -212.29,
+   "y": -1660.72,
+   "z": 34.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 75,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 15",
+  "door": {
+   "x": -216.9,
+   "y": -1648.49,
+   "z": 34.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 76,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 16",
+  "door": {
+   "x": -225.06,
+   "y": -1649.0,
+   "z": 35.28
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 77,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 17",
+  "door": {
+   "x": -224.9,
+   "y": -1666.25,
+   "z": 34.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 78,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 18",
+  "door": {
+   "x": -224.89,
+   "y": -1654.41,
+   "z": 37.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 79,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 19",
+  "door": {
+   "x": -223.83,
+   "y": -1648.57,
+   "z": 38.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 80,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 2",
+  "door": {
+   "x": -148.28,
+   "y": -1687.74,
+   "z": 32.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 81,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 20",
+  "door": {
+   "x": -216.88,
+   "y": -1648.82,
+   "z": 37.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 82,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 21",
+  "door": {
+   "x": -212.29,
+   "y": -1660.78,
+   "z": 37.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 83,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 22",
+  "door": {
+   "x": -212.26,
+   "y": -1667.86,
+   "z": 37.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 84,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 23",
+  "door": {
+   "x": -216.65,
+   "y": -1674.41,
+   "z": 37.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 85,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 24",
+  "door": {
+   "x": -223.94,
+   "y": -1674.4,
+   "z": 37.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 86,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 25",
+  "door": {
+   "x": -224.89,
+   "y": -1666.77,
+   "z": 37.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 87,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 26",
+  "door": {
+   "x": -209.4,
+   "y": -1600.3,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 88,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 27",
+  "door": {
+   "x": -210.05,
+   "y": -1607.15,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 89,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 28",
+  "door": {
+   "x": -212.07,
+   "y": -1617.2,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 90,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 29",
+  "door": {
+   "x": -213.62,
+   "y": -1618.08,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 91,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 3",
+  "door": {
+   "x": -146.83,
+   "y": -1688.47,
+   "z": 33.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 92,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 30",
+  "door": {
+   "x": -223.07,
+   "y": -1617.67,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 93,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 31",
+  "door": {
+   "x": -223.06,
+   "y": -1601.26,
+   "z": 34.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 94,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 32",
+  "door": {
+   "x": -223.07,
+   "y": -1585.55,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 95,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 33",
+  "door": {
+   "x": -215.74,
+   "y": -1576.33,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 96,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 34",
+  "door": {
+   "x": -219.17,
+   "y": -1579.77,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 97,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 35",
+  "door": {
+   "x": -205.74,
+   "y": -1585.74,
+   "z": 34.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 98,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 36",
+  "door": {
+   "x": -205.6,
+   "y": -1585.16,
+   "z": 38.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 99,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 37",
+  "door": {
+   "x": -219.37,
+   "y": -1580.03,
+   "z": 38.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 100,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 38",
+  "door": {
+   "x": -223.07,
+   "y": -1586.03,
+   "z": 38.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 101,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 39",
+  "door": {
+   "x": -223.15,
+   "y": -1601.04,
+   "z": 38.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 102,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 4",
+  "door": {
+   "x": -142.43,
+   "y": -1692.28,
+   "z": 32.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 103,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 40",
+  "door": {
+   "x": -223.07,
+   "y": -1617.68,
+   "z": 38.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 104,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 41",
+  "door": {
+   "x": -213.2,
+   "y": -1618.09,
+   "z": 38.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 105,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 42",
+  "door": {
+   "x": -211.97,
+   "y": -1617.05,
+   "z": 38.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 106,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 43",
+  "door": {
+   "x": -209.98,
+   "y": -1606.82,
+   "z": 38.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 107,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 44",
+  "door": {
+   "x": -208.85,
+   "y": -1601.16,
+   "z": 38.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 108,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 45",
+  "door": {
+   "x": -174.0,
+   "y": -1547.53,
+   "z": 35.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 109,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 46",
+  "door": {
+   "x": -179.58,
+   "y": -1554.18,
+   "z": 35.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 110,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 47",
+  "door": {
+   "x": -187.21,
+   "y": -1563.27,
+   "z": 35.76
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 111,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 48",
+  "door": {
+   "x": -191.88,
+   "y": -1560.01,
+   "z": 34.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 112,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 49",
+  "door": {
+   "x": -196.12,
+   "y": -1555.58,
+   "z": 34.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 113,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 5",
+  "door": {
+   "x": -141.66,
+   "y": -1693.75,
+   "z": 33.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 114,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 50",
+  "door": {
+   "x": -184.38,
+   "y": -1539.45,
+   "z": 34.36
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 115,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 51",
+  "door": {
+   "x": -184.44,
+   "y": -1539.53,
+   "z": 37.54
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 116,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 52",
+  "door": {
+   "x": -173.99,
+   "y": -1547.51,
+   "z": 38.33
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 117,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 53",
+  "door": {
+   "x": -179.97,
+   "y": -1554.57,
+   "z": 38.33
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 118,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 54",
+  "door": {
+   "x": -187.0,
+   "y": -1563.02,
+   "z": 39.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 119,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 55",
+  "door": {
+   "x": -188.6,
+   "y": -1562.76,
+   "z": 39.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 120,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 56",
+  "door": {
+   "x": -192.08,
+   "y": -1559.83,
+   "z": 38.34
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 121,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 57",
+  "door": {
+   "x": -195.75,
+   "y": -1555.82,
+   "z": 38.33
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 122,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 58",
+  "door": {
+   "x": -140.55,
+   "y": -1599.47,
+   "z": 34.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 123,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 59",
+  "door": {
+   "x": -147.98,
+   "y": -1596.7,
+   "z": 34.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 124,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 6",
+  "door": {
+   "x": -141.7,
+   "y": -1693.59,
+   "z": 36.16
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 125,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 60",
+  "door": {
+   "x": -140.3,
+   "y": -1587.58,
+   "z": 34.24
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 126,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 61",
+  "door": {
+   "x": -134.32,
+   "y": -1580.46,
+   "z": 34.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 127,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 62",
+  "door": {
+   "x": -134.47,
+   "y": -1580.59,
+   "z": 37.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 128,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 63",
+  "door": {
+   "x": -139.35,
+   "y": -1586.98,
+   "z": 37.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 129,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 64",
+  "door": {
+   "x": -148.0,
+   "y": -1596.71,
+   "z": 38.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 130,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 65",
+  "door": {
+   "x": -146.43,
+   "y": -1597.33,
+   "z": 38.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 131,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 66",
+  "door": {
+   "x": -140.38,
+   "y": -1599.44,
+   "z": 38.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 132,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 67",
+  "door": {
+   "x": -138.74,
+   "y": -1658.9,
+   "z": 33.38
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 133,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 68",
+  "door": {
+   "x": -65.12,
+   "y": -1512.85,
+   "z": 33.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 134,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 69",
+  "door": {
+   "x": -72.03,
+   "y": -1508.34,
+   "z": 33.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 135,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 7",
+  "door": {
+   "x": -142.92,
+   "y": -1691.88,
+   "z": 36.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 136,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 70",
+  "door": {
+   "x": -78.18,
+   "y": -1515.79,
+   "z": 34.25
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 137,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 71",
+  "door": {
+   "x": -77.84,
+   "y": -1515.33,
+   "z": 37.42
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 138,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 72",
+  "door": {
+   "x": -72.06,
+   "y": -1508.5,
+   "z": 36.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 139,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 73",
+  "door": {
+   "x": -65.16,
+   "y": -1512.83,
+   "z": 36.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 140,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 74",
+  "door": {
+   "x": -113.61,
+   "y": -1467.48,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 141,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 75",
+  "door": {
+   "x": -107.82,
+   "y": -1473.36,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 142,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 76",
+  "door": {
+   "x": -112.48,
+   "y": -1479.25,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 143,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 77",
+  "door": {
+   "x": -112.43,
+   "y": -1479.18,
+   "z": 36.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 144,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 78",
+  "door": {
+   "x": -107.63,
+   "y": -1473.45,
+   "z": 36.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 145,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 79",
+  "door": {
+   "x": -113.51,
+   "y": -1467.68,
+   "z": 36.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 146,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 8",
+  "door": {
+   "x": -146.57,
+   "y": -1688.82,
+   "z": 36.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 147,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 80",
+  "door": {
+   "x": -64.47,
+   "y": -1449.63,
+   "z": 32.52
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 148,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 81",
+  "door": {
+   "x": -45.5,
+   "y": -1445.62,
+   "z": 32.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 149,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 82",
+  "door": {
+   "x": -32.86,
+   "y": -1446.58,
+   "z": 31.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 150,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 83",
+  "door": {
+   "x": -14.25,
+   "y": -1441.59,
+   "z": 31.1
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 151,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 84",
+  "door": {
+   "x": -1.91,
+   "y": -1442.08,
+   "z": 30.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 152,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 85",
+  "door": {
+   "x": 16.3,
+   "y": -1444.19,
+   "z": 30.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 153,
+  "tier": 1,
+  "region": "city",
+  "label": "Forum Dr 9",
+  "door": {
+   "x": -148.5,
+   "y": -1687.2,
+   "z": 36.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 154,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 1",
+  "door": {
+   "x": 76.2,
+   "y": -1948.22,
+   "z": 21.17,
+   "w": 44.97
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 155,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 10",
+  "door": {
+   "x": 23.56,
+   "y": -1896.17,
+   "z": 22.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 156,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 11",
+  "door": {
+   "x": 5.31,
+   "y": -1884.29,
+   "z": 23.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 157,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 12",
+  "door": {
+   "x": -4.75,
+   "y": -1872.09,
+   "z": 24.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 158,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 13",
+  "door": {
+   "x": -20.41,
+   "y": -1858.89,
+   "z": 25.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 159,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 14",
+  "door": {
+   "x": -34.43,
+   "y": -1847.23,
+   "z": 26.19
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 160,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 15",
+  "door": {
+   "x": -42.02,
+   "y": -1792.18,
+   "z": 27.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 161,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 16",
+  "door": {
+   "x": -50.4,
+   "y": -1783.22,
+   "z": 28.3
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 162,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 17",
+  "door": {
+   "x": 21.35,
+   "y": -1844.61,
+   "z": 24.6
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 163,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 18",
+  "door": {
+   "x": 29.99,
+   "y": -1854.56,
+   "z": 24.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 164,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 19",
+  "door": {
+   "x": 45.88,
+   "y": -1864.12,
+   "z": 23.28
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 165,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 2",
+  "door": {
+   "x": 85.96,
+   "y": -1959.71,
+   "z": 21.12
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 166,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 20",
+  "door": {
+   "x": 54.33,
+   "y": -1872.97,
+   "z": 22.81
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 167,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 3",
+  "door": {
+   "x": 114.31,
+   "y": -1961.08,
+   "z": 21.33,
+   "w": 198.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 168,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 4",
+  "door": {
+   "x": 126.88,
+   "y": -1929.94,
+   "z": 21.38,
+   "w": 210.98
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 169,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 5",
+  "door": {
+   "x": 118.42,
+   "y": -1920.99,
+   "z": 21.32
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 170,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 6",
+  "door": {
+   "x": 100.99,
+   "y": -1912.16,
+   "z": 21.41,
+   "w": 331.84
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 171,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 7",
+  "door": {
+   "x": 72.24,
+   "y": -1939.14,
+   "z": 21.37
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 172,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 8",
+  "door": {
+   "x": 56.66,
+   "y": -1922.79,
+   "z": 21.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 173,
+  "tier": 1,
+  "region": "city",
+  "label": "Grove St 9",
+  "door": {
+   "x": 38.96,
+   "y": -1911.64,
+   "z": 21.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 174,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 1",
+  "door": {
+   "x": 291.4,
+   "y": -1980.02,
+   "z": 21.6
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 175,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 10",
+  "door": {
+   "x": 427.48,
+   "y": -1841.97,
+   "z": 28.46,
+   "w": 134.19
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 176,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 11",
+  "door": {
+   "x": 495.28,
+   "y": -1823.25,
+   "z": 28.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 177,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 12",
+  "door": {
+   "x": 500.31,
+   "y": -1812.88,
+   "z": 28.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 178,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 13",
+  "door": {
+   "x": 511.92,
+   "y": -1790.83,
+   "z": 28.93
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 179,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 14",
+  "door": {
+   "x": 513.97,
+   "y": -1780.94,
+   "z": 28.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 180,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 15",
+  "door": {
+   "x": 500.52,
+   "y": -1697.14,
+   "z": 29.79
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 181,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 16",
+  "door": {
+   "x": 490.09,
+   "y": -1714.22,
+   "z": 29.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 182,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 17",
+  "door": {
+   "x": 479.75,
+   "y": -1736.23,
+   "z": 29.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 183,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 18",
+  "door": {
+   "x": 474.48,
+   "y": -1757.79,
+   "z": 29.09
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 184,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 19",
+  "door": {
+   "x": 472.52,
+   "y": -1775.21,
+   "z": 29.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 185,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 2",
+  "door": {
+   "x": 295.9,
+   "y": -1971.72,
+   "z": 22.9
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 186,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 3",
+  "door": {
+   "x": 312.59,
+   "y": -1956.58,
+   "z": 24.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 187,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 4",
+  "door": {
+   "x": 256.58,
+   "y": -2023.6,
+   "z": 19.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 188,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 5",
+  "door": {
+   "x": 251.26,
+   "y": -2030.09,
+   "z": 18.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 189,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 6",
+  "door": {
+   "x": 368.45,
+   "y": -1896.04,
+   "z": 25.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 190,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 7",
+  "door": {
+   "x": 385.05,
+   "y": -1881.49,
+   "z": 26.03,
+   "w": 40.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 191,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 8",
+  "door": {
+   "x": 399.44,
+   "y": -1864.83,
+   "z": 26.72
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 192,
+  "tier": 1,
+  "region": "city",
+  "label": "Jamestown St 9",
+  "door": {
+   "x": 412.64,
+   "y": -1855.93,
+   "z": 27.32,
+   "w": 129.24
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 193,
+  "tier": 1,
+  "region": "city",
+  "label": "Macdonald St 1",
+  "door": {
+   "x": 440.14,
+   "y": -1829.93,
+   "z": 28.36
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 194,
+  "tier": 1,
+  "region": "city",
+  "label": "Macdonald St 2",
+  "door": {
+   "x": 252.74,
+   "y": -1670.7,
+   "z": 29.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 195,
+  "tier": 1,
+  "region": "city",
+  "label": "Macdonald St 3",
+  "door": {
+   "x": 282.08,
+   "y": -1694.86,
+   "z": 29.65
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 196,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 1",
+  "door": {
+   "x": 208.63,
+   "y": -1895.23,
+   "z": 24.81
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 197,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 10",
+  "door": {
+   "x": 430.84,
+   "y": -1725.69,
+   "z": 29.6
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 198,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 11",
+  "door": {
+   "x": 419.35,
+   "y": -1735.73,
+   "z": 29.61
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 199,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 12",
+  "door": {
+   "x": 405.42,
+   "y": -1751.29,
+   "z": 29.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 200,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 13",
+  "door": {
+   "x": 333.15,
+   "y": -1741.29,
+   "z": 29.73
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 201,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 14",
+  "door": {
+   "x": 320.65,
+   "y": -1759.91,
+   "z": 29.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 202,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 15",
+  "door": {
+   "x": 304.59,
+   "y": -1775.62,
+   "z": 29.1
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 203,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 16",
+  "door": {
+   "x": 300.18,
+   "y": -1784.07,
+   "z": 28.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 204,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 17",
+  "door": {
+   "x": 288.66,
+   "y": -1792.6,
+   "z": 28.09
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 205,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 18",
+  "door": {
+   "x": 348.77,
+   "y": -1820.95,
+   "z": 28.89,
+   "w": 135.8
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 206,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 19",
+  "door": {
+   "x": 329.42,
+   "y": -1845.8,
+   "z": 27.75,
+   "w": 228.98
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 207,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 2",
+  "door": {
+   "x": 179.29,
+   "y": -1924.02,
+   "z": 21.37
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 208,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 20",
+  "door": {
+   "x": 320.27,
+   "y": -1854.06,
+   "z": 27.51,
+   "w": 225.09
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 209,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 3",
+  "door": {
+   "x": 165.11,
+   "y": -1944.98,
+   "z": 20.24
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 210,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 4",
+  "door": {
+   "x": 148.95,
+   "y": -1960.41,
+   "z": 19.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 211,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 5",
+  "door": {
+   "x": 144.34,
+   "y": -1968.98,
+   "z": 18.86
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 212,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 6",
+  "door": {
+   "x": 270.1,
+   "y": -1917.04,
+   "z": 26.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 213,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 7",
+  "door": {
+   "x": 258.14,
+   "y": -1927.06,
+   "z": 25.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 214,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 8",
+  "door": {
+   "x": 250.72,
+   "y": -1935.03,
+   "z": 24.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 215,
+  "tier": 1,
+  "region": "city",
+  "label": "Roy Lowenstein Blvd 9",
+  "door": {
+   "x": 443.3,
+   "y": -1707.38,
+   "z": 29.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 216,
+  "tier": 1,
+  "region": "city",
+  "label": "Senora Rd 1",
+  "door": {
+   "x": 1394.68,
+   "y": 1141.9,
+   "z": 114.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 217,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 1",
+  "door": {
+   "x": -83.64,
+   "y": -1622.97,
+   "z": 31.48
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 218,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 10",
+  "door": {
+   "x": -105.5,
+   "y": -1632.48,
+   "z": 36.29
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 219,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 11",
+  "door": {
+   "x": -109.65,
+   "y": -1628.7,
+   "z": 36.29
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 220,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 12",
+  "door": {
+   "x": -114.31,
+   "y": -1659.61,
+   "z": 32.56
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 221,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 13",
+  "door": {
+   "x": -124.13,
+   "y": -1671.32,
+   "z": 32.56
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 222,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 14",
+  "door": {
+   "x": -131.2,
+   "y": -1665.86,
+   "z": 32.56
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 223,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 15",
+  "door": {
+   "x": -129.2,
+   "y": -1647.53,
+   "z": 33.3
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 224,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 16",
+  "door": {
+   "x": -120.98,
+   "y": -1653.47,
+   "z": 32.56
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 225,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 17",
+  "door": {
+   "x": -26.92,
+   "y": -1544.12,
+   "z": 30.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 226,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 18",
+  "door": {
+   "x": -20.18,
+   "y": -1550.5,
+   "z": 30.68
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 227,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 19",
+  "door": {
+   "x": -24.54,
+   "y": -1556.55,
+   "z": 30.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 228,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 2",
+  "door": {
+   "x": -89.37,
+   "y": -1629.82,
+   "z": 31.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 229,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 20",
+  "door": {
+   "x": -19.86,
+   "y": -1550.48,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 230,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 21",
+  "door": {
+   "x": -26.48,
+   "y": -1544.33,
+   "z": 33.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 231,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 3",
+  "door": {
+   "x": -97.17,
+   "y": -1639.13,
+   "z": 32.1
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 232,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 4",
+  "door": {
+   "x": -105.33,
+   "y": -1632.79,
+   "z": 32.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 233,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 5",
+  "door": {
+   "x": -109.62,
+   "y": -1628.56,
+   "z": 32.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 234,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 6",
+  "door": {
+   "x": -83.63,
+   "y": -1622.98,
+   "z": 34.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 235,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 7",
+  "door": {
+   "x": -89.63,
+   "y": -1630.14,
+   "z": 34.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 236,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 8",
+  "door": {
+   "x": -98.12,
+   "y": -1638.83,
+   "z": 35.49
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 237,
+  "tier": 1,
+  "region": "city",
+  "label": "Strawberry Ave 9",
+  "door": {
+   "x": -96.84,
+   "y": -1638.73,
+   "z": 35.49
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 238,
+  "tier": 1,
+  "region": "county",
+  "label": "Algonquin Blvd 1",
+  "door": {
+   "x": 1925.1,
+   "y": 3824.74,
+   "z": 32.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 239,
+  "tier": 1,
+  "region": "county",
+  "label": "Algonquin Blvd 2",
+  "door": {
+   "x": 1880.65,
+   "y": 3810.55,
+   "z": 32.78
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 240,
+  "tier": 1,
+  "region": "county",
+  "label": "Algonquin Blvd 3",
+  "door": {
+   "x": 1774.35,
+   "y": 3743.37,
+   "z": 34.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 241,
+  "tier": 1,
+  "region": "county",
+  "label": "Algonquin Blvd 4",
+  "door": {
+   "x": 1937.11,
+   "y": 3890.85,
+   "z": 32.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 242,
+  "tier": 1,
+  "region": "county",
+  "label": "Algonquin Blvd 5",
+  "door": {
+   "x": 1902.3,
+   "y": 3866.9,
+   "z": 33.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 243,
+  "tier": 1,
+  "region": "county",
+  "label": "Armadillo Ave 1",
+  "door": {
+   "x": 1843.67,
+   "y": 3777.73,
+   "z": 33.59
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 244,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 1",
+  "door": {
+   "x": 98.02,
+   "y": 3682.01,
+   "z": 39.74
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 245,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 10",
+  "door": {
+   "x": 40.59,
+   "y": 3715.85,
+   "z": 39.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 246,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 11",
+  "door": {
+   "x": 84.64,
+   "y": 3717.96,
+   "z": 40.36
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 247,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 12",
+  "door": {
+   "x": 78.08,
+   "y": 3732.46,
+   "z": 40.32
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 248,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 2",
+  "door": {
+   "x": 105.46,
+   "y": 3728.41,
+   "z": 40.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 249,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 3",
+  "door": {
+   "x": 70.43,
+   "y": 3753.41,
+   "z": 39.77
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 250,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 4",
+  "door": {
+   "x": 51.95,
+   "y": 3742.0,
+   "z": 40.11
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 251,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 5",
+  "door": {
+   "x": 30.74,
+   "y": 3736.35,
+   "z": 40.63
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 252,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 6",
+  "door": {
+   "x": 13.4,
+   "y": 3724.75,
+   "z": 39.68
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 253,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 7",
+  "door": {
+   "x": 15.22,
+   "y": 3688.84,
+   "z": 40.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 254,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 8",
+  "door": {
+   "x": 68.09,
+   "y": 3693.25,
+   "z": 40.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 255,
+  "tier": 1,
+  "region": "county",
+  "label": "Calafia Rd 9",
+  "door": {
+   "x": 41.57,
+   "y": 3705.39,
+   "z": 40.52
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 256,
+  "tier": 1,
+  "region": "county",
+  "label": "Cascabel Ave 1",
+  "door": {
+   "x": -150.2,
+   "y": 6422.4,
+   "z": 31.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 257,
+  "tier": 1,
+  "region": "county",
+  "label": "Cascabel Ave 2",
+  "door": {
+   "x": -160.14,
+   "y": 6432.25,
+   "z": 31.92,
+   "w": 310.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 258,
+  "tier": 1,
+  "region": "county",
+  "label": "Cascabel Ave 3",
+  "door": {
+   "x": -167.4,
+   "y": 6439.33,
+   "z": 31.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 259,
+  "tier": 1,
+  "region": "county",
+  "label": "Catfish View 1",
+  "door": {
+   "x": 3311.14,
+   "y": 5176.07,
+   "z": 19.61
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 260,
+  "tier": 1,
+  "region": "county",
+  "label": "Catfish View 2",
+  "door": {
+   "x": 3725.27,
+   "y": 4525.2,
+   "z": 22.47
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 261,
+  "tier": 1,
+  "region": "county",
+  "label": "Catfish View 3",
+  "door": {
+   "x": 3689.2,
+   "y": 4562.84,
+   "z": 25.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 262,
+  "tier": 1,
+  "region": "county",
+  "label": "Cholla Springs Ave 1",
+  "door": {
+   "x": 1763.7,
+   "y": 3823.57,
+   "z": 34.77
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 263,
+  "tier": 1,
+  "region": "county",
+  "label": "Cholla Springs Ave 2",
+  "door": {
+   "x": 1760.04,
+   "y": 3821.44,
+   "z": 34.77
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 264,
+  "tier": 1,
+  "region": "county",
+  "label": "Cholla Springs Ave 3",
+  "door": {
+   "x": 1813.33,
+   "y": 3853.88,
+   "z": 34.35
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 265,
+  "tier": 1,
+  "region": "county",
+  "label": "Cholla Springs Ave 4",
+  "door": {
+   "x": 1831.64,
+   "y": 3868.18,
+   "z": 34.08
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 266,
+  "tier": 1,
+  "region": "county",
+  "label": "Cholla Springs Ave 5",
+  "door": {
+   "x": 1833.93,
+   "y": 3863.32,
+   "z": 34.3
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 267,
+  "tier": 1,
+  "region": "county",
+  "label": "Cholla Springs Ave 6",
+  "door": {
+   "x": 1638.85,
+   "y": 3731.76,
+   "z": 35.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 268,
+  "tier": 1,
+  "region": "county",
+  "label": "Cholla Springs Ave 7",
+  "door": {
+   "x": 1728.89,
+   "y": 3851.52,
+   "z": 34.78
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 269,
+  "tier": 1,
+  "region": "county",
+  "label": "Duluoz Ave 1",
+  "door": {
+   "x": -371.07,
+   "y": 6266.77,
+   "z": 31.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 270,
+  "tier": 1,
+  "region": "county",
+  "label": "Grapeseed 1",
+  "door": {
+   "x": 1662.07,
+   "y": 4776.19,
+   "z": 42.07,
+   "w": 92.92
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 271,
+  "tier": 1,
+  "region": "county",
+  "label": "Grapeseed 2",
+  "door": {
+   "x": 1664.04,
+   "y": 4739.68,
+   "z": 42.01,
+   "w": 111.19
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 272,
+  "tier": 1,
+  "region": "county",
+  "label": "Great Ocean Hwy 1",
+  "door": {
+   "x": -1058.82,
+   "y": 4915.37,
+   "z": 211.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 273,
+  "tier": 1,
+  "region": "county",
+  "label": "Great Ocean Hwy 2",
+  "door": {
+   "x": -1075.74,
+   "y": 4897.41,
+   "z": 214.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 274,
+  "tier": 1,
+  "region": "county",
+  "label": "Great Ocean Hwy 3",
+  "door": {
+   "x": -1098.53,
+   "y": 4893.42,
+   "z": 216.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 275,
+  "tier": 1,
+  "region": "county",
+  "label": "Great Ocean Hwy 4",
+  "door": {
+   "x": -1113.49,
+   "y": 4903.58,
+   "z": 218.6
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 276,
+  "tier": 1,
+  "region": "county",
+  "label": "Great Ocean Hwy 5",
+  "door": {
+   "x": -1144.14,
+   "y": 4908.46,
+   "z": 220.97
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 277,
+  "tier": 1,
+  "region": "county",
+  "label": "Great Ocean Hwy 6",
+  "door": {
+   "x": -1146.44,
+   "y": 4940.85,
+   "z": 222.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 278,
+  "tier": 1,
+  "region": "county",
+  "label": "Great Ocean Hwy 7",
+  "door": {
+   "x": 1538.82,
+   "y": 6321.92,
+   "z": 25.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 279,
+  "tier": 1,
+  "region": "county",
+  "label": "Lesbos Ln 1",
+  "door": {
+   "x": 1430.7,
+   "y": 3671.38,
+   "z": 34.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 280,
+  "tier": 1,
+  "region": "county",
+  "label": "Lesbos Ln 2",
+  "door": {
+   "x": 1435.43,
+   "y": 3657.11,
+   "z": 34.4
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 281,
+  "tier": 1,
+  "region": "county",
+  "label": "Lesbos Ln 3",
+  "door": {
+   "x": 1436.3,
+   "y": 3639.12,
+   "z": 34.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 282,
+  "tier": 1,
+  "region": "county",
+  "label": "Los Santos Freeway 1",
+  "door": {
+   "x": 1532.03,
+   "y": 1728.03,
+   "z": 109.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 283,
+  "tier": 1,
+  "region": "county",
+  "label": "Marina Dr 1",
+  "door": {
+   "x": 1915.98,
+   "y": 3909.5,
+   "z": 33.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 284,
+  "tier": 1,
+  "region": "county",
+  "label": "Marina Dr 2",
+  "door": {
+   "x": 1803.48,
+   "y": 3913.87,
+   "z": 37.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 285,
+  "tier": 1,
+  "region": "county",
+  "label": "Marina Dr 3",
+  "door": {
+   "x": 1781.37,
+   "y": 3911.24,
+   "z": 34.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 286,
+  "tier": 1,
+  "region": "county",
+  "label": "Marina Dr 4",
+  "door": {
+   "x": 1733.37,
+   "y": 3895.24,
+   "z": 35.56
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 287,
+  "tier": 1,
+  "region": "county",
+  "label": "Marina Dr 5",
+  "door": {
+   "x": 1691.78,
+   "y": 3865.82,
+   "z": 34.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 288,
+  "tier": 1,
+  "region": "county",
+  "label": "Marina Dr 6",
+  "door": {
+   "x": 1661.32,
+   "y": 3820.03,
+   "z": 35.47
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 289,
+  "tier": 1,
+  "region": "county",
+  "label": "Marina Dr 7",
+  "door": {
+   "x": 1385.12,
+   "y": 3659.5,
+   "z": 34.93
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 290,
+  "tier": 1,
+  "region": "county",
+  "label": "Marina Dr 8",
+  "door": {
+   "x": 1407.12,
+   "y": 3655.69,
+   "z": 34.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 291,
+  "tier": 1,
+  "region": "county",
+  "label": "Mountain View Dr 1",
+  "door": {
+   "x": 1748.93,
+   "y": 3783.25,
+   "z": 34.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 292,
+  "tier": 1,
+  "region": "county",
+  "label": "Mountain View Dr 2",
+  "door": {
+   "x": 1745.96,
+   "y": 3788.53,
+   "z": 34.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 293,
+  "tier": 1,
+  "region": "county",
+  "label": "Mountain View Dr 3",
+  "door": {
+   "x": 1733.44,
+   "y": 3808.64,
+   "z": 35.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 294,
+  "tier": 1,
+  "region": "county",
+  "label": "Niland Ave 1",
+  "door": {
+   "x": 1932.35,
+   "y": 3804.73,
+   "z": 32.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 295,
+  "tier": 1,
+  "region": "county",
+  "label": "Niland Ave 2",
+  "door": {
+   "x": 1899.0,
+   "y": 3781.69,
+   "z": 32.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 296,
+  "tier": 1,
+  "region": "county",
+  "label": "Niland Ave 3",
+  "door": {
+   "x": 1859.51,
+   "y": 3865.38,
+   "z": 33.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 297,
+  "tier": 1,
+  "region": "county",
+  "label": "Niland Ave 4",
+  "door": {
+   "x": 1861.93,
+   "y": 3857.14,
+   "z": 36.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 298,
+  "tier": 1,
+  "region": "county",
+  "label": "Niland Ave 5",
+  "door": {
+   "x": 1894.47,
+   "y": 3896.06,
+   "z": 33.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 299,
+  "tier": 1,
+  "region": "county",
+  "label": "Niland Ave 6",
+  "door": {
+   "x": 1880.12,
+   "y": 3920.75,
+   "z": 33.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 300,
+  "tier": 1,
+  "region": "county",
+  "label": "Niland Ave 7",
+  "door": {
+   "x": 1845.8,
+   "y": 3914.31,
+   "z": 33.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 301,
+  "tier": 1,
+  "region": "county",
+  "label": "Niland Ave 8",
+  "door": {
+   "x": 1842.18,
+   "y": 3928.29,
+   "z": 33.53
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 302,
+  "tier": 1,
+  "region": "county",
+  "label": "Nowhere Rd 1",
+  "door": {
+   "x": 2166.24,
+   "y": 3380.1,
+   "z": 46.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 303,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Bay 1",
+  "door": {
+   "x": -360.24,
+   "y": 6260.61,
+   "z": 31.9,
+   "w": 136.27
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 304,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Bay 2",
+  "door": {
+   "x": -366.57,
+   "y": 6214.12,
+   "z": 31.84,
+   "w": 317.03
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 305,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Bay 3",
+  "door": {
+   "x": -447.87,
+   "y": 6260.25,
+   "z": 30.05,
+   "w": 338.35
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 306,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Bay 4",
+  "door": {
+   "x": -245.99,
+   "y": 6414.45,
+   "z": 31.46,
+   "w": 305.54
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 307,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Bay 5",
+  "door": {
+   "x": 25.1,
+   "y": 6601.76,
+   "z": 32.47,
+   "w": 133.36
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 308,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 1",
+  "door": {
+   "x": -374.56,
+   "y": 6190.98,
+   "z": 31.73
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 309,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 10",
+  "door": {
+   "x": -150.56,
+   "y": 6416.88,
+   "z": 31.92,
+   "w": 225.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 310,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 2",
+  "door": {
+   "x": -356.99,
+   "y": 6207.47,
+   "z": 31.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 311,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 3",
+  "door": {
+   "x": -347.29,
+   "y": 6225.23,
+   "z": 31.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 312,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 4",
+  "door": {
+   "x": -15.18,
+   "y": 6557.69,
+   "z": 33.24
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 313,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 5",
+  "door": {
+   "x": 11.6,
+   "y": 6578.39,
+   "z": 33.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 314,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 6",
+  "door": {
+   "x": 31.61,
+   "y": 6596.41,
+   "z": 32.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 315,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 7",
+  "door": {
+   "x": -280.75,
+   "y": 6351.04,
+   "z": 32.6
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 316,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 8",
+  "door": {
+   "x": -302.08,
+   "y": 6326.99,
+   "z": 32.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 317,
+  "tier": 1,
+  "region": "county",
+  "label": "Paleto Blvd 9",
+  "door": {
+   "x": -157.29,
+   "y": 6409.41,
+   "z": 31.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 318,
+  "tier": 1,
+  "region": "county",
+  "label": "Panorama Dr 1",
+  "door": {
+   "x": 1540.78,
+   "y": 3721.1,
+   "z": 34.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 319,
+  "tier": 1,
+  "region": "county",
+  "label": "Panorama Dr 2",
+  "door": {
+   "x": 1500.93,
+   "y": 3694.97,
+   "z": 35.25
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 320,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 1",
+  "door": {
+   "x": 56.47,
+   "y": 6646.05,
+   "z": 32.28
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 321,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 10",
+  "door": {
+   "x": -214.89,
+   "y": 6444.24,
+   "z": 31.31
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 322,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 11",
+  "door": {
+   "x": -189.29,
+   "y": 6409.56,
+   "z": 32.3
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 323,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 12",
+  "door": {
+   "x": -214.01,
+   "y": 6396.43,
+   "z": 33.09
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 324,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 13",
+  "door": {
+   "x": -237.55,
+   "y": 6422.75,
+   "z": 31.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 325,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 14",
+  "door": {
+   "x": -227.87,
+   "y": 6378.04,
+   "z": 31.76
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 326,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 15",
+  "door": {
+   "x": -272.19,
+   "y": 6400.67,
+   "z": 31.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 327,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 16",
+  "door": {
+   "x": -248.09,
+   "y": 6370.4,
+   "z": 31.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 328,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 17",
+  "door": {
+   "x": -332.35,
+   "y": 6302.38,
+   "z": 33.09
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 329,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 18",
+  "door": {
+   "x": -359.55,
+   "y": 6334.68,
+   "z": 29.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 330,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 19",
+  "door": {
+   "x": -379.93,
+   "y": 6252.76,
+   "z": 31.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 331,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 2",
+  "door": {
+   "x": 35.63,
+   "y": 6663.06,
+   "z": 32.19
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 332,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 20",
+  "door": {
+   "x": -407.05,
+   "y": 6313.87,
+   "z": 28.94
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 333,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 21",
+  "door": {
+   "x": -437.97,
+   "y": 6272.14,
+   "z": 30.07
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 334,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 22",
+  "door": {
+   "x": -441.84,
+   "y": 6198.09,
+   "z": 29.55
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 335,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 3",
+  "door": {
+   "x": -9.57,
+   "y": 6654.11,
+   "z": 31.69,
+   "w": 31.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 336,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 4",
+  "door": {
+   "x": 1.4,
+   "y": 6612.76,
+   "z": 32.08
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 337,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 5",
+  "door": {
+   "x": -41.42,
+   "y": 6637.02,
+   "z": 31.09
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 338,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 6",
+  "door": {
+   "x": -26.83,
+   "y": 6597.55,
+   "z": 31.86
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 339,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 7",
+  "door": {
+   "x": -44.7,
+   "y": 6582.37,
+   "z": 32.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 340,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 8",
+  "door": {
+   "x": -130.58,
+   "y": 6551.6,
+   "z": 29.52
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 341,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Dr 9",
+  "door": {
+   "x": -105.61,
+   "y": 6528.55,
+   "z": 30.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 342,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 1",
+  "door": {
+   "x": -681.93,
+   "y": 5770.75,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 343,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 10",
+  "door": {
+   "x": -709.87,
+   "y": 5768.67,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 344,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 11",
+  "door": {
+   "x": -480.81,
+   "y": 6266.25,
+   "z": 13.63
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 345,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 12",
+  "door": {
+   "x": -453.57,
+   "y": 6337.12,
+   "z": 12.9
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 346,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 2",
+  "door": {
+   "x": -683.91,
+   "y": 5766.5,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 347,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 3",
+  "door": {
+   "x": -685.93,
+   "y": 5763.11,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 348,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 4",
+  "door": {
+   "x": -687.39,
+   "y": 5759.04,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 349,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 5",
+  "door": {
+   "x": -690.18,
+   "y": 5759.49,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 350,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 6",
+  "door": {
+   "x": -694.07,
+   "y": 5761.3,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 351,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 7",
+  "door": {
+   "x": -698.2,
+   "y": 5763.21,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 352,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 8",
+  "door": {
+   "x": -701.78,
+   "y": 5764.89,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 353,
+  "tier": 1,
+  "region": "county",
+  "label": "Procopio Promenade 9",
+  "door": {
+   "x": -706.02,
+   "y": 5766.78,
+   "z": 17.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 354,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 1",
+  "door": {
+   "x": 471.14,
+   "y": 2607.53,
+   "z": 44.48
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 355,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 10",
+  "door": {
+   "x": 379.78,
+   "y": 2629.39,
+   "z": 44.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 356,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 11",
+  "door": {
+   "x": 385.11,
+   "y": 2632.72,
+   "z": 44.68
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 357,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 12",
+  "door": {
+   "x": 392.51,
+   "y": 2634.41,
+   "z": 44.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 358,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 13",
+  "door": {
+   "x": 397.8,
+   "y": 2637.72,
+   "z": 44.68
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 359,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 2",
+  "door": {
+   "x": 506.73,
+   "y": 2610.26,
+   "z": 43.98
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 360,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 3",
+  "door": {
+   "x": 564.44,
+   "y": 2598.9,
+   "z": 43.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 361,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 4",
+  "door": {
+   "x": 341.31,
+   "y": 2615.7,
+   "z": 44.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 362,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 5",
+  "door": {
+   "x": 346.53,
+   "y": 2618.73,
+   "z": 44.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 363,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 6",
+  "door": {
+   "x": 354.01,
+   "y": 2620.43,
+   "z": 44.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 364,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 7",
+  "door": {
+   "x": 359.79,
+   "y": 2622.9,
+   "z": 44.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 365,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 8",
+  "door": {
+   "x": 366.84,
+   "y": 2624.93,
+   "z": 44.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 366,
+  "tier": 1,
+  "region": "county",
+  "label": "Route 68 9",
+  "door": {
+   "x": 372.16,
+   "y": 2628.31,
+   "z": 44.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 367,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 1",
+  "door": {
+   "x": 1510.48,
+   "y": 6326.12,
+   "z": 24.61
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 368,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 10",
+  "door": {
+   "x": 1535.58,
+   "y": 2231.84,
+   "z": 77.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 369,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 11",
+  "door": {
+   "x": 2618.79,
+   "y": 3274.92,
+   "z": 55.74
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 370,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 12",
+  "door": {
+   "x": 2634.44,
+   "y": 3292.01,
+   "z": 55.73
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 371,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 13",
+  "door": {
+   "x": 2632.49,
+   "y": 3258.08,
+   "z": 55.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 372,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 14",
+  "door": {
+   "x": 2660.09,
+   "y": 3291.7,
+   "z": 55.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 373,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 2",
+  "door": {
+   "x": 2221.37,
+   "y": 5614.58,
+   "z": 54.9
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 374,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 3",
+  "door": {
+   "x": 2332.94,
+   "y": 2524.61,
+   "z": 46.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 375,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 4",
+  "door": {
+   "x": 2321.14,
+   "y": 2535.61,
+   "z": 47.2
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 376,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 5",
+  "door": {
+   "x": 2319.07,
+   "y": 2553.48,
+   "z": 47.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 377,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 6",
+  "door": {
+   "x": 2338.61,
+   "y": 2570.59,
+   "z": 47.72
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 378,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 7",
+  "door": {
+   "x": 2334.3,
+   "y": 2589.31,
+   "z": 47.74
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 379,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 8",
+  "door": {
+   "x": 2337.67,
+   "y": 2605.05,
+   "z": 47.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 380,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Fwy 9",
+  "door": {
+   "x": 2357.4,
+   "y": 2609.53,
+   "z": 47.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 381,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Rd 2",
+  "door": {
+   "x": 1400.99,
+   "y": 2169.73,
+   "z": 97.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 382,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Rd 3",
+  "door": {
+   "x": 347.84,
+   "y": 2564.94,
+   "z": 43.52
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 383,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Rd 4",
+  "door": {
+   "x": 366.84,
+   "y": 2571.37,
+   "z": 44.39
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 384,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Rd 5",
+  "door": {
+   "x": 382.55,
+   "y": 2576.46,
+   "z": 44.37
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 385,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Rd 6",
+  "door": {
+   "x": 403.75,
+   "y": 2584.34,
+   "z": 43.52
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 386,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Way 1",
+  "door": {
+   "x": 2526.44,
+   "y": 2586.44,
+   "z": 38.55
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 387,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Way 2",
+  "door": {
+   "x": 2352.66,
+   "y": 2523.37,
+   "z": 47.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 388,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Way 3",
+  "door": {
+   "x": 2359.85,
+   "y": 2541.87,
+   "z": 47.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 389,
+  "tier": 1,
+  "region": "county",
+  "label": "Senora Way 4",
+  "door": {
+   "x": 2363.54,
+   "y": 2555.92,
+   "z": 46.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 390,
+  "tier": 1,
+  "region": "county",
+  "label": "Smoke Tree Rd 1",
+  "door": {
+   "x": 2167.8,
+   "y": 3331.5,
+   "z": 46.47
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 391,
+  "tier": 1,
+  "region": "county",
+  "label": "Smoke Tree Rd 2",
+  "door": {
+   "x": 2200.96,
+   "y": 3318.13,
+   "z": 46.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 392,
+  "tier": 1,
+  "region": "county",
+  "label": "Smoke Tree Rd 3",
+  "door": {
+   "x": 2389.28,
+   "y": 3309.85,
+   "z": 47.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 393,
+  "tier": 1,
+  "region": "county",
+  "label": "Smoke Tree Rd 4",
+  "door": {
+   "x": 2389.58,
+   "y": 3341.42,
+   "z": 47.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 394,
+  "tier": 1,
+  "region": "county",
+  "label": "Union Rd 1",
+  "door": {
+   "x": 2451.97,
+   "y": 4968.9,
+   "z": 46.57
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 395,
+  "tier": 1,
+  "region": "county",
+  "label": "Zancudo Ave 1",
+  "door": {
+   "x": 1827.13,
+   "y": 3729.3,
+   "z": 33.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 396,
+  "tier": 1,
+  "region": "county",
+  "label": "Zancudo Ave 2",
+  "door": {
+   "x": 1779.36,
+   "y": 3640.83,
+   "z": 34.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 397,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 1",
+  "door": {
+   "x": -1085.83,
+   "y": -1503.89,
+   "z": 5.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 398,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 10",
+  "door": {
+   "x": -1070.1,
+   "y": -1653.52,
+   "z": 3.93
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 399,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 2",
+  "door": {
+   "x": -1086.11,
+   "y": -1492.28,
+   "z": 5.12
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 400,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 3",
+  "door": {
+   "x": -1101.82,
+   "y": -1492.45,
+   "z": 4.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 401,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 4",
+  "door": {
+   "x": -1110.67,
+   "y": -1498.62,
+   "z": 4.2
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 402,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 5",
+  "door": {
+   "x": -1116.38,
+   "y": -1506.18,
+   "z": 3.94
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 403,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 6",
+  "door": {
+   "x": -1069.67,
+   "y": -1514.93,
+   "z": 4.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 404,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 7",
+  "door": {
+   "x": -1032.24,
+   "y": -1582.8,
+   "z": 4.72
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 405,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 8",
+  "door": {
+   "x": -1098.26,
+   "y": -1679.01,
+   "z": 3.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 406,
+  "tier": 2,
+  "region": "city",
+  "label": "Bay City Ave 9",
+  "door": {
+   "x": -1097.41,
+   "y": -1673.04,
+   "z": 8.39
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 407,
+  "tier": 2,
+  "region": "city",
+  "label": "Bridge St 1",
+  "door": {
+   "x": 1100.71,
+   "y": -411.34,
+   "z": 67.56
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 408,
+  "tier": 2,
+  "region": "city",
+  "label": "Bridge St 2",
+  "door": {
+   "x": 1099.57,
+   "y": -438.43,
+   "z": 67.79
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 409,
+  "tier": 2,
+  "region": "city",
+  "label": "Bridge St 3",
+  "door": {
+   "x": 1098.68,
+   "y": -464.57,
+   "z": 67.32
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 410,
+  "tier": 2,
+  "region": "city",
+  "label": "Bridge St 4",
+  "door": {
+   "x": 1090.41,
+   "y": -484.43,
+   "z": 65.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 411,
+  "tier": 2,
+  "region": "city",
+  "label": "Bridge St 5",
+  "door": {
+   "x": 1046.37,
+   "y": -498.0,
+   "z": 64.08
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 412,
+  "tier": 2,
+  "region": "city",
+  "label": "Bridge St 6",
+  "door": {
+   "x": 1051.57,
+   "y": -470.53,
+   "z": 63.9
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 413,
+  "tier": 2,
+  "region": "city",
+  "label": "Bridge St 7",
+  "door": {
+   "x": 1056.18,
+   "y": -448.91,
+   "z": 66.26
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 414,
+  "tier": 2,
+  "region": "city",
+  "label": "Bridge St 8",
+  "door": {
+   "x": 1061.02,
+   "y": -378.75,
+   "z": 68.23
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 415,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 1",
+  "door": {
+   "x": -1750.64,
+   "y": -697.34,
+   "z": 10.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 416,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 10",
+  "door": {
+   "x": -1917.72,
+   "y": -558.74,
+   "z": 11.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 417,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 11",
+  "door": {
+   "x": -1918.45,
+   "y": -542.56,
+   "z": 11.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 418,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 12",
+  "door": {
+   "x": -1944.63,
+   "y": -527.65,
+   "z": 11.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 419,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 13",
+  "door": {
+   "x": -1949.84,
+   "y": -523.27,
+   "z": 11.84
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 420,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 14",
+  "door": {
+   "x": -1965.64,
+   "y": -509.96,
+   "z": 11.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 421,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 15",
+  "door": {
+   "x": -1961.15,
+   "y": -513.46,
+   "z": 11.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 422,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 16",
+  "door": {
+   "x": -1977.63,
+   "y": -508.95,
+   "z": 11.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 423,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 2",
+  "door": {
+   "x": -1770.76,
+   "y": -677.7,
+   "z": 10.39
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 424,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 3",
+  "door": {
+   "x": -1869.5,
+   "y": -590.61,
+   "z": 11.86
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 425,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 4",
+  "door": {
+   "x": -1865.02,
+   "y": -594.38,
+   "z": 11.84
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 426,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 5",
+  "door": {
+   "x": -1871.31,
+   "y": -589.13,
+   "z": 11.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 427,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 6",
+  "door": {
+   "x": -1877.07,
+   "y": -584.4,
+   "z": 11.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 428,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 7",
+  "door": {
+   "x": -1882.97,
+   "y": -578.45,
+   "z": 11.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 429,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 8",
+  "door": {
+   "x": -1901.44,
+   "y": -586.12,
+   "z": 11.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 430,
+  "tier": 2,
+  "region": "city",
+  "label": "Del Perro Fwy 9",
+  "door": {
+   "x": -1898.5,
+   "y": -572.41,
+   "z": 11.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 431,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 1",
+  "door": {
+   "x": 1241.99,
+   "y": -565.69,
+   "z": 69.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 432,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 10",
+  "door": {
+   "x": 1266.02,
+   "y": -458.1,
+   "z": 70.52
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 433,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 11",
+  "door": {
+   "x": 1262.53,
+   "y": -429.83,
+   "z": 70.01
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 434,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 2",
+  "door": {
+   "x": 1241.38,
+   "y": -601.7,
+   "z": 69.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 435,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 3",
+  "door": {
+   "x": 1251.2,
+   "y": -621.31,
+   "z": 69.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 436,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 4",
+  "door": {
+   "x": 1265.51,
+   "y": -648.17,
+   "z": 67.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 437,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 5",
+  "door": {
+   "x": 1271.05,
+   "y": -683.56,
+   "z": 66.03
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 438,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 6",
+  "door": {
+   "x": 1265.37,
+   "y": -703.04,
+   "z": 64.57
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 439,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 7",
+  "door": {
+   "x": 1250.87,
+   "y": -515.61,
+   "z": 69.35
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 440,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 8",
+  "door": {
+   "x": 1251.77,
+   "y": -494.21,
+   "z": 69.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 441,
+  "tier": 2,
+  "region": "city",
+  "label": "East Mirror Dr 9",
+  "door": {
+   "x": 1260.26,
+   "y": -479.69,
+   "z": 70.19
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 442,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 1",
+  "door": {
+   "x": -989.29,
+   "y": -989.61,
+   "z": 2.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 443,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 10",
+  "door": {
+   "x": -1104.2,
+   "y": -1059.51,
+   "z": 2.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 444,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 11",
+  "door": {
+   "x": -1114.4,
+   "y": -1068.67,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 445,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 12",
+  "door": {
+   "x": -1122.21,
+   "y": -1046.29,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 446,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 13",
+  "door": {
+   "x": -1161.19,
+   "y": -1099.9,
+   "z": 2.22
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 447,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 2",
+  "door": {
+   "x": -986.55,
+   "y": -981.58,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 448,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 3",
+  "door": {
+   "x": -1007.17,
+   "y": -989.55,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 449,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 4",
+  "door": {
+   "x": -1008.43,
+   "y": -1015.21,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 450,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 5",
+  "door": {
+   "x": -1023.35,
+   "y": -998.03,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 451,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 6",
+  "door": {
+   "x": -1022.2,
+   "y": -1022.96,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 452,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 7",
+  "door": {
+   "x": -1041.84,
+   "y": -1025.52,
+   "z": 2.57
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 453,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 8",
+  "door": {
+   "x": -1081.02,
+   "y": -1036.23,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 454,
+  "tier": 2,
+  "region": "city",
+  "label": "Imagination Ct 9",
+  "door": {
+   "x": -1108.23,
+   "y": -1041.75,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 455,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 1",
+  "door": {
+   "x": -1068.83,
+   "y": -1162.28,
+   "z": 2.16
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 456,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 10",
+  "door": {
+   "x": -970.17,
+   "y": -1093.0,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 457,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 11",
+  "door": {
+   "x": -959.7,
+   "y": -1109.71,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 458,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 12",
+  "door": {
+   "x": -948.51,
+   "y": -1107.55,
+   "z": 2.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 459,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 13",
+  "door": {
+   "x": -952.61,
+   "y": -1077.65,
+   "z": 2.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 460,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 14",
+  "door": {
+   "x": -938.65,
+   "y": -1087.9,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 461,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 15",
+  "door": {
+   "x": -942.98,
+   "y": -1075.61,
+   "z": 2.74
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 462,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 2",
+  "door": {
+   "x": -1063.78,
+   "y": -1159.97,
+   "z": 2.55,
+   "w": 210.36
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 463,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 3",
+  "door": {
+   "x": -1046.19,
+   "y": -1159.91,
+   "z": 2.16
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 464,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 4",
+  "door": {
+   "x": -1034.75,
+   "y": -1147.16,
+   "z": 2.16
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 465,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 5",
+  "door": {
+   "x": -1024.84,
+   "y": -1139.31,
+   "z": 2.75,
+   "w": 213.84
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 466,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 6",
+  "door": {
+   "x": -1040.2,
+   "y": -1136.01,
+   "z": 2.16
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 467,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 7",
+  "door": {
+   "x": -1074.07,
+   "y": -1152.56,
+   "z": 2.16,
+   "w": 118.65
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 468,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 8",
+  "door": {
+   "x": -977.73,
+   "y": -1108.06,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 469,
+  "tier": 2,
+  "region": "city",
+  "label": "Invention Ct 9",
+  "door": {
+   "x": -992.15,
+   "y": -1103.73,
+   "z": 2.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 470,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 1",
+  "door": {
+   "x": -1788.07,
+   "y": -672.04,
+   "z": 10.65
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 471,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 10",
+  "door": {
+   "x": -1075.41,
+   "y": -1645.44,
+   "z": 4.02
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 472,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 11",
+  "door": {
+   "x": -1093.65,
+   "y": -1608.28,
+   "z": 8.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 473,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 2",
+  "door": {
+   "x": -1793.45,
+   "y": -663.9,
+   "z": 10.6
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 474,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 3",
+  "door": {
+   "x": -1816.83,
+   "y": -636.73,
+   "z": 10.94
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 475,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 4",
+  "door": {
+   "x": -1821.15,
+   "y": -626.84,
+   "z": 11.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 476,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 5",
+  "door": {
+   "x": -1836.5,
+   "y": -631.77,
+   "z": 10.75
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 477,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 6",
+  "door": {
+   "x": -1056.94,
+   "y": -1587.59,
+   "z": 4.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 478,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 7",
+  "door": {
+   "x": -1037.49,
+   "y": -1605.21,
+   "z": 4.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 479,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 8",
+  "door": {
+   "x": -1041.58,
+   "y": -1590.84,
+   "z": 4.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 480,
+  "tier": 2,
+  "region": "city",
+  "label": "Magellan Ave 9",
+  "door": {
+   "x": -1083.16,
+   "y": -1631.58,
+   "z": 4.26
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 481,
+  "tier": 2,
+  "region": "city",
+  "label": "Melanoma St 1",
+  "door": {
+   "x": -1086.9,
+   "y": -1529.95,
+   "z": 4.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 482,
+  "tier": 2,
+  "region": "city",
+  "label": "Melanoma St 2",
+  "door": {
+   "x": -1078.12,
+   "y": -1524.96,
+   "z": 4.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 483,
+  "tier": 2,
+  "region": "city",
+  "label": "Melanoma St 3",
+  "door": {
+   "x": -1058.16,
+   "y": -1539.89,
+   "z": 4.57
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 484,
+  "tier": 2,
+  "region": "city",
+  "label": "Melanoma St 4",
+  "door": {
+   "x": -1066.1,
+   "y": -1545.36,
+   "z": 4.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 485,
+  "tier": 2,
+  "region": "city",
+  "label": "Melanoma St 5",
+  "door": {
+   "x": -1076.85,
+   "y": -1553.93,
+   "z": 4.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 486,
+  "tier": 2,
+  "region": "city",
+  "label": "Melanoma St 6",
+  "door": {
+   "x": -1084.44,
+   "y": -1558.58,
+   "z": 4.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 487,
+  "tier": 2,
+  "region": "city",
+  "label": "Melanoma St 7",
+  "door": {
+   "x": -1114.81,
+   "y": -1577.55,
+   "z": 4.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 488,
+  "tier": 2,
+  "region": "city",
+  "label": "Mirror Park Blvd 1",
+  "door": {
+   "x": 1228.86,
+   "y": -725.41,
+   "z": 60.8
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 489,
+  "tier": 2,
+  "region": "city",
+  "label": "Mirror Park Blvd 2",
+  "door": {
+   "x": 1222.79,
+   "y": -697.04,
+   "z": 60.8
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 490,
+  "tier": 2,
+  "region": "city",
+  "label": "Mirror Park Blvd 3",
+  "door": {
+   "x": 1221.39,
+   "y": -668.83,
+   "z": 63.49
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 491,
+  "tier": 2,
+  "region": "city",
+  "label": "Mirror Park Blvd 4",
+  "door": {
+   "x": 1206.88,
+   "y": -620.22,
+   "z": 66.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 492,
+  "tier": 2,
+  "region": "city",
+  "label": "Mirror Park Blvd 5",
+  "door": {
+   "x": 1203.69,
+   "y": -598.96,
+   "z": 68.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 493,
+  "tier": 2,
+  "region": "city",
+  "label": "Mirror Park Blvd 6",
+  "door": {
+   "x": 1200.84,
+   "y": -575.72,
+   "z": 69.14
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 494,
+  "tier": 2,
+  "region": "city",
+  "label": "Mirror Park Blvd 7",
+  "door": {
+   "x": 1204.48,
+   "y": -557.8,
+   "z": 69.62
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 495,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Ave 1",
+  "door": {
+   "x": 920.01,
+   "y": -570.06,
+   "z": 58.37
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 496,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Ave 2",
+  "door": {
+   "x": 965.34,
+   "y": -542.24,
+   "z": 59.53
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 497,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Ave 3",
+  "door": {
+   "x": 987.96,
+   "y": -526.07,
+   "z": 60.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 498,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Ave 4",
+  "door": {
+   "x": 1006.55,
+   "y": -511.12,
+   "z": 60.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 499,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 1",
+  "door": {
+   "x": 1302.8,
+   "y": -528.49,
+   "z": 71.46
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 500,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 10",
+  "door": {
+   "x": 1301.33,
+   "y": -573.53,
+   "z": 71.73
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 501,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 2",
+  "door": {
+   "x": 1328.17,
+   "y": -535.87,
+   "z": 72.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 502,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 3",
+  "door": {
+   "x": 1347.8,
+   "y": -547.87,
+   "z": 73.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 503,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 4",
+  "door": {
+   "x": 1372.98,
+   "y": -555.5,
+   "z": 74.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 504,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 5",
+  "door": {
+   "x": 1388.53,
+   "y": -569.69,
+   "z": 74.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 505,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 6",
+  "door": {
+   "x": 1386.18,
+   "y": -593.38,
+   "z": 74.49
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 506,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 7",
+  "door": {
+   "x": 1367.3,
+   "y": -606.03,
+   "z": 74.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 507,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 8",
+  "door": {
+   "x": 1341.83,
+   "y": -597.71,
+   "z": 74.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 508,
+  "tier": 2,
+  "region": "city",
+  "label": "Nikola Pl 9",
+  "door": {
+   "x": 1323.54,
+   "y": -582.69,
+   "z": 73.25
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 509,
+  "tier": 2,
+  "region": "city",
+  "label": "Palomino Ave 1",
+  "door": {
+   "x": -1002.18,
+   "y": -1218.45,
+   "z": 5.76
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 510,
+  "tier": 2,
+  "region": "city",
+  "label": "Palomino Ave 2",
+  "door": {
+   "x": -1011.7,
+   "y": -1224.21,
+   "z": 5.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 511,
+  "tier": 2,
+  "region": "city",
+  "label": "Palomino Ave 3",
+  "door": {
+   "x": -1035.55,
+   "y": -1227.89,
+   "z": 6.38
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 512,
+  "tier": 2,
+  "region": "city",
+  "label": "Prosperity St 1",
+  "door": {
+   "x": -986.78,
+   "y": -1199.4,
+   "z": 6.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 513,
+  "tier": 2,
+  "region": "city",
+  "label": "Prosperity St 2",
+  "door": {
+   "x": -1076.33,
+   "y": -1026.96,
+   "z": 4.54,
+   "w": 118.14
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 514,
+  "tier": 2,
+  "region": "city",
+  "label": "Prosperity St 3",
+  "door": {
+   "x": -1064.64,
+   "y": -1057.42,
+   "z": 6.41,
+   "w": 115.35
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 515,
+  "tier": 2,
+  "region": "city",
+  "label": "Prosperity St 4",
+  "door": {
+   "x": -1063.77,
+   "y": -1054.99,
+   "z": 2.15,
+   "w": 120.47
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 516,
+  "tier": 2,
+  "region": "city",
+  "label": "Prosperity St 5",
+  "door": {
+   "x": -1054.07,
+   "y": -1000.2,
+   "z": 6.41,
+   "w": 296.69
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 517,
+  "tier": 2,
+  "region": "city",
+  "label": "Prosperity St 6",
+  "door": {
+   "x": -985.89,
+   "y": -1121.74,
+   "z": 4.55,
+   "w": 297.63
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 518,
+  "tier": 2,
+  "region": "city",
+  "label": "Prosperity St 7",
+  "door": {
+   "x": -869.53,
+   "y": -1103.41,
+   "z": 6.45,
+   "w": 29.2
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 519,
+  "tier": 2,
+  "region": "city",
+  "label": "Prosperity St 8",
+  "door": {
+   "x": -869.07,
+   "y": -1105.48,
+   "z": 2.49,
+   "w": 25.76
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 520,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 1",
+  "door": {
+   "x": 1114.05,
+   "y": -391.22,
+   "z": 68.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 521,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 10",
+  "door": {
+   "x": 967.38,
+   "y": -451.86,
+   "z": 62.79
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 522,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 11",
+  "door": {
+   "x": 944.21,
+   "y": -463.37,
+   "z": 61.4
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 523,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 12",
+  "door": {
+   "x": 922.03,
+   "y": -477.96,
+   "z": 61.08
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 524,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 13",
+  "door": {
+   "x": 906.37,
+   "y": -489.69,
+   "z": 59.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 525,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 14",
+  "door": {
+   "x": 878.67,
+   "y": -498.27,
+   "z": 58.1
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 526,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 15",
+  "door": {
+   "x": 861.86,
+   "y": -509.14,
+   "z": 57.52
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 527,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 16",
+  "door": {
+   "x": 850.31,
+   "y": -532.71,
+   "z": 57.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 528,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 17",
+  "door": {
+   "x": 844.3,
+   "y": -563.34,
+   "z": 57.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 529,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 18",
+  "door": {
+   "x": 861.66,
+   "y": -583.55,
+   "z": 58.16
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 530,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 19",
+  "door": {
+   "x": 886.77,
+   "y": -608.21,
+   "z": 58.45
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 531,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 2",
+  "door": {
+   "x": 1014.6,
+   "y": -469.24,
+   "z": 64.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 532,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 20",
+  "door": {
+   "x": 902.97,
+   "y": -615.59,
+   "z": 58.45
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 533,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 21",
+  "door": {
+   "x": 928.89,
+   "y": -639.78,
+   "z": 58.24
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 534,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 22",
+  "door": {
+   "x": 943.65,
+   "y": -653.62,
+   "z": 58.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 535,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 23",
+  "door": {
+   "x": 960.43,
+   "y": -669.66,
+   "z": 58.45
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 536,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 24",
+  "door": {
+   "x": 970.92,
+   "y": -700.51,
+   "z": 58.48
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 537,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 25",
+  "door": {
+   "x": 979.34,
+   "y": -716.14,
+   "z": 58.22
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 538,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 26",
+  "door": {
+   "x": 997.1,
+   "y": -729.37,
+   "z": 57.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 539,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 3",
+  "door": {
+   "x": 970.12,
+   "y": -502.26,
+   "z": 62.14
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 540,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 4",
+  "door": {
+   "x": 946.01,
+   "y": -518.88,
+   "z": 60.63
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 541,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 5",
+  "door": {
+   "x": 924.35,
+   "y": -526.06,
+   "z": 59.79
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 542,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 6",
+  "door": {
+   "x": 893.17,
+   "y": -540.66,
+   "z": 58.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 543,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 7",
+  "door": {
+   "x": 1029.21,
+   "y": -408.61,
+   "z": 66.14
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 544,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 8",
+  "door": {
+   "x": 1010.47,
+   "y": -423.4,
+   "z": 65.35
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 545,
+  "tier": 2,
+  "region": "city",
+  "label": "West Mirror Drive 9",
+  "door": {
+   "x": 988.01,
+   "y": -433.55,
+   "z": 63.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 546,
+  "tier": 3,
+  "region": "city",
+  "label": "Ace Jones Dr 1",
+  "door": {
+   "x": -1804.86,
+   "y": 437.14,
+   "z": 128.12
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 547,
+  "tier": 3,
+  "region": "city",
+  "label": "Ace Jones Dr 2",
+  "door": {
+   "x": -1539.68,
+   "y": 421.3,
+   "z": 109.53
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 548,
+  "tier": 3,
+  "region": "city",
+  "label": "Ace Jones Dr 3",
+  "door": {
+   "x": -1496.5,
+   "y": 437.38,
+   "z": 112.01
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 549,
+  "tier": 3,
+  "region": "city",
+  "label": "Ace Jones Dr 4",
+  "door": {
+   "x": -1500.36,
+   "y": 522.41,
+   "z": 117.79
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 550,
+  "tier": 3,
+  "region": "city",
+  "label": "Ace Jones Dr 5",
+  "door": {
+   "x": -1454.22,
+   "y": 512.51,
+   "z": 117.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 551,
+  "tier": 3,
+  "region": "city",
+  "label": "Ace Jones Dr 6",
+  "door": {
+   "x": -1452.59,
+   "y": 545.8,
+   "z": 120.3
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 552,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 1",
+  "door": {
+   "x": -1052.02,
+   "y": 431.64,
+   "z": 77.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 553,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 2",
+  "door": {
+   "x": -1009.25,
+   "y": 479.68,
+   "z": 79.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 554,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 3",
+  "door": {
+   "x": -1039.9,
+   "y": 508.07,
+   "z": 84.38
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 555,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 4",
+  "door": {
+   "x": -1007.31,
+   "y": 513.28,
+   "z": 79.11
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 556,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 5",
+  "door": {
+   "x": -987.43,
+   "y": 487.8,
+   "z": 81.78
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 557,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 6",
+  "door": {
+   "x": -967.44,
+   "y": 510.32,
+   "z": 81.58
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 558,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 7",
+  "door": {
+   "x": -950.59,
+   "y": 464.74,
+   "z": 80.8
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 559,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 8",
+  "door": {
+   "x": -971.16,
+   "y": 455.95,
+   "z": 79.81
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 560,
+  "tier": 3,
+  "region": "city",
+  "label": "Cockingend Dr 9",
+  "door": {
+   "x": -968.35,
+   "y": 436.5,
+   "z": 80.57
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 561,
+  "tier": 3,
+  "region": "city",
+  "label": "Cox Way 1",
+  "door": {
+   "x": -516.6,
+   "y": 433.48,
+   "z": 97.36
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 562,
+  "tier": 3,
+  "region": "city",
+  "label": "Cox Way 2",
+  "door": {
+   "x": -500.0,
+   "y": 398.4,
+   "z": 98.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 563,
+  "tier": 3,
+  "region": "city",
+  "label": "Cox Way 3",
+  "door": {
+   "x": -305.19,
+   "y": 431.66,
+   "z": 110.31
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 564,
+  "tier": 3,
+  "region": "city",
+  "label": "Cox Way 4",
+  "door": {
+   "x": -355.81,
+   "y": 422.36,
+   "z": 110.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 565,
+  "tier": 3,
+  "region": "city",
+  "label": "Cox Way 5",
+  "door": {
+   "x": -400.95,
+   "y": 427.46,
+   "z": 111.86
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 566,
+  "tier": 3,
+  "region": "city",
+  "label": "Cox Way 6",
+  "door": {
+   "x": -450.89,
+   "y": 395.62,
+   "z": 104.78
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 567,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 1",
+  "door": {
+   "x": -312.14,
+   "y": 474.67,
+   "z": 111.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 568,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 10",
+  "door": {
+   "x": -477.39,
+   "y": 354.29,
+   "z": 104.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 569,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 11",
+  "door": {
+   "x": -444.28,
+   "y": 343.18,
+   "z": 105.09
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 570,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 12",
+  "door": {
+   "x": -409.39,
+   "y": 341.74,
+   "z": 108.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 571,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 13",
+  "door": {
+   "x": -371.83,
+   "y": 343.4,
+   "z": 109.94
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 572,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 14",
+  "door": {
+   "x": -328.08,
+   "y": 369.68,
+   "z": 110.01
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 573,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 15",
+  "door": {
+   "x": -297.92,
+   "y": 380.36,
+   "z": 112.1
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 574,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 16",
+  "door": {
+   "x": -240.08,
+   "y": 381.64,
+   "z": 111.94
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 575,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 17",
+  "door": {
+   "x": -166.4,
+   "y": 424.43,
+   "z": 111.81
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 576,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 18",
+  "door": {
+   "x": -214.09,
+   "y": 399.88,
+   "z": 111.3
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 577,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 19",
+  "door": {
+   "x": -411.06,
+   "y": 529.18,
+   "z": 122.18,
+   "w": 167.27
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 578,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 2",
+  "door": {
+   "x": -72.84,
+   "y": 427.88,
+   "z": 112.54
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 579,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 20",
+  "door": {
+   "x": -355.93,
+   "y": 469.76,
+   "z": 112.65,
+   "w": 104.28
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 580,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 3",
+  "door": {
+   "x": -349.72,
+   "y": 514.03,
+   "z": 120.15,
+   "w": 316.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 581,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 4",
+  "door": {
+   "x": -386.32,
+   "y": 504.87,
+   "z": 119.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 582,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 5",
+  "door": {
+   "x": -378.13,
+   "y": 548.17,
+   "z": 123.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 583,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 6",
+  "door": {
+   "x": -418.4,
+   "y": 568.19,
+   "z": 124.56,
+   "w": 333.59
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 584,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 7",
+  "door": {
+   "x": -459.23,
+   "y": 537.93,
+   "z": 120.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 585,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 8",
+  "door": {
+   "x": -500.25,
+   "y": 553.71,
+   "z": 119.64,
+   "w": 159.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 586,
+  "tier": 3,
+  "region": "city",
+  "label": "Didion Dr 9",
+  "door": {
+   "x": -475.12,
+   "y": 585.93,
+   "z": 128.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 587,
+  "tier": 3,
+  "region": "city",
+  "label": "Edwood Way 1",
+  "door": {
+   "x": -830.39,
+   "y": 115.14,
+   "z": 56.03
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 588,
+  "tier": 3,
+  "region": "city",
+  "label": "Hangman Ave 1",
+  "door": {
+   "x": -1405.71,
+   "y": 526.92,
+   "z": 123.35
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 589,
+  "tier": 3,
+  "region": "city",
+  "label": "Hangman Ave 2",
+  "door": {
+   "x": -1404.98,
+   "y": 561.7,
+   "z": 124.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 590,
+  "tier": 3,
+  "region": "city",
+  "label": "Hangman Ave 3",
+  "door": {
+   "x": -1366.73,
+   "y": 611.48,
+   "z": 133.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 591,
+  "tier": 3,
+  "region": "city",
+  "label": "Hangman Ave 4",
+  "door": {
+   "x": -1337.45,
+   "y": 606.03,
+   "z": 133.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 592,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 1",
+  "door": {
+   "x": -662.28,
+   "y": 679.15,
+   "z": 153.42
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 593,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 10",
+  "door": {
+   "x": -852.8,
+   "y": 695.31,
+   "z": 148.4
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 594,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 11",
+  "door": {
+   "x": -885.3,
+   "y": 699.74,
+   "z": 150.78
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 595,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 12",
+  "door": {
+   "x": -908.49,
+   "y": 694.59,
+   "z": 150.93,
+   "w": 104.28
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 596,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 13",
+  "door": {
+   "x": -931.45,
+   "y": 691.33,
+   "z": 152.97
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 597,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 14",
+  "door": {
+   "x": -973.88,
+   "y": 684.65,
+   "z": 157.54
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 598,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 15",
+  "door": {
+   "x": -996.84,
+   "y": 681.98,
+   "z": 159.99
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 599,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 16",
+  "door": {
+   "x": -1019.65,
+   "y": 718.62,
+   "z": 163.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 600,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 17",
+  "door": {
+   "x": -1055.92,
+   "y": 761.71,
+   "z": 167.0,
+   "w": 92.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 601,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 18",
+  "door": {
+   "x": -951.28,
+   "y": 682.65,
+   "z": 153.58,
+   "w": 177.85
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 602,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 2",
+  "door": {
+   "x": -700.69,
+   "y": 647.54,
+   "z": 154.68
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 603,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 3",
+  "door": {
+   "x": -668.68,
+   "y": 638.23,
+   "z": 149.03
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 604,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 4",
+  "door": {
+   "x": -686.69,
+   "y": 596.8,
+   "z": 143.2
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 605,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 5",
+  "door": {
+   "x": -703.89,
+   "y": 589.6,
+   "z": 141.48
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 606,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 6",
+  "door": {
+   "x": -732.64,
+   "y": 594.57,
+   "z": 141.45
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 607,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 7",
+  "door": {
+   "x": -752.16,
+   "y": 620.4,
+   "z": 141.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 608,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 8",
+  "door": {
+   "x": -764.95,
+   "y": 650.79,
+   "z": 145.1
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 609,
+  "tier": 3,
+  "region": "city",
+  "label": "Hillcrest Ave 9",
+  "door": {
+   "x": -819.4,
+   "y": 696.92,
+   "z": 147.61
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 610,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 1",
+  "door": {
+   "x": -476.57,
+   "y": 648.13,
+   "z": 143.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 611,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 10",
+  "door": {
+   "x": -189.38,
+   "y": 617.55,
+   "z": 199.08
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 612,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 11",
+  "door": {
+   "x": -126.78,
+   "y": 588.76,
+   "z": 204.12
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 613,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 2",
+  "door": {
+   "x": -445.74,
+   "y": 686.16,
+   "z": 152.45
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 614,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 3",
+  "door": {
+   "x": -400.23,
+   "y": 665.49,
+   "z": 163.33
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 615,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 4",
+  "door": {
+   "x": -340.76,
+   "y": 626.03,
+   "z": 170.86
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 616,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 5",
+  "door": {
+   "x": -353.27,
+   "y": 667.52,
+   "z": 168.58
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 617,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 6",
+  "door": {
+   "x": -308.28,
+   "y": 643.01,
+   "z": 175.63
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 618,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 7",
+  "door": {
+   "x": -293.36,
+   "y": 601.32,
+   "z": 181.08
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 619,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 8",
+  "door": {
+   "x": -257.44,
+   "y": 632.61,
+   "z": 187.32
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 620,
+  "tier": 3,
+  "region": "city",
+  "label": "Kimble Hill Dr 9",
+  "door": {
+   "x": -232.47,
+   "y": 589.01,
+   "z": 189.94
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 621,
+  "tier": 3,
+  "region": "city",
+  "label": "Lake Vinewood Dr 1",
+  "door": {
+   "x": 228.73,
+   "y": 765.82,
+   "z": 204.98
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 622,
+  "tier": 3,
+  "region": "city",
+  "label": "Lake Vinewood Est 1",
+  "door": {
+   "x": -112.97,
+   "y": 986.11,
+   "z": 235.75
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 623,
+  "tier": 3,
+  "region": "city",
+  "label": "Lake Vinewood Est 2",
+  "door": {
+   "x": -151.73,
+   "y": 910.68,
+   "z": 235.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 624,
+  "tier": 3,
+  "region": "city",
+  "label": "Lake Vinewood Est 3",
+  "door": {
+   "x": -85.69,
+   "y": 834.89,
+   "z": 235.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 625,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 1",
+  "door": {
+   "x": -1413.39,
+   "y": 462.5,
+   "z": 108.75
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 626,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 10",
+  "door": {
+   "x": -1122.73,
+   "y": 485.76,
+   "z": 81.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 627,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 11",
+  "door": {
+   "x": -1087.87,
+   "y": 479.27,
+   "z": 77.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 628,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 12",
+  "door": {
+   "x": -1094.29,
+   "y": 427.28,
+   "z": 75.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 629,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 2",
+  "door": {
+   "x": -1371.74,
+   "y": 444.17,
+   "z": 105.4
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 630,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 3",
+  "door": {
+   "x": -1343.82,
+   "y": 481.34,
+   "z": 102.31
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 631,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 4",
+  "door": {
+   "x": -1308.05,
+   "y": 449.76,
+   "z": 100.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 632,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 5",
+  "door": {
+   "x": -1294.09,
+   "y": 454.88,
+   "z": 97.09
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 633,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 6",
+  "door": {
+   "x": -1258.8,
+   "y": 447.02,
+   "z": 94.29
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 634,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 7",
+  "door": {
+   "x": -1216.2,
+   "y": 458.77,
+   "z": 91.49
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 635,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 8",
+  "door": {
+   "x": -1174.55,
+   "y": 440.31,
+   "z": 86.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 636,
+  "tier": 3,
+  "region": "city",
+  "label": "Mad Wayne Thunder Dr 9",
+  "door": {
+   "x": -1158.91,
+   "y": 481.43,
+   "z": 85.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 637,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 1",
+  "door": {
+   "x": -519.84,
+   "y": 594.26,
+   "z": 120.34
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 638,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 10",
+  "door": {
+   "x": -536.98,
+   "y": 477.58,
+   "z": 102.75,
+   "w": 235.55
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 639,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 11",
+  "door": {
+   "x": -561.2,
+   "y": 403.05,
+   "z": 101.81
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 640,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 12",
+  "door": {
+   "x": -595.62,
+   "y": 393.21,
+   "z": 101.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 641,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 13",
+  "door": {
+   "x": -615.48,
+   "y": 398.26,
+   "z": 101.63
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 642,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 14",
+  "door": {
+   "x": -526.64,
+   "y": 516.97,
+   "z": 112.94,
+   "w": 226.17
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 643,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 15",
+  "door": {
+   "x": -554.48,
+   "y": 541.26,
+   "z": 110.71,
+   "w": 338.6
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 644,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 2",
+  "door": {
+   "x": -514.81,
+   "y": 628.27,
+   "z": 132.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 645,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 3",
+  "door": {
+   "x": -522.34,
+   "y": 628.54,
+   "z": 137.48
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 646,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 4",
+  "door": {
+   "x": -658.42,
+   "y": 887.01,
+   "z": 228.78
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 647,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 5",
+  "door": {
+   "x": -597.47,
+   "y": 852.08,
+   "z": 210.9
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 648,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 6",
+  "door": {
+   "x": -536.68,
+   "y": 818.17,
+   "z": 197.58
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 649,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 7",
+  "door": {
+   "x": -494.74,
+   "y": 796.45,
+   "z": 183.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 650,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 8",
+  "door": {
+   "x": -495.16,
+   "y": 739.19,
+   "z": 162.53
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 651,
+  "tier": 3,
+  "region": "city",
+  "label": "Milton Rd 9",
+  "door": {
+   "x": -533.06,
+   "y": 708.38,
+   "z": 152.35
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 652,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 1",
+  "door": {
+   "x": -564.39,
+   "y": 684.29,
+   "z": 145.8
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 653,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 10",
+  "door": {
+   "x": -599.45,
+   "y": 806.41,
+   "z": 190.67
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 654,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 2",
+  "door": {
+   "x": -605.8,
+   "y": 673.34,
+   "z": 150.85
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 655,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 3",
+  "door": {
+   "x": -747.14,
+   "y": 808.52,
+   "z": 214.53
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 656,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 4",
+  "door": {
+   "x": -655.38,
+   "y": 803.68,
+   "z": 198.5
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 657,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 5",
+  "door": {
+   "x": -595.13,
+   "y": 780.8,
+   "z": 188.64
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 658,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 6",
+  "door": {
+   "x": -597.34,
+   "y": 763.63,
+   "z": 188.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 659,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 7",
+  "door": {
+   "x": -645.78,
+   "y": 740.5,
+   "z": 173.78
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 660,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 8",
+  "door": {
+   "x": -579.84,
+   "y": 733.57,
+   "z": 183.71
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 661,
+  "tier": 3,
+  "region": "city",
+  "label": "Normandy Dr 9",
+  "door": {
+   "x": -566.37,
+   "y": 761.71,
+   "z": 184.93
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 662,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 1",
+  "door": {
+   "x": -1873.27,
+   "y": 202.11,
+   "z": 84.36
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 663,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 10",
+  "door": {
+   "x": -1974.45,
+   "y": 630.78,
+   "z": 122.54
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 664,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 11",
+  "door": {
+   "x": -1995.78,
+   "y": 590.97,
+   "z": 117.9
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 665,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 12",
+  "door": {
+   "x": -2014.89,
+   "y": 499.86,
+   "z": 107.17
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 666,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 13",
+  "door": {
+   "x": -2011.13,
+   "y": 445.0,
+   "z": 103.02
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 667,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 14",
+  "door": {
+   "x": -2008.49,
+   "y": 367.45,
+   "z": 94.81
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 668,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 15",
+  "door": {
+   "x": -1995.35,
+   "y": 300.75,
+   "z": 91.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 669,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 16",
+  "door": {
+   "x": -1969.87,
+   "y": 246.24,
+   "z": 87.06
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 670,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 17",
+  "door": {
+   "x": -1960.46,
+   "y": 212.33,
+   "z": 86.0
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 671,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 18",
+  "door": {
+   "x": -1931.38,
+   "y": 163.2,
+   "z": 84.0
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 672,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 19",
+  "door": {
+   "x": -1898.58,
+   "y": 132.9,
+   "z": 81.33
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 673,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 2",
+  "door": {
+   "x": -1906.23,
+   "y": 252.64,
+   "z": 86.25
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 674,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 20",
+  "door": {
+   "x": -1861.71,
+   "y": 309.89,
+   "z": 88.37
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 675,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 3",
+  "door": {
+   "x": -1922.34,
+   "y": 298.48,
+   "z": 89.29
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 676,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 4",
+  "door": {
+   "x": -1931.64,
+   "y": 362.53,
+   "z": 93.79
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 677,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 5",
+  "door": {
+   "x": -1941.03,
+   "y": 387.2,
+   "z": 96.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 678,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 6",
+  "door": {
+   "x": -1943.52,
+   "y": 449.48,
+   "z": 102.93
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 679,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 7",
+  "door": {
+   "x": -1937.98,
+   "y": 551.4,
+   "z": 114.83
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 680,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 8",
+  "door": {
+   "x": -1929.08,
+   "y": 595.37,
+   "z": 122.28
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 681,
+  "tier": 3,
+  "region": "city",
+  "label": "North Rockford Dr 9",
+  "door": {
+   "x": -1896.29,
+   "y": 642.39,
+   "z": 130.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 682,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 1",
+  "door": {
+   "x": -997.87,
+   "y": 768.84,
+   "z": 170.92
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 683,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 10",
+  "door": {
+   "x": -1241.4,
+   "y": 673.68,
+   "z": 142.33
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 684,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 11",
+  "door": {
+   "x": -1219.19,
+   "y": 665.68,
+   "z": 143.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 685,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 12",
+  "door": {
+   "x": -1197.36,
+   "y": 693.53,
+   "z": 146.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 686,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 13",
+  "door": {
+   "x": -1165.18,
+   "y": 727.44,
+   "z": 155.11
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 687,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 14",
+  "door": {
+   "x": -1118.13,
+   "y": 762.15,
+   "z": 163.8,
+   "w": 205.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 688,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 15",
+  "door": {
+   "x": -1130.72,
+   "y": 784.39,
+   "z": 163.4,
+   "w": 56.39
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 689,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 16",
+  "door": {
+   "x": -1100.66,
+   "y": 797.07,
+   "z": 166.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 690,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 17",
+  "door": {
+   "x": -1065.02,
+   "y": 772.17,
+   "z": 170.06,
+   "w": 179.03
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 691,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 2",
+  "door": {
+   "x": -972.6,
+   "y": 752.76,
+   "z": 175.88
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 692,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 3",
+  "door": {
+   "x": -962.93,
+   "y": 813.4,
+   "z": 177.16,
+   "w": 0.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 693,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 4",
+  "door": {
+   "x": -912.67,
+   "y": 778.12,
+   "z": 186.42
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 694,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 5",
+  "door": {
+   "x": -867.43,
+   "y": 785.6,
+   "z": 191.43,
+   "w": 182.44
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 695,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 6",
+  "door": {
+   "x": -824.22,
+   "y": 806.72,
+   "z": 202.18
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 696,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 7",
+  "door": {
+   "x": -1277.52,
+   "y": 630.09,
+   "z": 143.26
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 697,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 8",
+  "door": {
+   "x": -1291.59,
+   "y": 649.71,
+   "z": 141.01
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 698,
+  "tier": 3,
+  "region": "city",
+  "label": "North Sheldon Ave 9",
+  "door": {
+   "x": -1248.15,
+   "y": 643.34,
+   "z": 142.16
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 699,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 1",
+  "door": {
+   "x": -824.8,
+   "y": 422.28,
+   "z": 92.12
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 700,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 10",
+  "door": {
+   "x": -580.49,
+   "y": 492.12,
+   "z": 108.9
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 701,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 11",
+  "door": {
+   "x": -595.24,
+   "y": 530.28,
+   "z": 107.41,
+   "w": 13.0
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 702,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 2",
+  "door": {
+   "x": -762.17,
+   "y": 431.19,
+   "z": 100.19,
+   "w": 198.27
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 703,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 3",
+  "door": {
+   "x": -784.62,
+   "y": 459.36,
+   "z": 100.38,
+   "w": 34.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 704,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 4",
+  "door": {
+   "x": -717.99,
+   "y": 449.03,
+   "z": 106.91
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 705,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 5",
+  "door": {
+   "x": -721.24,
+   "y": 490.01,
+   "z": 109.04
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 706,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 6",
+  "door": {
+   "x": -678.96,
+   "y": 511.65,
+   "z": 113.53,
+   "w": 12.05
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 707,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 7",
+  "door": {
+   "x": -667.12,
+   "y": 472.01,
+   "z": 114.14
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 708,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 8",
+  "door": {
+   "x": -641.07,
+   "y": 520.52,
+   "z": 109.88,
+   "w": 9.94
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 709,
+  "tier": 3,
+  "region": "city",
+  "label": "Picture Perfect Drive 9",
+  "door": {
+   "x": -622.84,
+   "y": 489.16,
+   "z": 108.4,
+   "w": 186.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 710,
+  "tier": 3,
+  "region": "city",
+  "label": "Richman St 1",
+  "door": {
+   "x": -1808.23,
+   "y": 333.75,
+   "z": 88.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 711,
+  "tier": 3,
+  "region": "city",
+  "label": "Richman St 2",
+  "door": {
+   "x": -1742.37,
+   "y": 364.82,
+   "z": 88.08
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 712,
+  "tier": 3,
+  "region": "city",
+  "label": "Richman St 3",
+  "door": {
+   "x": -1672.92,
+   "y": 386.35,
+   "z": 88.7
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 713,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 1",
+  "door": {
+   "x": -843.05,
+   "y": 466.65,
+   "z": 87.21
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 714,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 10",
+  "door": {
+   "x": -974.32,
+   "y": 581.82,
+   "z": 103.13
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 715,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 11",
+  "door": {
+   "x": -1022.63,
+   "y": 586.92,
+   "z": 103.43
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 716,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 12",
+  "door": {
+   "x": -1107.52,
+   "y": 594.31,
+   "z": 104.45
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 717,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 13",
+  "door": {
+   "x": -1090.5,
+   "y": 548.4,
+   "z": 103.15
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 718,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 14",
+  "door": {
+   "x": -1125.46,
+   "y": 548.6,
+   "z": 102.57
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 719,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 15",
+  "door": {
+   "x": -1146.5,
+   "y": 545.99,
+   "z": 101.82
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 720,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 16",
+  "door": {
+   "x": -1167.11,
+   "y": 568.03,
+   "z": 101.35
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 721,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 17",
+  "door": {
+   "x": -1193.07,
+   "y": 564.09,
+   "z": 100.34
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 722,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 18",
+  "door": {
+   "x": -1277.67,
+   "y": 497.1,
+   "z": 97.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 723,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 2",
+  "door": {
+   "x": -875.7,
+   "y": 486.17,
+   "z": 87.33
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 724,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 3",
+  "door": {
+   "x": -849.01,
+   "y": 509.23,
+   "z": 90.34
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 725,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 4",
+  "door": {
+   "x": -883.79,
+   "y": 518.07,
+   "z": 91.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 726,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 5",
+  "door": {
+   "x": -873.94,
+   "y": 562.33,
+   "z": 96.14
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 727,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 6",
+  "door": {
+   "x": -907.5,
+   "y": 544.9,
+   "z": 100.2
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 728,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 7",
+  "door": {
+   "x": -904.41,
+   "y": 587.81,
+   "z": 100.66
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 729,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 8",
+  "door": {
+   "x": -924.63,
+   "y": 561.63,
+   "z": 99.95
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 730,
+  "tier": 3,
+  "region": "city",
+  "label": "South Mo Milton Dr 9",
+  "door": {
+   "x": -958.15,
+   "y": 607.02,
+   "z": 106.3
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 731,
+  "tier": 3,
+  "region": "city",
+  "label": "Spanish Ave 1",
+  "door": {
+   "x": -913.54,
+   "y": 108.5,
+   "z": 55.03
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 732,
+  "tier": 3,
+  "region": "city",
+  "label": "Steele Way 1",
+  "door": {
+   "x": -1038.36,
+   "y": 221.74,
+   "z": 63.89
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 733,
+  "tier": 3,
+  "region": "city",
+  "label": "Steele Way 2",
+  "door": {
+   "x": -949.42,
+   "y": 196.72,
+   "z": 67.39
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 734,
+  "tier": 3,
+  "region": "city",
+  "label": "Steele Way 3",
+  "door": {
+   "x": -998.14,
+   "y": 157.87,
+   "z": 61.77
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 735,
+  "tier": 3,
+  "region": "city",
+  "label": "Steele Way 4",
+  "door": {
+   "x": -971.23,
+   "y": 122.23,
+   "z": 56.57
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 736,
+  "tier": 3,
+  "region": "city",
+  "label": "West Eclipse Blvd 1",
+  "door": {
+   "x": -902.46,
+   "y": 191.67,
+   "z": 68.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 737,
+  "tier": 3,
+  "region": "city",
+  "label": "West Eclipse Blvd 2",
+  "door": {
+   "x": -816.82,
+   "y": 178.1,
+   "z": 72.23
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 738,
+  "tier": 3,
+  "region": "city",
+  "label": "Whispymound Dr 1",
+  "door": {
+   "x": 8.63,
+   "y": 540.41,
+   "z": 176.03
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 739,
+  "tier": 3,
+  "region": "city",
+  "label": "Whispymound Dr 2",
+  "door": {
+   "x": 45.97,
+   "y": 555.89,
+   "z": 180.08
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 740,
+  "tier": 3,
+  "region": "city",
+  "label": "Whispymound Dr 3",
+  "door": {
+   "x": 84.99,
+   "y": 561.71,
+   "z": 182.77
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 741,
+  "tier": 3,
+  "region": "city",
+  "label": "Whispymound Dr 4",
+  "door": {
+   "x": 119.37,
+   "y": 564.46,
+   "z": 183.96
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 742,
+  "tier": 3,
+  "region": "city",
+  "label": "Whispymound Dr 5",
+  "door": {
+   "x": 150.84,
+   "y": 555.85,
+   "z": 183.74
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 743,
+  "tier": 3,
+  "region": "city",
+  "label": "Whispymound Dr 6",
+  "door": {
+   "x": 216.34,
+   "y": 620.42,
+   "z": 187.76
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 744,
+  "tier": 3,
+  "region": "city",
+  "label": "Whispymound Dr 7",
+  "door": {
+   "x": 232.14,
+   "y": 672.09,
+   "z": 189.98
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 745,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 1",
+  "door": {
+   "x": 223.48,
+   "y": 514.19,
+   "z": 140.77
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 746,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 10",
+  "door": {
+   "x": 80.09,
+   "y": 486.26,
+   "z": 148.2,
+   "w": 25.28
+  },
+  "src": "qb-houserobbery (GPL-3.0)"
+ },
+ {
+  "id": 747,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 2",
+  "door": {
+   "x": 149.16,
+   "y": 474.69,
+   "z": 142.51
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 748,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 3",
+  "door": {
+   "x": 107.17,
+   "y": 467.23,
+   "z": 147.37
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 749,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 4",
+  "door": {
+   "x": 57.98,
+   "y": 450.17,
+   "z": 147.03,
+   "w": 147.72
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 750,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 5",
+  "door": {
+   "x": -7.57,
+   "y": 468.17,
+   "z": 145.87
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 751,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 6",
+  "door": {
+   "x": -66.52,
+   "y": 490.63,
+   "z": 144.69
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 752,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 7",
+  "door": {
+   "x": -109.9,
+   "y": 502.31,
+   "z": 143.48,
+   "w": 171.41
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 753,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 8",
+  "door": {
+   "x": -175.49,
+   "y": 502.46,
+   "z": 137.42
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 754,
+  "tier": 3,
+  "region": "city",
+  "label": "Wild Oats Dr 9",
+  "door": {
+   "x": -230.23,
+   "y": 487.93,
+   "z": 128.77
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 755,
+  "tier": 3,
+  "region": "county",
+  "label": "Banham Canyon Dr 1",
+  "door": {
+   "x": -2797.7,
+   "y": 1431.39,
+   "z": 100.93
+  },
+  "src": "bl_houserobbery (MIT)"
+ },
+ {
+  "id": 756,
+  "tier": 3,
+  "region": "county",
+  "label": "Buen Vino Rd 1",
+  "door": {
+   "x": -2587.68,
+   "y": 1911.06,
+   "z": 167.02
+  },
+  "src": "bl_houserobbery (MIT)"
+ }
+]

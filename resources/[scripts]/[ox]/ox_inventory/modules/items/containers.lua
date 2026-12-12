@@ -63,4 +63,11 @@ setContainerProperties('pizzabox', {
 	whitelist = { 'pizza' }
 })
 
+-- zro-crimes house robberies: the duffel holds loot, not other bags or the big carry items
+setContainerProperties('burglar_bag', {
+	slots = 12,
+	maxWeight = 30000,
+	blacklist = { 'burglar_bag', 'flatscreen_tv', 'painting', 'speaker_stolen', 'microwave', 'golf_clubs', 'signed_guitar', 'small_safe' }
+})
+
 return containers

@@ -1,0 +1,1715 @@
+{
+  "trailer": {
+    "spots": [
+      {
+        "type": "drawer",
+        "x": 5.24,
+        "y": 2.12,
+        "z": 1.9,
+        "h": 180.0,
+        "src": "md-houserobberies"
+      },
+      {
+        "type": "cabinet",
+        "x": 2.61,
+        "y": -0.61,
+        "z": 2.9,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "label": "Search the counter"
+      },
+      {
+        "type": "cabinet",
+        "x": -5.05,
+        "y": 1.85,
+        "z": 1.9,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "prop": "prop_rub_cabinet01"
+      },
+      {
+        "type": "cabinet",
+        "x": 0.79,
+        "y": 2.05,
+        "z": 1.9,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "prop": "prop_rub_cabinet01"
+      },
+      {
+        "type": "drawer",
+        "x": 4.37,
+        "y": -1.92,
+        "z": 1.9,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "prop": "v_ret_ml_tablea",
+        "label": "Search the table"
+      }
+    ],
+    "owner": {
+      "x": 4.0,
+      "y": 0.0,
+      "z": 3.0,
+      "h": 0.0,
+      "src": "md-houserobberies"
+    }
+  },
+  "lester": {
+    "spots": [
+      {
+        "type": "cabinet",
+        "x": 2.72,
+        "y": -2.73,
+        "z": 0.11,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "prop": "prop_rub_cabinet01",
+        "tz": 0.6
+      },
+      {
+        "type": "cabinet",
+        "x": 3.72,
+        "y": 5.9,
+        "z": 0.11,
+        "h": 0.0,
+        "src": "md-houserobberies",
+        "prop": "prop_rub_cabinet01",
+        "tz": 0.6
+      },
+      {
+        "type": "jewelry",
+        "x": -1.14,
+        "y": 2.75,
+        "z": 1.25,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "ex_office_swag_drugstatue2",
+        "take": true,
+        "item": "statue",
+        "label": "Take the statue"
+      },
+      {
+        "type": "electronics",
+        "x": 4.5,
+        "y": 2.3,
+        "z": 0.11,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "prop_tv_cabinet_05",
+        "label": "Search the TV stand",
+        "tz": 0.6
+      },
+      {
+        "type": "cabinet",
+        "x": -3.5,
+        "y": 4.99,
+        "z": 0.11,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "v_ret_fh_kitchtable",
+        "label": "Search the kitchen",
+        "tz": 0.6
+      }
+    ],
+    "owner": {
+      "x": 1.7,
+      "y": 1.0,
+      "z": 1.0,
+      "h": 0.0,
+      "src": "md-houserobberies"
+    }
+  },
+  "trevor": {
+    "spots": [
+      {
+        "type": "cabinet",
+        "x": -1.38,
+        "y": -3.08,
+        "z": 2.33,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "label": "Search the kitchen"
+      },
+      {
+        "type": "cabinet",
+        "x": -4.44,
+        "y": -1.02,
+        "z": 2.33,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "label": "Search the kitchen"
+      },
+      {
+        "type": "wardrobe",
+        "x": 5.17,
+        "y": -3.01,
+        "z": 1.57,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "v_res_m_armoire",
+        "tz": 0.8
+      },
+      {
+        "type": "big",
+        "x": -6.37,
+        "y": 4.02,
+        "z": 2.7,
+        "h": 0.0,
+        "src": "md-houserobberies",
+        "prop": "prop_tv_flat_01_screen",
+        "take": true,
+        "item": "flatscreen_tv",
+        "label": "Take the TV"
+      },
+      {
+        "type": "big",
+        "x": -0.87,
+        "y": 3.0,
+        "z": 2.6,
+        "h": 270.0,
+        "src": "md-houserobberies",
+        "prop": "apa_p_h_acc_artwallm_01",
+        "take": true,
+        "item": "painting",
+        "label": "Take the painting"
+      },
+      {
+        "type": "big",
+        "x": -9.11,
+        "y": -0.02,
+        "z": 2.5,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "apa_p_h_acc_artwallm_03",
+        "take": true,
+        "item": "painting",
+        "label": "Take the painting"
+      }
+    ],
+    "owner": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": 3.0,
+      "h": 0.0,
+      "src": "md-houserobberies"
+    }
+  },
+  "midapart": {
+    "spots": [
+      {
+        "type": "drawer",
+        "x": 4.15,
+        "y": 7.82,
+        "z": 1.0,
+        "h": 180.0,
+        "src": "qb-houserobbery (GPL-3.0)",
+        "label": "Search the bedside cabinet"
+      },
+      {
+        "type": "wardrobe",
+        "x": 5.95,
+        "y": 9.34,
+        "z": 1.0,
+        "h": 180.0,
+        "src": "qb-houserobbery (GPL-3.0)",
+        "label": "Search the closet"
+      },
+      {
+        "type": "cabinet",
+        "x": -1.03,
+        "y": 0.78,
+        "z": 1.0,
+        "h": 180.0,
+        "src": "qb-houserobbery (GPL-3.0)",
+        "label": "Search the kitchen cabinets"
+      },
+      {
+        "type": "drawer",
+        "x": 6.904,
+        "y": 3.987,
+        "z": 1.0,
+        "h": 180.0,
+        "src": "qb-houserobbery (GPL-3.0)",
+        "label": "Search the chest"
+      },
+      {
+        "type": "cabinet",
+        "x": -2.2,
+        "y": -0.3,
+        "z": 1.0,
+        "h": 180.0,
+        "src": "qb-houserobbery (GPL-3.0)",
+        "label": "Search the kitchen cabinets"
+      },
+      {
+        "type": "cabinet",
+        "x": -4.35,
+        "y": -0.64,
+        "z": 1.0,
+        "h": 180.0,
+        "src": "qb-houserobbery (GPL-3.0)",
+        "label": "Search the shelves"
+      },
+      {
+        "type": "electronics",
+        "x": -6.9,
+        "y": 4.42,
+        "z": 1.0,
+        "h": 180.0,
+        "src": "qb-houserobbery (GPL-3.0)",
+        "label": "Search the TV unit"
+      },
+      {
+        "type": "cabinet",
+        "x": -6.98,
+        "y": 7.91,
+        "z": 1.0,
+        "h": 180.0,
+        "src": "qb-houserobbery (GPL-3.0)",
+        "label": "Search the shelves"
+      },
+      {
+        "type": "cabinet",
+        "x": 2.76,
+        "y": -0.6,
+        "z": 0.06,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "prop_disp_cabinet_01",
+        "label": "Search the display cabinet",
+        "tz": 0.7
+      },
+      {
+        "type": "electronics",
+        "x": -3.65,
+        "y": 6.69,
+        "z": 0.6,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "xm_prop_x17_computer_01",
+        "take": true,
+        "label": "Take the computer"
+      },
+      {
+        "type": "jewelry",
+        "x": 1.69,
+        "y": 9.75,
+        "z": 0.55,
+        "h": 180.0,
+        "src": "md-houserobberies"
+      },
+      {
+        "type": "drawer",
+        "x": 5.87,
+        "y": -4.55,
+        "z": 0.06,
+        "h": 270.0,
+        "src": "md-houserobberies",
+        "prop": "apa_mp_h_bed_chestdrawer_02",
+        "tz": 0.6
+      },
+      {
+        "type": "cabinet",
+        "x": -0.47,
+        "y": -0.59,
+        "z": 1.04,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "label": "Search the counter"
+      },
+      {
+        "type": "cabinet",
+        "x": -5.79,
+        "y": 1.3,
+        "z": 0.82,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "label": "Search the counter"
+      },
+      {
+        "type": "jewelry",
+        "x": 0.47,
+        "y": 1.49,
+        "z": 0.98,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "hei_prop_drug_statue_01",
+        "take": true,
+        "item": "statue",
+        "label": "Take the statue"
+      }
+    ],
+    "owner": {
+      "x": 2.3,
+      "y": 0.0,
+      "z": 1.0,
+      "h": 0.0,
+      "src": "md-houserobberies"
+    }
+  },
+  "motel_modern": {
+    "spots": [
+      {
+        "type": "cabinet",
+        "x": 0.06,
+        "y": 1.98,
+        "z": 0.64,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "label": "Search the kitchenette"
+      },
+      {
+        "type": "big",
+        "x": -0.6,
+        "y": -3.76,
+        "z": 0.17,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "prop": "prop_speaker_01",
+        "take": true,
+        "item": "speaker_stolen",
+        "label": "Take the speaker",
+        "tz": 0.5
+      },
+      {
+        "type": "big",
+        "x": -6.5,
+        "y": 2.85,
+        "z": 1.92,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "apa_p_h_acc_artwallm_03",
+        "take": true,
+        "item": "painting",
+        "label": "Take the painting"
+      },
+      {
+        "type": "big",
+        "x": -6.5,
+        "y": -2.38,
+        "z": 1.93,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "apa_p_h_acc_artwallm_04",
+        "take": true,
+        "item": "painting",
+        "label": "Take the painting"
+      },
+      {
+        "type": "jewelry",
+        "x": -5.9,
+        "y": -1.52,
+        "z": 0.8,
+        "h": 270.0,
+        "src": "md-houserobberies",
+        "prop": "hei_prop_drug_statue_01",
+        "take": true,
+        "item": "statue",
+        "label": "Take the statue"
+      },
+      {
+        "type": "jewelry",
+        "x": -5.96,
+        "y": 1.82,
+        "z": 0.8,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "hei_prop_drug_statue_01",
+        "take": true,
+        "item": "statue",
+        "label": "Take the statue"
+      }
+    ],
+    "owner": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 1.5,
+      "h": 0.0,
+      "src": "md-houserobberies"
+    }
+  },
+  "michael": {
+    "spots": [
+      {
+        "type": "cabinet",
+        "x": 7.7,
+        "y": 5.91,
+        "z": 10.3,
+        "h": 0.0,
+        "src": "md-houserobberies",
+        "label": "Search the kitchen"
+      },
+      {
+        "type": "jewelry",
+        "x": -0.01,
+        "y": 6.06,
+        "z": 8.91,
+        "h": 270.0,
+        "src": "md-houserobberies",
+        "prop": "hei_prop_hei_bust_01",
+        "take": true,
+        "item": "statue",
+        "label": "Take the bust"
+      },
+      {
+        "type": "big",
+        "x": 2.8,
+        "y": 0.7,
+        "z": 14.6,
+        "h": 270.0,
+        "src": "md-houserobberies",
+        "prop": "apa_p_h_acc_artwalll_02",
+        "take": true,
+        "item": "painting",
+        "label": "Take the painting"
+      },
+      {
+        "type": "jewelry",
+        "x": 3.61,
+        "y": 6.03,
+        "z": 10.37,
+        "h": 90.0,
+        "src": "md-houserobberies",
+        "prop": "hei_prop_drug_statue_01",
+        "take": true,
+        "item": "statue",
+        "label": "Take the statue"
+      },
+      {
+        "type": "jewelry",
+        "x": -6.13,
+        "y": 2.25,
+        "z": 13.9,
+        "h": 330.0,
+        "src": "md-houserobberies",
+        "prop": "prop_j_disptray_03",
+        "take": true,
+        "label": "Take the jewelry tray"
+      },
+      {
+        "type": "big",
+        "x": -5.47,
+        "y": -9.05,
+        "z": 14.5,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "prop": "apa_p_h_acc_artwalls_03",
+        "take": true,
+        "item": "painting",
+        "label": "Take the painting"
+      },
+      {
+        "type": "safe",
+        "x": -2.77,
+        "y": 3.12,
+        "z": 13.5,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "prop": "p_v_43_safe_s",
+        "tz": 0.5
+      },
+      {
+        "type": "electronics",
+        "x": 0.03,
+        "y": -8.75,
+        "z": 9.6,
+        "h": 180.0,
+        "src": "md-houserobberies",
+        "prop": "xm_prop_base_staff_desk_01",
+        "label": "Search the desk",
+        "tz": 0.6
+      },
+      {
+        "type": "big",
+        "x": 0.76,
+        "y": 1.8,
+        "z": 11.0,
+        "h": 0.0,
+        "src": "md-houserobberies",
+        "prop": "prop_tv_flat_01_screen",
+        "take": true,
+        "item": "flatscreen_tv",
+        "label": "Take the TV"
+      },
+      {
+        "type": "wardrobe",
+        "x": 3.43,
+        "y": -2.15,
+        "z": 13.5,
+        "h": 0.0,
+        "src": "md-houserobberies",
+        "prop": "v_res_m_armoire",
+        "tz": 0.8
+      }
+    ],
+    "owner": {
+      "x": -8.0,
+      "y": 1.0,
+      "z": 14.5,
+      "h": 0.0,
+      "src": "md-houserobberies"
+    }
+  },
+  "lowapt": {
+    "spots": [
+      {
+        "type": "cabinet",
+        "x": 4.801,
+        "y": 1.27,
+        "z": 0.009,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Check the fridge",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "cabinet",
+        "x": 2.381,
+        "y": 3.73,
+        "z": 0.009,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the kitchen cabinets",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "drawer",
+        "x": 1.091,
+        "y": -5.33,
+        "z": -0.641,
+        "h": 0.0,
+        "tz": 1.2,
+        "label": "Look under the bed",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "electronics",
+        "x": -4.709,
+        "y": 3.47,
+        "z": -0.141,
+        "h": 0.0,
+        "tz": 1.05,
+        "label": "Search the TV stand",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "jewelry",
+        "x": -0.059,
+        "y": -3.23,
+        "z": -0.441,
+        "h": 0.0,
+        "tz": 1.35,
+        "label": "Search the dresser",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "wardrobe",
+        "x": -1.709,
+        "y": -5.68,
+        "z": 0.209,
+        "h": 0.0,
+        "tz": 0.7,
+        "label": "Search the closet",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "drawer",
+        "x": 4.511,
+        "y": -0.64,
+        "z": -0.001,
+        "h": 0.0,
+        "tz": 0.91,
+        "label": "Search the drawers",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": -4.449,
+        "y": 2.98,
+        "z": -0.001,
+        "h": 0.0,
+        "tz": 0.91,
+        "label": "Search the shelves",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "big",
+        "x": 1.231,
+        "y": -3.03,
+        "z": -0.281,
+        "h": 0.0,
+        "tz": 1.19,
+        "label": "Take the TV",
+        "item": "flatscreen_tv",
+        "take": true,
+        "hide": "prop_tv_flat_03",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "electronics",
+        "x": 1.831,
+        "y": -3.03,
+        "z": -0.291,
+        "h": 0.0,
+        "tz": 1.2,
+        "label": "Take the console",
+        "item": "gameconsole",
+        "take": true,
+        "hide": "prop_console_01",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "big",
+        "x": 1.901,
+        "y": 4.13,
+        "z": 0.209,
+        "h": 0.0,
+        "tz": 0.7,
+        "label": "Take the boombox",
+        "item": "speaker_stolen",
+        "take": true,
+        "hide": "prop_boombox_01",
+        "src": "bl_houserobbery (MIT)"
+      }
+    ],
+    "owner": {
+      "x": 2.171,
+      "y": 2.6,
+      "z": 0.999,
+      "h": 186.71
+    },
+    "panel": {
+      "x": 2.681,
+      "y": -3.94,
+      "z": 0.499
+    },
+    "bed": {
+      "x": 0.88,
+      "y": -5.32,
+      "z": -0.26,
+      "h": 270.0
+    },
+    "bedAnim": {
+      "dict": "amb@lo_res_idles@",
+      "clip": "lying_face_up_lo_res_base"
+    }
+  },
+  "midapt": {
+    "spots": [
+      {
+        "type": "cabinet",
+        "x": -1.119,
+        "y": -2.415,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the kitchen",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": -7.559,
+        "y": -1.055,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the cabinet",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": -8.669,
+        "y": -3.885,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the shelves",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "electronics",
+        "x": -2.259,
+        "y": 3.805,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the TV unit",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "drawer",
+        "x": -5.299,
+        "y": 1.845,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the side table",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": -6.579,
+        "y": 4.265,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the bookcase",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "drawer",
+        "x": -8.919,
+        "y": 4.075,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the drawers",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": -8.959,
+        "y": 1.415,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the cabinet",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "wardrobe",
+        "x": 3.861,
+        "y": 0.065,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the wardrobe",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "jewelry",
+        "x": 4.041,
+        "y": 5.535,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the dresser",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "drawer",
+        "x": 2.091,
+        "y": 4.245,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the nightstand",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "drawer",
+        "x": 0.231,
+        "y": 5.125,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the drawers",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      }
+    ],
+    "owner": {
+      "x": -2.769,
+      "y": 1.795,
+      "z": 0.996,
+      "h": 180.0
+    },
+    "panel": {
+      "x": -1.929,
+      "y": -11.805,
+      "z": 0.496
+    },
+    "bed": {
+      "x": 2.53,
+      "y": 3.15,
+      "z": 0.46,
+      "h": 90.0
+    },
+    "bedAnim": {
+      "dict": "amb@lo_res_idles@",
+      "clip": "lying_face_up_lo_res_base"
+    }
+  },
+  "stilt_wildoats": {
+    "spots": [
+      {
+        "type": "cabinet",
+        "x": -0.924,
+        "y": 9.326,
+        "z": 0.206,
+        "h": 0.0,
+        "tz": 0.7,
+        "label": "Search the kitchen",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": 1.106,
+        "y": 7.636,
+        "z": 0.206,
+        "h": 0.0,
+        "tz": 0.7,
+        "label": "Search the kitchen",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "drawer",
+        "x": -1.734,
+        "y": 0.386,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 1.08,
+        "label": "Search the side table",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "electronics",
+        "x": 6.286,
+        "y": -4.004,
+        "z": -0.174,
+        "h": 0.0,
+        "tz": 0.91,
+        "label": "Search the TV unit",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": 4.846,
+        "y": 0.596,
+        "z": -0.004,
+        "h": 0.0,
+        "tz": 0.91,
+        "label": "Search the bookcase",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "wardrobe",
+        "x": -1.034,
+        "y": -4.314,
+        "z": -3.594,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the wardrobe",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "jewelry",
+        "x": 6.426,
+        "y": -4.474,
+        "z": -3.574,
+        "h": 0.0,
+        "tz": 0.88,
+        "label": "Search the dresser",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "drawer",
+        "x": 1.886,
+        "y": 1.356,
+        "z": -3.604,
+        "h": 0.0,
+        "tz": 0.91,
+        "label": "Search the nightstand",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": 3.576,
+        "y": 8.886,
+        "z": -3.594,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the bathroom cabinet",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "safe",
+        "x": -3.424,
+        "y": 13.926,
+        "z": -7.404,
+        "h": 180.0,
+        "tz": 0.0,
+        "prop": "p_v_43_safe_s",
+        "ground": true,
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "electronics",
+        "x": -5.164,
+        "y": 9.586,
+        "z": -7.404,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the desk",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "drawer",
+        "x": -0.724,
+        "y": 4.646,
+        "z": -7.404,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the drawers",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "cabinet",
+        "x": -4.744,
+        "y": 7.146,
+        "z": -7.404,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the shelves",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      },
+      {
+        "type": "wardrobe",
+        "x": -6.504,
+        "y": 5.556,
+        "z": -7.404,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the closet",
+        "src": "qbx_houserobbery (GPL-3.0)"
+      }
+    ],
+    "owner": {
+      "x": 3.286,
+      "y": 3.006,
+      "z": 1.006,
+      "h": 90.0
+    }
+  },
+  "stilt_hillcrest": {
+    "spots": [
+      {
+        "type": "electronics",
+        "x": -8.543,
+        "y": -10.856,
+        "z": -0.99,
+        "h": 0.0,
+        "tz": 0.9,
+        "label": "Search the TV stand",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "cabinet",
+        "x": -5.443,
+        "y": -7.556,
+        "z": -0.74,
+        "h": 0.0,
+        "tz": 0.65,
+        "label": "Search the bookshelf",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "cabinet",
+        "x": -5.793,
+        "y": -0.406,
+        "z": -0.69,
+        "h": 0.0,
+        "tz": 0.6,
+        "label": "Search the dining cabinet",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "cabinet",
+        "x": 4.507,
+        "y": -6.556,
+        "z": -0.44,
+        "h": 0.0,
+        "tz": 0.35,
+        "label": "Search the kitchen cabinets",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "cabinet",
+        "x": 4.307,
+        "y": -0.856,
+        "z": 0.41,
+        "h": 0.0,
+        "label": "Check the fridge",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "jewelry",
+        "x": -10.443,
+        "y": -2.056,
+        "z": -4.19,
+        "h": 0.0,
+        "label": "Search the bedroom table",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "drawer",
+        "x": -6.043,
+        "y": -10.206,
+        "z": -4.34,
+        "h": 0.0,
+        "tz": 0.1,
+        "label": "Search the nightstand",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "wardrobe",
+        "x": -2.843,
+        "y": -4.456,
+        "z": -4.39,
+        "h": 0.0,
+        "tz": 0.15,
+        "label": "Search the closet",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "cabinet",
+        "x": 4.607,
+        "y": -5.306,
+        "z": -4.39,
+        "h": 0.0,
+        "tz": 0.15,
+        "label": "Search the bathroom cabinet",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "cabinet",
+        "x": 1.907,
+        "y": 3.194,
+        "z": -8.04,
+        "h": 0.0,
+        "tz": 0.25,
+        "label": "Search the office shelf",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "safe",
+        "x": -1.343,
+        "y": 4.994,
+        "z": -8.14,
+        "h": 200.0,
+        "tz": 0.0,
+        "prop": "p_v_43_safe_s",
+        "ground": true,
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "drawer",
+        "x": -2.093,
+        "y": -2.206,
+        "z": -8.14,
+        "h": 0.0,
+        "tz": 0.35,
+        "label": "Search the desk",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "drawer",
+        "x": 8.607,
+        "y": 2.244,
+        "z": -7.94,
+        "h": 0.0,
+        "tz": 0.15,
+        "label": "Search the hallway table",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "jewelry",
+        "x": 2.207,
+        "y": 2.994,
+        "z": -7.39,
+        "h": 0.0,
+        "label": "Check the vases",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "electronics",
+        "x": -2.163,
+        "y": -2.346,
+        "z": -7.89,
+        "h": 0.0,
+        "tz": 0.1,
+        "label": "Take the laptop",
+        "item": "laptop",
+        "take": true,
+        "hide": "prop_laptop_01a",
+        "src": "bl_houserobbery (MIT)"
+      },
+      {
+        "type": "big",
+        "x": 2.817,
+        "y": -1.776,
+        "z": -7.89,
+        "h": 0.0,
+        "tz": 0.1,
+        "label": "Take the stereo",
+        "item": "speaker_stolen",
+        "take": true,
+        "hide": "v_res_mm_audio",
+        "src": "bl_houserobbery (MIT)"
+      }
+    ],
+    "owner": {
+      "x": -2.893,
+      "y": -4.906,
+      "z": 1.0,
+      "h": 200.0
+    },
+    "panel": {
+      "x": 4.257,
+      "y": 0.504,
+      "z": 0.34
+    }
+  },
+  "hl_integrity28": {
+    "spots": [
+      {
+        "x": -11.59,
+        "y": 7.1,
+        "z": -0.2,
+        "type": "wardrobe",
+        "h": 0.0,
+        "tz": 0.8,
+        "label": "Search the wardrobe",
+        "src": "qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 14.56,
+        "y": -1.45,
+        "z": 0.4,
+        "type": "safe",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Safe in the cupboard",
+        "src": "qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -1.08,
+        "y": 15.29,
+        "z": 0.2,
+        "type": "big",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Take the TV",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -5.71,
+        "y": 13.02,
+        "z": -0.16,
+        "type": "drawer",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Search the drawers",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 14.03,
+        "y": -0.11,
+        "z": 0.4,
+        "type": "cabinet",
+        "h": 0.0,
+        "tz": 0.4,
+        "label": "Search the cabinets",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 3.7,
+        "y": 9.09,
+        "z": 0.2,
+        "type": "electronics",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Grab the electronics",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -14.5,
+        "y": 12.29,
+        "z": -0.2,
+        "type": "jewelry",
+        "h": 0.0,
+        "tz": 0.6,
+        "label": "Check the dresser",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      }
+    ],
+    "owner": {
+      "x": -10.48,
+      "y": 13.16,
+      "z": -0.2,
+      "h": 0.0
+    },
+    "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+  },
+  "hl_tinsel42": {
+    "spots": [
+      {
+        "x": 13.07,
+        "y": -2.69,
+        "z": -0.2,
+        "type": "wardrobe",
+        "h": 0.0,
+        "tz": 0.8,
+        "label": "Search the wardrobe",
+        "src": "qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -14.66,
+        "y": -3.75,
+        "z": 0.4,
+        "type": "safe",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Safe in the cupboard",
+        "src": "qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 5.98,
+        "y": -13.96,
+        "z": 0.2,
+        "type": "big",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Take the TV",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 9.53,
+        "y": -10.22,
+        "z": -0.16,
+        "type": "drawer",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Search the drawers",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -13.54,
+        "y": -4.76,
+        "z": 0.4,
+        "type": "cabinet",
+        "h": 0.0,
+        "tz": 0.4,
+        "label": "Search the cabinets",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -0.66,
+        "y": -9.8,
+        "z": 0.2,
+        "type": "electronics",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Grab the electronics",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 17.53,
+        "y": -6.49,
+        "z": -0.2,
+        "type": "jewelry",
+        "h": 0.0,
+        "tz": 0.6,
+        "label": "Check the dresser",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      }
+    ],
+    "owner": {
+      "x": 13.99,
+      "y": -8.66,
+      "z": -0.2,
+      "h": 0.0
+    },
+    "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+  },
+  "hl_delperro4": {
+    "spots": [
+      {
+        "x": 4.85,
+        "y": -12.22,
+        "z": -0.2,
+        "type": "wardrobe",
+        "h": 0.0,
+        "tz": 0.8,
+        "label": "Search the wardrobe",
+        "src": "qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -12.1,
+        "y": 10.0,
+        "z": 0.4,
+        "type": "safe",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Safe in the cupboard",
+        "src": "qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -8.33,
+        "y": -12.78,
+        "z": 0.2,
+        "type": "big",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Take the TV",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -3.23,
+        "y": -13.52,
+        "z": -0.16,
+        "type": "drawer",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Search the drawers",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -12.09,
+        "y": 8.47,
+        "z": 0.4,
+        "type": "cabinet",
+        "h": 0.0,
+        "tz": 0.4,
+        "label": "Search the cabinets",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -8.77,
+        "y": -4.96,
+        "z": 0.2,
+        "type": "electronics",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Grab the electronics",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 4.43,
+        "y": -17.89,
+        "z": -0.2,
+        "type": "jewelry",
+        "h": 0.0,
+        "tz": 0.6,
+        "label": "Check the dresser",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      }
+    ],
+    "owner": {
+      "x": 0.65,
+      "y": -16.22,
+      "z": -0.2,
+      "h": 0.0
+    },
+    "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+  },
+  "hl_majestic2": {
+    "spots": [
+      {
+        "x": 12.87,
+        "y": 3.2,
+        "z": -0.2,
+        "type": "wardrobe",
+        "h": 0.0,
+        "tz": 0.8,
+        "label": "Search the wardrobe",
+        "src": "qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -11.38,
+        "y": -10.03,
+        "z": 0.4,
+        "type": "safe",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Safe in the cupboard",
+        "src": "qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 11.54,
+        "y": -9.92,
+        "z": 0.2,
+        "type": "big",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Take the TV",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 13.02,
+        "y": -4.98,
+        "z": -0.16,
+        "type": "drawer",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Search the drawers",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": -10.04,
+        "y": -10.52,
+        "z": 0.4,
+        "type": "cabinet",
+        "h": 0.0,
+        "tz": 0.4,
+        "label": "Search the cabinets",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 3.74,
+        "y": -9.21,
+        "z": 0.2,
+        "type": "electronics",
+        "h": 0.0,
+        "tz": 0.5,
+        "label": "Grab the electronics",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      },
+      {
+        "x": 18.47,
+        "y": 1.96,
+        "z": -0.2,
+        "type": "jewelry",
+        "h": 0.0,
+        "tz": 0.6,
+        "label": "Check the dresser",
+        "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+      }
+    ],
+    "owner": {
+      "x": 16.39,
+      "y": -1.46,
+      "z": -0.2,
+      "h": 0.0
+    },
+    "src": "kz-houserobbery (MIT), qbx_properties (GPL-3.0)"
+  },
+  "stilt_hillcrest2862": {
+    "spots": [
+      {
+        "x": -2.07,
+        "y": 4.58,
+        "z": 0.21,
+        "type": "cabinet",
+        "h": 0.0,
+        "tz": 0.0,
+        "label": "Search the kitchen",
+        "src": "kz-houserobbery (MIT)"
+      },
+      {
+        "x": 4.34,
+        "y": -7.49,
+        "z": -0.2,
+        "type": "electronics",
+        "h": 0.0,
+        "tz": 0.0,
+        "label": "Search the TV unit",
+        "src": "kz-houserobbery (MIT)"
+      },
+      {
+        "x": 7.65,
+        "y": -0.68,
+        "z": -0.0,
+        "type": "drawer",
+        "h": 0.0,
+        "tz": 0.0,
+        "label": "Search the sideboard",
+        "src": "kz-houserobbery (MIT)"
+      },
+      {
+        "x": 4.4,
+        "y": -1.04,
+        "z": -3.6,
+        "type": "wardrobe",
+        "h": 0.0,
+        "tz": 0.0,
+        "label": "Search the wardrobe",
+        "src": "kz-houserobbery (MIT)"
+      },
+      {
+        "x": 4.56,
+        "y": -7.59,
+        "z": -3.6,
+        "type": "jewelry",
+        "h": 0.0,
+        "tz": 0.0,
+        "label": "Check the dresser",
+        "src": "kz-houserobbery (MIT)"
+      },
+      {
+        "x": -4.56,
+        "y": 0.52,
+        "z": -7.4,
+        "type": "drawer",
+        "h": 0.0,
+        "tz": 0.0,
+        "label": "Search the bedside drawers",
+        "src": "kz-houserobbery (MIT)"
+      },
+      {
+        "x": -6.31,
+        "y": 7.26,
+        "z": -7.4,
+        "type": "safe",
+        "h": 0.0,
+        "tz": 0.0,
+        "label": "Crack the safe",
+        "src": "kz-houserobbery (MIT)"
+      }
+    ],
+    "owner": {
+      "x": -5.43,
+      "y": 3.89,
+      "z": -7.6,
+      "h": 0.0
+    },
+    "src": "kz-houserobbery (MIT)"
+  },
+  "motel": {
+    "spots": [
+      {
+        "x": 1.77,
+        "y": 1.7,
+        "z": -0.99,
+        "type": "wardrobe",
+        "h": 130.0,
+        "tz": 0.4,
+        "prop": "prop_big_bag_01",
+        "label": "Go through the bag",
+        "src": "fivem-burglary (MIT)"
+      },
+      {
+        "x": 2.43,
+        "y": -3.22,
+        "z": -0.32,
+        "type": "jewelry",
+        "h": 180.0,
+        "tz": 0.2,
+        "prop": "p_idol_case_s",
+        "take": true,
+        "label": "Open the case",
+        "src": "fivem-burglary (MIT)"
+      },
+      {
+        "x": 2.05,
+        "y": -0.08,
+        "z": -0.35,
+        "type": "electronics",
+        "h": 160.0,
+        "tz": 0.1,
+        "prop": "prop_laptop_lester",
+        "take": true,
+        "item": "laptop",
+        "label": "Take the laptop",
+        "src": "fivem-burglary (MIT)"
+      }
+    ],
+    "bed": {
+      "x": 2.16,
+      "y": -0.89,
+      "z": -0.41,
+      "h": 270.0
+    },
+    "bedAnim": {
+      "dict": "amb@lo_res_idles@",
+      "clip": "lying_face_up_lo_res_base"
+    },
+    "owner": {
+      "x": 0.6,
+      "y": 0.6,
+      "z": 0.0,
+      "h": 200.0
+    },
+    "src": "fivem-burglary (MIT)"
+  },
+  "franklin": {
+    "spots": [
+      {
+        "x": -6.06,
+        "y": 1.31,
+        "z": -0.11,
+        "type": "gold",
+        "h": 0.0,
+        "tz": 0.3,
+        "label": "Grab the gold",
+        "src": "nts_houserobbery (GPL-3.0)"
+      },
+      {
+        "x": 1.5,
+        "y": -5.55,
+        "z": -0.37,
+        "type": "gold",
+        "h": 0.0,
+        "tz": 0.3,
+        "label": "Grab the gold",
+        "src": "nts_houserobbery (GPL-3.0)"
+      },
+      {
+        "x": -6.61,
+        "y": -10.3,
+        "z": -0.42,
+        "type": "gold",
+        "h": 0.0,
+        "tz": 0.3,
+        "label": "Grab the gold",
+        "src": "nts_houserobbery (GPL-3.0)"
+      },
+      {
+        "x": -5.57,
+        "y": -3.45,
+        "z": -0.09,
+        "type": "gold",
+        "h": 0.0,
+        "tz": 0.3,
+        "label": "Grab the gold",
+        "src": "nts_houserobbery (GPL-3.0)"
+      },
+      {
+        "x": 13.41,
+        "y": -2.15,
+        "z": -1.37,
+        "type": "note",
+        "h": 0.0,
+        "tz": 0.3,
+        "label": "Read the note by the phone",
+        "src": "nts_houserobbery (GPL-3.0)"
+      }
+    ],
+    "panel": {
+      "x": -7.79,
+      "y": -5.97,
+      "z": 0.19
+    },
+    "src": "nts_houserobbery (GPL-3.0)",
+    "dog": {
+      "x": 6.18,
+      "y": 4.3,
+      "z": 0.6,
+      "h": 338.0
+    },
+    "cameras": [
+      {
+        "x": 7.12,
+        "y": 6.62,
+        "z": 2.4,
+        "h": 158.0
+      },
+      {
+        "x": -7.5,
+        "y": -1.0,
+        "z": 2.2,
+        "h": 218.0
+      }
+    ]
+  }
+}

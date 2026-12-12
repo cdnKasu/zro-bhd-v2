@@ -1,0 +1,308 @@
+/* ZIRØ house robberies: the safe dial (html/js/safe.js) */
+
+#safe-root {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(8, 9, 12, 0.35) 0%, rgba(8, 9, 12, 0.78) 70%);
+    font-family: 'Oswald', 'Segoe UI', Arial, sans-serif;
+    color: #e8e6e3;
+    user-select: none;
+    z-index: 50;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+#safe-root.safe-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#safe-root.safe-gone {
+    display: none;
+}
+
+.safe-panel {
+    width: 440px;
+    padding: 22px 26px 18px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #23262c 0%, #16181c 60%, #121317 100%);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.safe-panel.safe-shake {
+    animation: safe-shake 0.35s ease;
+}
+
+.safe-panel.safe-win {
+    box-shadow: 0 0 0 2px rgba(122, 214, 140, 0.55), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes safe-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(3px); }
+}
+
+.safe-head {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.safe-title {
+    font-size: 22px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.safe-sub {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #9aa0a8;
+    text-transform: uppercase;
+}
+
+.safe-code {
+    display: flex;
+    gap: 10px;
+}
+
+.safe-slot {
+    width: 54px;
+    height: 40px;
+    border-radius: 8px;
+    background: #0d0e11;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #5d636b;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.safe-slot.safe-current {
+    border-color: rgba(232, 196, 104, 0.7);
+    color: #e8c468;
+}
+
+.safe-slot.safe-done {
+    border-color: rgba(122, 214, 140, 0.6);
+    color: #7ad68c;
+    background: rgba(122, 214, 140, 0.06);
+}
+
+.safe-stage {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.safe-dial {
+    width: 300px;
+    height: 300px;
+    display: block;
+}
+
+.safe-face {
+    transition: transform 0.06s linear;
+    transform-origin: 0 0;
+}
+
+.dial-rim {
+    fill: url(#safe-steel);
+    stroke: #050506;
+    stroke-width: 2;
+}
+
+.dial-plate {
+    fill: #15171b;
+    stroke: rgba(255, 255, 255, 0.06);
+    stroke-width: 1;
+}
+
+.dial-tick {
+    stroke: #8b9097;
+    stroke-width: 0.8;
+}
+
+.dial-tick.dial-major {
+    stroke: #e8e6e3;
+    stroke-width: 1.4;
+}
+
+.dial-label {
+    fill: #d9d7d3;
+    font-size: 10px;
+    font-family: 'Oswald', 'Segoe UI', Arial, sans-serif;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+
+.dial-knob {
+    fill: url(#safe-knob);
+    stroke: #050506;
+    stroke-width: 1.5;
+}
+
+.dial-grip {
+    stroke: rgba(0, 0, 0, 0.45);
+    stroke-width: 1.2;
+}
+
+.safe-index {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 16px solid #d8484f;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+
+.safe-value {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    font-weight: 500;
+    color: #e8e6e3;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+.safe-dir {
+    position: absolute;
+    top: 50%;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #9aa0a8;
+    text-transform: uppercase;
+    transform: translateY(-50%);
+    transition: color 0.2s;
+}
+
+.safe-dir.safe-left { left: -64px; }
+.safe-dir.safe-right { right: -70px; }
+.safe-dir.safe-active { color: #e8c468; }
+
+.safe-listen {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.safe-listen-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9aa0a8;
+    width: 58px;
+}
+
+.safe-meter {
+    flex: 1;
+    height: 10px;
+    border-radius: 5px;
+    background: #0d0e11;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+}
+
+.safe-meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #6d737b, #c9ccd1);
+    transition: width 0.08s linear, background 0.15s;
+}
+
+.safe-meter-fill.safe-sweet {
+    background: linear-gradient(90deg, #c99a2e, #f3d27a);
+    box-shadow: 0 0 10px rgba(243, 210, 122, 0.6);
+}
+
+.safe-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.safe-strikes {
+    display: flex;
+    gap: 6px;
+}
+
+.safe-strike {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #0d0e11;
+}
+
+.safe-strike.safe-used {
+    background: #d8484f;
+    border-color: #d8484f;
+    box-shadow: 0 0 8px rgba(216, 72, 79, 0.6);
+}
+
+.safe-gear {
+    display: flex;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #9aa0a8;
+    text-transform: uppercase;
+}
+
+.safe-gear span.safe-on {
+    color: #7ad68c;
+}
+
+.safe-timer {
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: #0d0e11;
+    overflow: hidden;
+}
+
+.safe-timer-fill {
+    height: 100%;
+    width: 100%;
+    background: #e8c468;
+}
+
+.safe-timer-fill.safe-low {
+    background: #d8484f;
+}
+
+.safe-help {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #6f757d;
+    text-transform: uppercase;
+}
+
+.safe-help b {
+    color: #b9bdc3;
+    font-weight: 500;
+}

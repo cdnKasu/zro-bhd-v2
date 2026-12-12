@@ -254,6 +254,7 @@ return {
         label = "Zipties",
         weight = 10,
         client = {
+            image = "ziptie.png",
             export = "ND_Police.ziptie"
         }
     },
@@ -293,23 +294,44 @@ return {
         label = "Projectile"
     },
 	['carkey'] = {
-		label = 'Carkey',
+		label = 'Car Keys',
+		weight = 20,
+		stack = false,
+		close = true,
+		description = 'Keys to a vehicle.',
+		client = {
+			image = 'carkey.png',
+			export = 'zro-keys.carkey'
+		}
 	},
 	
 	['lockpick'] = {
 		label = 'Lockpick',
 		weight = 160,
 		decay = true,
-		server = {
-			export = 'mVehicle.lockpick'
+		consume = 0,
+		client = {
+			export = 'zro-keys.lockpick'
+		}
+	},
+
+	['advancedlockpick'] = {
+		label = 'Advanced Lockpick',
+		weight = 200,
+		consume = 0,
+		description = 'Less likely to break than a regular lockpick.',
+		client = {
+			image = 'advlockpick.png',
+			export = 'zro-keys.advancedlockpick'
 		}
 	},
 	
 	['hotwire'] = {
 		label = 'Cutter',
 		weight = 160,
-		server = {
-			export = 'mVehicle.hotwire'
+		consume = 0,
+		client = {
+			export = 'zro-keys.hotwire'
 		}
 	},
 	
@@ -517,6 +539,359 @@ return {
 		weight = 10,
 		stack = true,
 		description = 'A handful of bolts and screws.',
+	},
+
+	-- House robberies (zro-crimes)
+
+	['house_document'] = {
+		label = 'Mail',
+		weight = 10,
+		stack = false,
+		close = true,
+		client = {
+			export = 'zro-crimes.readHouseDocument'
+		}
+	},
+
+	['screwdriverset'] = {
+		label = 'Screwdriver Set',
+		weight = 600,
+		stack = false,
+		description = 'Opens windows and alarm panels.',
+	},
+
+	['goldchain'] = {
+		label = 'Gold Chain',
+		weight = 120,
+		stack = true,
+		description = 'Heavy. Probably real.',
+	},
+
+	['rolex'] = {
+		label = 'Luxury Watch',
+		weight = 150,
+		stack = true,
+		description = 'Still ticking.',
+	},
+
+	['diamond_ring'] = {
+		label = 'Diamond Ring',
+		weight = 30,
+		stack = true,
+		description = 'Someone is going to miss this.',
+	},
+
+	['pearl_necklace'] = {
+		label = 'Pearl Necklace',
+		weight = 80,
+		stack = true,
+		description = 'A string of pearls.',
+	},
+
+	['perfume'] = {
+		label = 'Designer Perfume',
+		weight = 300,
+		stack = true,
+		description = 'Smells expensive.',
+	},
+
+	['phone_stolen'] = {
+		label = 'Stolen Phone',
+		weight = 200,
+		stack = true,
+		description = 'Locked. Worth something to the right person.',
+	},
+
+	['tablet_stolen'] = {
+		label = 'Stolen Tablet',
+		weight = 500,
+		stack = true,
+		description = 'Locked. Worth something to the right person.',
+	},
+
+	['laptop'] = {
+		label = 'Laptop',
+		weight = 2000,
+		stack = true,
+		description = 'Locked. Worth something to the right person.',
+	},
+
+	['gameconsole'] = {
+		label = 'Game Console',
+		weight = 2500,
+		stack = true,
+		description = 'Controllers not included.',
+	},
+
+	['camera_stolen'] = {
+		label = 'DSLR Camera',
+		weight = 1200,
+		stack = true,
+		description = 'A nice camera.',
+	},
+
+	['goldbar'] = {
+		label = 'Gold Bar',
+		weight = 1000,
+		stack = true,
+		description = 'Very heavy for its size.',
+	},
+
+	['statue'] = {
+		label = 'Statue',
+		weight = 3000,
+		stack = true,
+		description = 'A heavy little ornament off somebody\'s shelf. Dee might want it.',
+	},
+
+	['flatscreen_tv'] = {
+		label = 'Flatscreen TV',
+		weight = 20000,
+		stack = false,
+		description = 'Carry it with both hands. Put it in a trunk.',
+	},
+
+	['painting'] = {
+		label = 'Painting',
+		weight = 8000,
+		stack = false,
+		description = 'Carry it with both hands. Put it in a trunk.',
+	},
+
+	['speaker_stolen'] = {
+		label = 'Speaker',
+		weight = 12000,
+		stack = false,
+		description = 'Carry it with both hands. Put it in a trunk.',
+	},
+
+	-- House robberies v2: tools
+
+	['binoculars'] = {
+		label = 'Binoculars',
+		weight = 800,
+		stack = false,
+		close = true,
+		description = 'Case a house from across the street: who is home, alarms, dogs, cameras.',
+		client = {
+			export = 'zro-crimes.useBinoculars'
+		}
+	},
+
+	['bumpkey'] = {
+		label = 'Bump Key',
+		weight = 50,
+		stack = true,
+		description = 'Quiet way through a cheap lock. Useless on the good ones.',
+	},
+
+	['glasscutter'] = {
+		label = 'Glass Cutter',
+		weight = 300,
+		stack = false,
+		description = 'Cuts a hole in a window without a sound. Works on the expensive houses.',
+	},
+
+	['alarm_bypass'] = {
+		label = 'Alarm Bypass Kit',
+		weight = 400,
+		stack = false,
+		description = 'Clips onto an alarm panel. Needs a steady hand and a bit of Hacking.',
+	},
+
+	['wirecutters'] = {
+		label = 'Wire Cutters',
+		weight = 500,
+		stack = false,
+		description = 'Cut the power at the fuse box. Lights, cameras and alarm go dark.',
+	},
+
+	['stethoscope'] = {
+		label = 'Stethoscope',
+		weight = 300,
+		stack = false,
+		description = 'Listen to a safe dial click.',
+	},
+
+	['safe_drill'] = {
+		label = 'Safe Drill',
+		weight = 4000,
+		stack = false,
+		description = 'Opens any safe. Loud, slow, and the bit jams.',
+	},
+
+	['dog_treat'] = {
+		label = 'Dog Treats',
+		weight = 100,
+		stack = true,
+		description = 'Make friends fast.',
+	},
+
+	['spray_can'] = {
+		label = 'Spray Paint',
+		weight = 350,
+		stack = true,
+		description = 'Blind a security camera.',
+	},
+
+	['burglar_bag'] = {
+		label = 'Duffel Bag',
+		weight = 900,
+		stack = false,
+		close = false,
+		description = 'Holds what you take. 12 slots, 30 kg.',
+	},
+
+	-- House robberies v2: intel
+
+	['house_key'] = {
+		label = 'Spare Key',
+		weight = 20,
+		stack = false,
+		description = 'Somebody left this under a mat.',
+	},
+
+	['safe_note'] = {
+		label = 'Scribbled Note',
+		weight = 5,
+		stack = false,
+		description = 'Four numbers in a hurry.',
+	},
+
+	['alarm_code'] = {
+		label = 'Alarm Code',
+		weight = 5,
+		stack = false,
+		description = 'Someone wrote their alarm code down. Of course they did.',
+	},
+
+	-- House robberies v2: loot
+
+	['pills_rx'] = {
+		label = 'Prescription Pills',
+		weight = 50,
+		stack = true,
+		description = 'Not your name on the bottle.',
+	},
+
+	['vinyl_record'] = {
+		label = 'Vinyl Record',
+		weight = 250,
+		stack = true,
+		description = 'First pressing, apparently.',
+	},
+
+	['coin_collection'] = {
+		label = 'Coin Collection',
+		weight = 600,
+		stack = true,
+		description = 'Someone spent years on this.',
+	},
+
+	['designer_bag'] = {
+		label = 'Designer Handbag',
+		weight = 700,
+		stack = true,
+		description = 'The real thing. Probably.',
+	},
+
+	['whiskey_rare'] = {
+		label = 'Rare Whiskey',
+		weight = 1200,
+		stack = true,
+		description = 'Older than you.',
+	},
+
+	['drone_stolen'] = {
+		label = 'Drone',
+		weight = 1500,
+		stack = true,
+		description = 'Camera drone, barely flown.',
+	},
+
+	['cufflinks'] = {
+		label = 'Gold Cufflinks',
+		weight = 40,
+		stack = true,
+		description = 'Engraved initials.',
+	},
+
+	['gold_record'] = {
+		label = 'Gold Record',
+		weight = 2500,
+		stack = true,
+		description = 'Framed. Somebody sold a lot of records.',
+	},
+
+	['jeweled_egg'] = {
+		label = 'Jeweled Egg',
+		weight = 900,
+		stack = true,
+		description = 'Gold and gems. The kind of thing collectors kill for.',
+	},
+
+	['bearer_bonds'] = {
+		label = 'Bearer Bonds',
+		weight = 100,
+		stack = true,
+		description = 'Whoever holds them owns them.',
+	},
+
+	['crypto_usb'] = {
+		label = 'Cold Wallet',
+		weight = 30,
+		stack = false,
+		close = true,
+		description = 'A crypto wallet on a stick. Crack it with a laptop.',
+		client = {
+			export = 'zro-crimes.useCryptoUsb'
+		}
+	},
+
+	['blackmail_photos'] = {
+		label = 'Envelope of Photos',
+		weight = 100,
+		stack = true,
+		description = 'Somebody would pay to keep these quiet.',
+	},
+
+	['deposit_key'] = {
+		label = 'Deposit Box Key',
+		weight = 20,
+		stack = false,
+		description = 'A numbered key. Dee knows a guy at the bank.',
+	},
+
+	['microwave'] = {
+		label = 'Microwave',
+		weight = 9000,
+		stack = false,
+		description = 'Carry it with both hands. Put it in a trunk.',
+	},
+
+	['golf_clubs'] = {
+		label = 'Golf Clubs',
+		weight = 14000,
+		stack = false,
+		description = 'Carry it with both hands. Put it in a trunk.',
+	},
+
+	['signed_guitar'] = {
+		label = 'Signed Guitar',
+		weight = 4000,
+		stack = false,
+		description = 'Carry it with both hands. Put it in a trunk.',
+	},
+
+	['small_safe'] = {
+		label = 'Small Safe',
+		weight = 25000,
+		stack = false,
+		close = true,
+		description = 'Still locked. Crack the dial somewhere quiet (no clock), or pay Dee to open it.',
+		client = {
+			export = 'zro-crimes.useSmallSafe'
+		}
 	},
 
 }

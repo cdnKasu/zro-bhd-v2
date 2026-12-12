@@ -1,20 +1,42 @@
 Config = {}
 
 -- NPC Vehicle Lock States
-Config.LockNPCDrivingCars = true -- Lock state for NPC cars being driven by NPCs [true = locked, false = unlocked]
-Config.LockNPCParkedCars = true -- Lock state for NPC parked cars [true = locked, false = unlocked]
+-- Rolled once per NPC vehicle on the server when it spawns (or the first time a player tries a door).
+-- Only ambient/parked population vehicles are affected; player-owned and script-spawned cars are untouched.
+Config.NPCLock = {
+    Enabled = true,
+    ParkedLockedChance = 0.95, -- 0.0-1.0 chance a parked NPC car is locked (0.95 = 5% left unlocked)
+    DrivenLockedChance = 0.90, -- 0.0-1.0 chance an NPC-driven car is locked (doors locked while the NPC drives)
+    RunningCarGivesKeys = true, -- Getting into the driver seat of an NPC car that already has its engine running gives keys
+    LockState = 2, -- 2 = locked (players can't enter at all). 7 = locked but window can be smashed to get in (still needs keys to start)
+}
 
 -- Lockpick Settings
+-- lockpick / advancedlockpick items (ox_inventory) call this resource:
+--   outside a locked NPC car -> lockpick the door (unlocks it, no keys)
+--   in the driver seat       -> lockpick the ignition (gives keys)
+-- The cutter item ('hotwire') hotwires the ignition from the driver seat (progress bar + HotwireChance).
 Config.RemoveLockpickNormal = 0.5 -- Chance to remove lockpick on fail
 Config.RemoveLockpickAdvanced = 0.2 -- Chance to remove advanced lockpick on fail
-Config.LockPickDoorEvent = function() -- This function is called when a player attempts to lock pick a vehicle
-    TriggerEvent('qb-lockpick:client:openLockpick', LockpickFinishCallback)
+Config.LockpickDoorDistance = 2.5 -- How close you must be to the car to pick the door
+Config.LockPickDoorEvent = function(cb) -- Minigame; must call cb(true|false), or cb(nil) when cancelled
+    TriggerEvent('zro-lockpick:client:openLockpick', cb)
 end
 
--- Carjack Settings
+-- Carjack / Holdup Settings
+-- Aim a gun at an NPC driver: they brake, get out, put their hands up and beg.
+-- Keep your gun on them for CarjackingTime and they throw the keys on the ground (pick them up with ox_target).
+-- Look away for longer than HoldupAimGrace and they run off scared.
 Config.CarJackEnable = true -- True allows for the ability to car jack peds.
-Config.CarjackingTime = 7500 -- How long it takes to carjack
+Config.CarjackingTime = 6000 -- How long (ms) you must keep aiming at them before they throw the keys
+Config.HoldupAimGrace = 1500 -- How long (ms) you can stop aiming at them before they bolt
+Config.CarjackDistance = 8.0 -- Max distance to the NPC driver to start the holdup
+Config.HoldupBreakDistance = 15.0 -- Walk further away than this and they run
 Config.DelayBetweenCarjackings = 10000 -- Time before you can carjack again
+Config.KeyProp = 'p_car_keys_01' -- Prop the NPC throws on the ground
+Config.KeyDropLifetime = 5 * 60 * 1000 -- Thrown keys disappear after this long (ms) if nobody picks them up
+Config.KeyItem = 'carkey' -- ox_inventory item given when picking up thrown keys (metadata: plate, vehicle, class)
+-- Chance the NPC complies at all for each weapon group. If the roll fails they panic and run (or drive off) right away.
 Config.CarjackChance = {
     ['2685387236'] = 0.0, -- melee
     ['416676503'] = 0.5, -- handguns

@@ -7,6 +7,12 @@ local freezeTime = Config.FreezeTime
 local blackout = Config.Blackout
 local blackoutVehicle = Config.BlackoutVehicle
 local disable = Config.Disabled
+local localBlackout = false -- set by other resources on this client only (zro-crimes: a house with its power cut)
+
+AddEventHandler('zro-weather:client:LocalBlackout', function(state)
+    localBlackout = state == true
+    SetArtificialLightsState(blackout or localBlackout)
+end)
 
 RegisterNetEvent('QBCore:Client:OnPlayerLoaded', function()
     disable = false
@@ -52,7 +58,7 @@ CreateThread(function()
                 Wait(15000)
             end
             Wait(100) -- Wait 0 seconds to prevent crashing.
-            SetArtificialLightsState(blackout)
+            SetArtificialLightsState(blackout or localBlackout)
             SetArtificialLightsStateAffectsVehicles(blackoutVehicle)
             ClearOverrideWeather()
             ClearWeatherTypePersist()

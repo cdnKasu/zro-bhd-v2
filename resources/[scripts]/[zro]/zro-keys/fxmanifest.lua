@@ -11,5 +11,8 @@ dependencies { -- Make sure these are started before zro-fuel in your server.cfg
 }
 export "HasKeys"
 client_script 'client/main.lua'
-server_script 'server/main.lua'
+server_scripts {
+    '@oxmysql/lib/MySQL.lua',
+    'server/main.lua',
+}
 lua54 'yes'
